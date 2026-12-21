@@ -22,9 +22,18 @@ const options = {
     cert: fs.readFileSync('ssl/certificate.crt')
 };
 
+const rootDir = path.resolve(__dirname);
+const blocked = /^(ssl|supabase|\.git|docs|node_modules)(\/|$)/;
+
 const server = https.createServer(options, function (req, res) {
     const url = new URL(req.url, 'https://localhost');
     let pathname = decodeURIComponent(url.pathname);
+
+    if (pathname.includes('\0')) {
+        res.writeHead(400, { 'Content-Type': 'text/plain; charset=utf-8' });
+        res.end('Bad request');
+        return;
+    }
 
     if (/^\/fifa-ar(\/|\/index\.html|\.html)?$/i.test(pathname)) {
         res.writeHead(301, { Location: '/' });
@@ -33,12 +42,18 @@ const server = https.createServer(options, function (req, res) {
     }
 
     if (pathname.endsWith('/')) pathname += 'index.html';
-    let filePath = '.' + pathname;
+    const filePath = path.resolve(rootDir, '.' + pathname);
+    const rel = path.relative(rootDir, filePath);
+    if (rel.startsWith('..') || path.isAbsolute(rel) || blocked.test(rel)) {
+        res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
+        res.end('Not found');
+        return;
+    }
 
-    // CORS 헤더 추가
-    res.setHeader('Access-Control-Allow-Origin', '*');
-    res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
-    res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+    res.setHeader('X-Content-Type-Options', 'nosniff');
+    res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+    res.setHeader('X-Frame-Options', 'SAMEORIGIN');
+    res.setHeader('Permissions-Policy', 'camera=(self), microphone=(), geolocation=(self), payment=(self)');
 
     // 파일 확장자에 따른 Content-Type 설정
     const extname = String(path.extname(filePath)).toLowerCase();
@@ -48,12 +63,15 @@ const server = https.createServer(options, function (req, res) {
         '.css': 'text/css',
         '.json': 'application/json',
         '.png': 'image/png',
-        '.jpg': 'image/jpg',
+        '.jpg': 'image/jpeg',
+        '.jpeg': 'image/jpeg',
+        '.webp': 'image/webp',
         '.gif': 'image/gif',
         '.svg': 'image/svg+xml',
         '.wav': 'audio/wav',
         '.mp4': 'video/mp4',
-        '.woff': 'application/font-woff',
+        '.woff': 'font/woff',
+        '.woff2': 'font/woff2',
         '.ttf': 'application/font-ttf',
         '.eot': 'application/vnd.ms-fontobject',
         '.otf': 'application/font-otf',

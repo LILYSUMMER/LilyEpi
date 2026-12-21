@@ -9,25 +9,24 @@
   "close": "닫기",
   "comingSoon": "곧 공개",
   "walkthroughVideoUrl": "",
-  "demoMailto": "mailto:contact@epispace.kr?subject=%EA%B4%91%EC%9E%A5%20%EB%8D%B0%EB%AA%A8%20%EC%9A%94%EC%B2%AD",
   "emailMailto": "mailto:contact@epispace.kr",
   "meta": {
-    "title": "Epispace — 보고, 찍고, 그 자리에 들어가는 로컬 마케팅",
-    "description": "상권은 열려 있는데 발길이 멈춥니다. 에피스페이스는 숏폼·거리 WebAR·캐릭터 IP를 하나의 마케팅 펌으로 묶습니다. 제주에서 연 프로젝트들이 모여 만들어졌습니다.",
-    "ogImage": "/assets/images/og-image.jpg",
-    "ogImageAlt": "Epispace — 보고, 찍고, 그 자리에 들어가는 로컬 마케팅"
+    "title": "Epispace — AI 광고 영상, 거리 WebAR, AI 영상 모임",
+    "description": "에피스페이스는 밴쿠버에 기반을 둔 마케팅 펌이자 콘텐츠 스튜디오입니다. AI로 광고 영상을 만들고, 거리를 AR 체험장으로 바꾸며, 영상 만드는 법을 나눕니다.",
+    "ogImage": "/assets/og-image.jpg",
+    "ogImageAlt": "Epispace — AI 광고 영상, 거리 WebAR, AI 영상 모임"
   },
   "header": {
     "logo": "Epispace",
     "logoHref": "/ko/",
-    "navLabel": "주요",
-    "cta": "3분 영상 보기"
+    "navLabel": "주요"
   },
   "nav": [
-    { "href": "#work", "label": "작업" },
-    { "href": "#firm", "label": "펌이 된 이유" },
-    { "href": "#offer", "label": "제안" },
-    { "href": "#contact", "label": "문의" }
+    { "href": "/ko/marketing/", "label": "AI 마케팅", "id": "marketing" },
+    { "href": "/ko/webar/", "label": "WebAR·상권", "id": "webar" },
+    { "href": "/ko/workshops/", "label": "AI 영상 모임", "id": "workshops" },
+    { "href": "/ko/firm/", "label": "소개", "id": "firm" },
+    { "href": "/ko/contact/", "label": "문의하기", "id": "contact" }
   ],
   "langs": [
     { "code": "EN", "href": "/", "current": false, "hreflang": "en" },
@@ -35,204 +34,347 @@
   ],
   "hero": {
     "kicker": "Epispace · 제주에서 밴쿠버로",
-    "headline": "거리는 열려 있는데, 아무도 안 멈춥니다.",
-    "sub": "광고는 스치고, 발길은 줄어듭니다. 에피스페이스는 보고, 그 자리에서 찍고, 들어가 보는 마케팅으로 그걸 고칩니다. 피치덱이 아니라, 이미 연 프로젝트에서 나왔습니다.",
-    "primaryCta": "작업 한눈에 보기",
-    "secondaryCta": "파일럿 시작 — CAD $4,800",
-    "caption": "서귀포 이중섭거리",
+    "lines": [
+      "우리는 AI로 광고 영상을 만듭니다.",
+      "거리를 AR 체험장으로 바꿉니다.",
+      "영상 만드는 법을 나눕니다."
+    ],
+    "sub": "마케팅 펌이자 콘텐츠 스튜디오입니다. 자체 캐릭터와 이야기도 만듭니다.",
+    "cta": "문의하기",
     "image": "/assets/home/hero-ar.jpg",
     "alt": "서귀포 이중섭이 살던 방 앞에서 휴대폰을 들어 비추는 사람",
     "frame": "frame-hero",
     "fit": "cover",
     "ratioNote": "3:4"
   },
-  "painHeading": "먼저 깨지는 것",
-  "painLead": "상권, 축제, 지역 브랜드가 같은 구멍을 갖고 있습니다.",
-  "pain": [
+  "homeStats": [
+    { "value": "10만+", "label": "릴스 한 편 조회" },
+    { "value": "5곳", "label": "영화제 공식 선정" },
+    { "value": "500명", "label": "AR 체험 고객" },
+    { "value": "21명", "label": "살롱 누적 참가" }
+  ],
+  "axesHeading": "이렇게 같이 일합니다",
+  "axes": [
     {
-      "title": "온라인은 문 앞까지 못 옵니다.",
-      "body": "릴스와 광고는 조회가 나옵니다. 광장은 조용합니다. 폰에서 거리로 이어지는 다리가 없습니다."
+      "id": "marketing",
+      "title": "AI 마케팅",
+      "body": "매장과 브랜드를 알릴 숏폼과 광고가 필요할 때."
     },
     {
-      "title": "자리에는 이야기가 있는데, 보여줄 게 없습니다.",
-      "body": "역사, 사람, 시즌 행사는 지나가는 표지판에만 남습니다. 머물 이유가 없습니다."
+      "id": "webar",
+      "title": "WebAR · 상권",
+      "body": "상점가와 축제 현장에서 방문객의 발길을 이끌고 싶을 때."
     },
     {
-      "title": "캠페인 하나가 예산과 함께 끝납니다.",
-      "body": "포스터나 외주 영상은 남길 자산이 없습니다. 다음 시즌은 또 처음부터입니다."
+      "id": "workshops",
+      "title": "AI 영상 모임·강의",
+      "body": "AI 영상 제작을 배우거나 강의를 의뢰할 때."
     }
   ],
-  "workHeading": "여태 열어 둔 것",
-  "workLead": "한눈에 보세요. 선반 위 데모가 아닙니다. 각각이 펌을 만든 벽돌입니다.",
-  "work": [
-    {
-      "href": "/lee.html",
-      "tag": "AR · 서귀포",
-      "title": "서귀포의 환상",
-      "body": "이중섭의 그림을 눈앞 공간에 띄운 초기 AR.",
-      "image": "/assets/news/youth-camp.jpg",
-      "alt": "바닷가의 서귀포의 환상 천막",
-      "frame": "frame-work",
-      "fit": "cover",
-      "ratioNote": "",
-      "swatch": ""
-    },
-    {
-      "href": "/ar.html",
-      "tag": "WebXR · 미술관",
-      "title": "이중섭 미술관",
-      "body": "미술관 자리에서 NFC와 AR로 연 실험.",
-      "image": "/assets/home/hero-ar.jpg",
-      "alt": "이중섭이 살던 방에서 휴대폰을 든 사람",
-      "frame": "frame-work",
-      "fit": "cover",
-      "ratioNote": "",
-      "swatch": ""
-    },
-    {
-      "href": "/cherry-blossom-ar.html",
-      "tag": "축제 · 포토존",
-      "title": "벚꽃 터널",
-      "body": "앱 없이 브라우저에서 열리는 축제 포토존.",
-      "image": "/assets/cherry-blossom-ar/layer1_bg.png",
-      "alt": "벚꽃 터널 그림",
-      "frame": "frame-work",
-      "fit": "cover",
-      "ratioNote": "",
-      "swatch": ""
-    },
-    {
-      "href": "/virtual-ooh-ar.html",
-      "tag": "거리 · 가상 OOH",
-      "title": "간판 없는 거리 광고",
-      "body": "물리 간판 없이 거리 위에 광고판을 띄움.",
-      "image": "/assets/news/virtual-ooh.jpg",
-      "alt": "거리 위에 떠 있는 가상 광고판",
-      "frame": "frame-work",
-      "fit": "cover",
-      "ratioNote": "",
-      "swatch": ""
-    },
-    {
-      "href": "/rain-portal-ar.html",
-      "tag": "AR · 장면",
-      "title": "Beneath the Rain",
-      "body": "비 오는 장면을 카메라 위에 엽니다.",
-      "image": "",
-      "alt": "",
-      "frame": "frame-work",
-      "fit": "cover",
-      "ratioNote": "",
-      "swatch": "is-rain"
-    },
-    {
-      "href": "/lookdown/",
-      "tag": "캐릭터 · IP",
-      "title": "LOOK DOWN",
-      "body": "바닥을 비추면 웅덩이에서 웅디가 올라옵니다.",
-      "image": "/assets/news/lookdown.jpg",
-      "alt": "실제 바닥 웅덩이 안의 웅디",
-      "frame": "frame-work",
-      "fit": "cover",
-      "ratioNote": "",
-      "swatch": ""
-    }
-  ],
-  "firmHeading": "그 조각들이 모여 펌이 됐습니다.",
-  "firmLead": "서비스 세 개가 아닙니다. 온라인에서 멈추게 하고, 거리로 데려오고, 남는 얼굴을 남기는 한 스택입니다.",
-  "firm": [
-    {
-      "idx": "01",
-      "title": "멈추게 하고, 찾아오게 하는 영상.",
-      "body": "릴스·틱톡·쇼츠. 지역 장소를 발견으로 바꾸는 크리에이터 숏폼입니다. 서귀포 현장 촬영부터, 밴쿠버 지역 브랜드 릴스 수만 조회까지.",
-      "from": "축제 필름과 거리 촬영에서 자랐습니다",
-      "image": "/assets/news/the-next-step.jpg",
-      "alt": "로컬 액티베이션 현장 촬영",
-      "frame": "frame-firm",
-      "fit": "cover",
-      "ratioNote": "16:9"
-    },
-    {
-      "idx": "02",
-      "title": "거리가 이야기합니다. 앱은 없습니다.",
-      "body": "브라우저 WebAR 트레일과 포토존. 그 자리의 NFC·QR을 찍으면 숨은 이야기가 나옵니다. 광장, 상점가, 축제 터용입니다.",
-      "from": "미술관 NFC, 벚꽃, 가상 OOH, 비 장면에서 자랐습니다",
-      "image": "/assets/news/service-screens.jpg",
-      "alt": "이중섭거리 WebAR 화면",
-      "frame": "frame-firm",
-      "fit": "cover",
-      "ratioNote": "16:9"
-    },
-    {
-      "idx": "03",
-      "title": "캠페인 뒤에도 남는 캐릭터.",
-      "body": "예산이 끝나도 상권·브랜드의 얼굴이 남도록 하는 선택 IP입니다. 웅디로 시작하거나, 그 자리만의 캐릭터를 맡길 수 있습니다.",
-      "from": "LOOK DOWN과 웅디 단편에서 자랐습니다",
-      "image": "/assets/news/lookdown.jpg",
-      "alt": "바닥 웅덩이에서 올려다보는 웅디",
-      "frame": "frame-firm",
-      "fit": "cover",
-      "ratioNote": "1:1"
-    }
-  ],
-  "offerHeading": "이렇게 삽니다",
-  "offerLead": "한 거리에서 작게 시작합니다. 된 것만 넓힙니다.",
-  "bundles": [
-    {
-      "id": "starter",
-      "className": "is-main",
-      "title": "거리 파일럿",
-      "includes": [
-        "WebAR 스토리 트레일 파일럿 (5곳, 6주)",
-        "상권 채널용 숏폼 세트",
-        "캐릭터는 선택"
-      ],
-      "price": "CAD $4,800 · 전체 트레일은 CAD $18,000부터"
-    },
-    {
-      "id": "event",
-      "className": "",
-      "title": "축제 / 팝업",
-      "includes": [
-        "AR 포토존과 현장 미션",
-        "행사 기록 영상"
-      ],
-      "price": "별도 견적"
-    },
-    {
-      "id": "partner",
-      "className": "",
-      "title": "월간 파트너",
-      "includes": [
-        "매달 영상 + 시즌 AR + 분기 로드맵"
-      ],
-      "price": "별도 견적"
-    }
-  ],
-  "priceAnchor": "파일럿 CAD $4,800 · 전체 트레일 CAD $18,000부터 · 숏폼 한 편 CAD $200부터",
-  "proofHeading": "근거",
-  "proof": [
-    "한국관광공사 예비관광벤처 선정 (2025)",
-    "제주 서귀포 이중섭거리 WebAR 스토리 트레일",
-    "NFC 태그 AR 콘텐츠, 특허 출원",
-    "WOONGDEE: Still Here, Unreflected — AI 단편, 해외 영화제 10곳+",
-    "지역 브랜드 릴스, 조회 6만+ (@lilyyoon2026)"
-  ],
-  "processHeading": "진행 방식",
-  "process": [
-    { "title": "먼저 봅니다", "body": "3분 영상, 또는 광장 10분 대면 데모" },
-    { "title": "작게 파일럿", "body": "계약금은 최소. 동작하는 초안으로 확인합니다." },
-    { "title": "된 것만 넓힙니다", "body": "파일럿 데이터로 장소·영상·시즌을 늘립니다." }
-  ],
-  "cta": {
-    "title": "사기 전에 먼저 보세요.",
-    "watch": "3분 워크스루 보기",
-    "demo": "광장 10분 대면 데모",
-    "email": "이메일 — contact@epispace.kr"
+  "homeContactLead": "맞는 길을 알려 주세요. contact@epispace.kr으로 답합니다.",
+  "marketing": {
+    "heading": "AI를 활용한 마케팅 콘텐츠",
+    "lead": "촬영부터 AI 생성, 편집, 다국어 배포까지 숏폼과 광고 영상을 한 흐름으로 만듭니다.",
+    "stats": [
+      { "value": "105,754회", "label": "릴스 한 편 최고 조회 (@soori.ca)" },
+      { "value": "16.3만 회", "label": "최근 30일 조회" },
+      { "value": "1,402회", "label": "릴스 한 편 공유" },
+      { "value": "44.6% → 22.8%", "label": "첫 3초 이탈률, 절반으로" }
+    ],
+    "statsNote": "@soori.ca 인사이트 · 2026-12-10 기준. 30일 조회 중 비팔로워 비중은 96.6%입니다. 공개 직전에 수치와 기준일을 함께 갱신합니다.",
+    "casesHeading": "사례",
+    "cases": [
+      {
+        "tag": "릴스",
+        "title": "밴쿠버 일상 릴스",
+        "body": "@soori.ca의 실제 게시물과 인사이트를 연결합니다. 최고 조회와 공유가 같은 게시물이라고 단정하지 않습니다.",
+        "href": "",
+        "sample": false,
+        "image": "/assets/news/the-next-step.jpg",
+        "alt": "로컬 콘텐츠 현장 촬영",
+        "frame": "frame-work"
+      },
+      {
+        "tag": "IP",
+        "title": "웅디",
+        "body": "자체 캐릭터 IP. 릴스, 4컷 인스타툰, 루프 릴스를 영어·한국어·번체 중국어로 발행합니다. LOOK DOWN은 WebAR 페이지로 이어집니다.",
+        "href": "/lookdown/",
+        "sample": false,
+        "image": "/assets/home/woongdee-still.jpg",
+        "alt": "웅덩이 위 폰 화면에 떠 있는 웅디",
+        "frame": "frame-work"
+      },
+      {
+        "tag": "유튜브",
+        "title": "밴쿠버 비즈니스 채널",
+        "body": "롱폼과 쇼츠를 만듭니다. 한국어판을 중국어판으로 옮깁니다. 채널명과 식별 가능한 화면은 공개하지 않습니다.",
+        "href": "",
+        "sample": false,
+        "image": "",
+        "alt": "",
+        "frame": "frame-work",
+        "swatch": "is-rain"
+      },
+      {
+        "tag": "농장",
+        "title": "윤채농장",
+        "body": "농장 마케팅 콘텐츠.",
+        "href": "",
+        "sample": false,
+        "image": "/assets/news/youth-camp.jpg",
+        "alt": "바닷가의 야외 천막",
+        "frame": "frame-work"
+      },
+      {
+        "tag": "전시",
+        "title": "조각가 개인전 AI 영상",
+        "body": "조각가 개인전을 위한 AI 영상.",
+        "href": "",
+        "sample": false,
+        "image": "",
+        "alt": "",
+        "frame": "frame-work",
+        "swatch": ""
+      },
+      {
+        "tag": "예시",
+        "title": "리얼터 매물 소개 영상",
+        "body": "가상의 리얼터입니다. 드론으로 동네와 외관을 보여 줍니다. 실내 사진에 움직임을 더합니다. 설명 음성·자막과 연락처 화면으로 마칩니다.",
+        "href": "",
+        "sample": true,
+        "image": "",
+        "alt": "",
+        "frame": "frame-work",
+        "swatch": ""
+      }
+    ],
+    "awardsHeading": "선정과 수상",
+    "awardStats": [
+      { "value": "14곳", "label": "출품" },
+      { "value": "5곳", "label": "공식 선정" },
+      { "value": "1", "label": "수상" }
+    ],
+    "awardsNote": "단편 「WOONGDEE: Still Here, Unreflected」. 출품·선정·수상은 합산하지 않습니다.",
+    "awards": [
+      "Cine Prague AI — 공식 선정과 Honorable Mention",
+      "ANIMA-KECH(마라케시)",
+      "The AI in Anime(라스베이거스 상영)",
+      "Video Hackers Film Festival(이탈리아)",
+      "T-AIFF 쿼터파이널리스트(737편 중)",
+      "Morphic Korea 크리에이터 프로그램 1기 선정",
+      "「내 그림, 네 그림」 클린콘텐츠 정직 UCC 공모전 수상"
+    ],
+    "toolsHeading": "자체 도구",
+    "tools": [
+      {
+        "title": "멀티 플랫폼 배포",
+        "body": "원본 한 벌에서 플랫폼별 글과 언어별 자막을 만들고 예약 발행합니다."
+      },
+      {
+        "title": "장수 광고 분석",
+        "body": "오래 게시된 광고를 모아 공통점을 찾고 대본에 반영합니다."
+      }
+    ],
+    "processHeading": "진행 방식",
+    "process": [
+      { "title": "목표와 채널 확인", "body": "누구를 위해, 어디에 올릴지 먼저 맞춥니다." },
+      { "title": "촬영·AI 생성", "body": "현장에서 찍고, 필요한 컷은 AI로 만듭니다." },
+      { "title": "편집·자막 검토", "body": "컷과 음성, 언어별 자막을 함께 봅니다." },
+      { "title": "언어별 배포", "body": "플랫폼에 맞춰 올립니다." }
+    ],
+    "contactTopic": "마케팅 영상 제작"
   },
-  "footer": "Epispace — 로컬 마케팅 펌 · 제주에서 밴쿠버로 · contact@epispace.kr",
-  "phone": "010-8513-3668",
-  "phoneHref": "tel:+821085133668",
+  "webar": {
+    "heading": "WebAR · 가상 옥외광고 · 지역 상권 활성화",
+    "lead": "NFC 태그에 휴대폰을 대거나 QR을 찍으면 앱 없이 AR이 열립니다. 거리의 이야기를 따라 가게까지 걷습니다.",
+    "stats": [
+      { "value": "500명", "label": "2025년 AR 체험 고객" },
+      { "value": "3천만 원", "label": "예비관광벤처 지원금" },
+      { "value": "4편 · 1건", "label": "논문 · 특허 출원" },
+      { "value": "0개", "label": "설치할 앱" }
+    ],
+    "statsNote": "2025 한국관광공사 예비관광벤처 지원금은 사업 실적으로 표기합니다. NFC AR 특허 출원 10-2025-0123983은 등록과 구분합니다.",
+    "productsHeading": "제품 3종",
+    "products": [
+      { "title": "로컬 스토리 AR 트레일", "body": "거리를 따라 멈출 곳을 둡니다. NFC나 QR로 그 자리의 이야기가 열립니다." },
+      { "title": "행사·축제 AR", "body": "광장과 축제를 위한 포토존과 현장 미션입니다." },
+      { "title": "가상 옥외광고", "body": "물리 간판 없이 거리 위에 광고판을 띄웁니다." }
+    ],
+    "casesHeading": "사례",
+    "cases": [
+      {
+        "tag": "트레일",
+        "title": "온길 · 이중섭거리 WebAR",
+        "body": "예비관광벤처 사업으로 제작해 2025년 11월 유료 체험을 시작했습니다. 서귀포의 환상과 미술관 NFC·AR을 연결합니다.",
+        "href": "/ar.html",
+        "sample": false,
+        "image": "/assets/home/hero-ar.jpg",
+        "alt": "이중섭이 살던 방에서 휴대폰을 든 사람",
+        "frame": "frame-work"
+      },
+      {
+        "tag": "AR",
+        "title": "서귀포의 환상",
+        "body": "이중섭의 그림을 눈앞 공간에 띄운 초기 AR.",
+        "href": "/lee.html",
+        "sample": false,
+        "image": "/assets/news/youth-camp.jpg",
+        "alt": "바닷가의 서귀포의 환상 천막",
+        "frame": "frame-work"
+      },
+      {
+        "tag": "축제",
+        "title": "벚꽃 터널",
+        "body": "앱 없이 브라우저에서 열리는 축제 포토존.",
+        "href": "/cherry-blossom-ar.html",
+        "sample": false,
+        "image": "/assets/home/cherry-tunnel.jpg",
+        "alt": "벚꽃 터널 그림",
+        "frame": "frame-work"
+      },
+      {
+        "tag": "OOH",
+        "title": "가상 옥외광고 샘플",
+        "body": "물리 간판 없이 거리 위에 광고판을 띄웁니다.",
+        "href": "/virtual-ooh-ar.html",
+        "sample": false,
+        "image": "/assets/news/virtual-ooh.jpg",
+        "alt": "거리 위에 떠 있는 가상 광고판",
+        "frame": "frame-work"
+      },
+      {
+        "tag": "장면",
+        "title": "Beneath the Rain",
+        "body": "비 오는 장면을 카메라 위에 엽니다.",
+        "href": "/rain-portal-ar.html",
+        "sample": false,
+        "image": "",
+        "alt": "",
+        "frame": "frame-work",
+        "swatch": "is-rain"
+      },
+      {
+        "tag": "IP",
+        "title": "LOOK DOWN · 웅디",
+        "body": "바닥을 비추면 웅덩이에서 웅디가 올라옵니다. 마케팅 페이지의 캐릭터 영상과 이어집니다.",
+        "href": "/lookdown/",
+        "sample": false,
+        "image": "/assets/news/lookdown.jpg",
+        "alt": "실제 바닥 웅덩이 안의 웅디",
+        "frame": "frame-work"
+      }
+    ],
+    "moreHeading": "그 밖",
+    "more": [
+      "라꼬헤 AR",
+      "삼청동 AR 팝업",
+      "캐나다 원주민 VR",
+      "돌하르방 전시·팝업북",
+      "한국조각가협회 AR 전시",
+      "삼월황 MOU(협력)"
+    ],
+    "fifaNote": "FIFA AR 주소(/fifa-ar.html)는 유지하지만 지금은 홈으로 이동합니다. 체험이 복구되기 전에는 실행 링크로 안내하지 않습니다.",
+    "processHeading": "진행 방식",
+    "process": [
+      { "title": "장소와 목적 확인", "body": "어디에, 왜 걷게 할지 맞춥니다." },
+      { "title": "동선 설계", "body": "걸어서 따라갈 멈춤 지점을 잡습니다." },
+      { "title": "AR 제작", "body": "NFC와 QR로 열리는 브라우저 AR을 만듭니다." },
+      { "title": "현장 테스트", "body": "현장에서 확인하고 운영을 넘깁니다." }
+    ],
+    "contactTopic": "상권·축제·옥외광고"
+  },
+  "workshops": {
+    "heading": "AI 영상 모임 · 강의",
+    "lead": "직접 만들어 본 우리가 가르칩니다. 아는 건 다 나눕니다. 막히면 같이 만듭니다.",
+    "stats": [
+      { "value": "5회", "label": "4주간 연 모임" },
+      { "value": "21명", "label": "누적 참가" },
+      { "value": "9가지", "label": "참가자 직업" },
+      { "value": "7.5시간", "label": "총 진행 시간" }
+    ],
+    "statsNote": "밴쿠버 살롱 · 2026-11-22 ~ 12-16 · 회당 90분. ‘하루’는 아래 3회차 기록에 적습니다. 신청과 실제 참가는 구분합니다.",
+    "nextHeading": "다음 일정",
+    "next": [
+      {
+        "title": "팔리는 영상",
+        "body": "2027년 1월 예정. 90분 강의와 심화 4회 과정."
+      },
+      {
+        "title": "아하!맘스브랜딩 · 밴쿠버 맛보기",
+        "body": "오프라인 맛보기 모임. 날짜는 아직 정해지지 않았습니다."
+      }
+    ],
+    "nextCta": "다음 일정 문의하기",
+    "sessionsHeading": "지난 회차",
+    "sessions": [
+      { "date": "11/22", "title": "만든 AI 영상, 같이 봐요", "body": "3명" },
+      { "date": "11/29", "title": "크리틱", "body": "4명. 공통 고민: AI 티, 크레딧 부담." },
+      { "date": "12/06", "title": "크레딧 아끼며 실패하는 법", "body": "약 8명, 리얼터 4명. 모집 마감까지 하루. 정원 5명에 7명 신청." },
+      { "date": "12/13", "title": "프리비즈 — 누르기 전에 찍어 보기", "body": "5명 · Emily Carr" },
+      { "date": "12/16", "title": "초보 모임 첫 회", "body": "1:1 진행" }
+    ],
+    "jobsHeading": "살롱 참가 직업",
+    "jobs": "미용사 · 리얼터 · 식당 사장 · 물리치료사 · 회사원 · 디자인 전공생 · 유튜버 · 소설 작가 · 소상공인 영상 제작자",
+    "teachingHeading": "강의 이력",
+    "teaching": [
+      "제주국제연수센터 AI 영상 교육 — 4회 8시간 (2026년 1월)",
+      "제주대 특강(2026-01-05)과 캡스톤 멘토링",
+      "원격으로 가르친 제주 학생이 제주도교육감상 수상 (2026년 12월) — 학생의 성과로 표기"
+    ],
+    "labHeading": "초보자 자료실",
+    "labBody": "만들기 전에 확인할 것, 도구별 문제 해결, 연습 자료를 공개합니다. 로그인·포인트·결제는 2단계로 둡니다.",
+    "labHref": "/ko/ai-video/",
+    "labCta": "초보자 자료 보기",
+    "processHeading": "진행 방식",
+    "process": [
+      { "title": "일정 확인", "body": "열린 모임이 생기면 날짜를 올립니다." },
+      { "title": "모임 신청", "body": "짧은 신청을 보냅니다. 답장이 오기 전에는 자리가 확정되지 않습니다." },
+      { "title": "함께 제작·피드백", "body": "현장에서 만들고 같이 봅니다." },
+      { "title": "연습 자료로 복습", "body": "모임 뒤에도 연습 자료를 씁니다." }
+    ],
+    "contactTopic": "기관·단체 강의"
+  },
+  "firm": {
+    "heading": "소개",
+    "lead": "서귀포에서 시작했습니다. 지금은 밴쿠버에서 일합니다. 마케팅 펌이자 콘텐츠 스튜디오입니다. AR만 하는 회사로만 읽히지 않게 합니다.",
+    "story": [
+      "2025-05-25 사업자등록. 대표 윤수련(서강대 아트&테크 석사). CTO 송지현. 서강대 자문단.",
+      "밴쿠버 한인 업체와 한국 지자체·상권·축제 담당자와 일합니다.",
+      "채널: 인스타그램·스레드 @epispace.official · 유튜브 @Epispace · contact@epispace.kr"
+    ],
+    "proofHeading": "근거",
+    "proof": [
+      "한국관광공사 예비관광벤처 선정 (2025)",
+      "제주 서귀포 이중섭거리 WebAR 스토리 트레일",
+      "NFC 태그 AR — 특허 출원 10-2025-0123983",
+      "WOONGDEE 단편 — 영화제 선정과 수상 1",
+      "밴쿠버 살롱 — 5회, 21명 (2026년 11~12월)"
+    ]
+  },
+  "cta": {
+    "title": "문의하기",
+    "watch": "워크스루 보기",
+    "email": "이메일 — contact@epispace.kr",
+    "topicsLabel": "무엇을 문의하시나요?",
+    "topics": [
+      { "id": "marketing", "label": "마케팅 영상 제작" },
+      { "id": "webar", "label": "상권·축제·옥외광고" },
+      { "id": "workshops", "label": "모임·강의" },
+      { "id": "other", "label": "그 밖" }
+    ]
+  },
+  "sampleLabel": "예시",
+  "contactCta": "문의하기",
+  "footer": "Epispace — 마케팅 펌 · 콘텐츠 스튜디오 · 제주에서 밴쿠버로 · contact@epispace.kr",
+  "localeAlt": "en_US",
+  "geoPlacename": "서귀포시, 제주",
+  "geoPosition": "33.2472110;126.5576718",
+  "geoIcbm": "33.2472110, 126.5576718",
   "address": "제주특별자치도 서귀포시 중정로 86, 3층 302-D호",
-  "legal": "대표 윤수련 · 사업자등록번호 308-16-32557"
+  "legal": "대표 윤수련 · 사업자등록번호 308-16-32557",
+  "channels": {
+    "instagram": "https://www.instagram.com/epispace.official/",
+    "threads": "https://www.threads.net/@epispace.official",
+    "youtube": "https://www.youtube.com/@Epispace"
+  }
 }

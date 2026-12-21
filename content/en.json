@@ -9,25 +9,24 @@
   "close": "Close",
   "comingSoon": "Coming soon",
   "walkthroughVideoUrl": "",
-  "demoMailto": "mailto:contact@epispace.kr?subject=Plaza%20demo%20request",
   "emailMailto": "mailto:contact@epispace.kr",
   "meta": {
-    "title": "Epispace — Local marketing people can see, scan, and step into",
-    "description": "Local places lose foot traffic to screens. Epispace turns short-form video, street WebAR, and character IP into one marketing firm — built from live projects in Jeju and Vancouver.",
-    "ogImage": "/assets/images/og-image.jpg",
-    "ogImageAlt": "Epispace — local marketing people can see, scan, and step into"
+    "title": "Epispace — AI ads, street WebAR, and video workshops",
+    "description": "Epispace is a Vancouver-based marketing firm and content studio. We make ads with AI, turn streets into AR experiences, and teach people to make videos.",
+    "ogImage": "/assets/og-image-en.jpg",
+    "ogImageAlt": "Epispace — AI ads, street WebAR, and video workshops"
   },
   "header": {
     "logo": "Epispace",
     "logoHref": "/",
-    "navLabel": "Primary",
-    "cta": "See a 3-min walkthrough"
+    "navLabel": "Primary"
   },
   "nav": [
-    { "href": "#work", "label": "Work" },
-    { "href": "#firm", "label": "The firm" },
-    { "href": "#offer", "label": "Offer" },
-    { "href": "#contact", "label": "Contact" }
+    { "href": "/marketing/", "label": "AI Marketing", "id": "marketing" },
+    { "href": "/webar/", "label": "WebAR & Local", "id": "webar" },
+    { "href": "/workshops/", "label": "Workshops", "id": "workshops" },
+    { "href": "/firm/", "label": "About", "id": "firm" },
+    { "href": "/contact/", "label": "Contact", "id": "contact" }
   ],
   "langs": [
     { "code": "EN", "href": "/", "current": true, "hreflang": "en" },
@@ -35,204 +34,347 @@
   ],
   "hero": {
     "kicker": "Epispace · Jeju → Vancouver",
-    "headline": "Your street is open. Nobody stops.",
-    "sub": "Ads scroll past. Foot traffic thins. Epispace fixes that with marketing people can watch, scan on the spot, and walk into — built from real projects, not a pitch deck.",
-    "primaryCta": "See the work",
-    "secondaryCta": "Start a pilot — CAD $4,800",
-    "caption": "Lee Jung-seob Street, Seogwipo",
+    "lines": [
+      "We make ads with AI.",
+      "We turn streets into AR experiences.",
+      "We teach people to make videos."
+    ],
+    "sub": "A marketing firm and content studio. We also create our own characters and stories.",
+    "cta": "Contact",
     "image": "/assets/home/hero-ar.jpg",
     "alt": "A person holding a phone up in front of Lee Jung-seob’s room in Seogwipo",
     "frame": "frame-hero",
     "fit": "cover",
     "ratioNote": "3:4"
   },
-  "painHeading": "What breaks first",
-  "painLead": "Commercial streets, festivals, and local brands share the same hole.",
-  "pain": [
+  "homeStats": [
+    { "value": "100K+", "label": "Views on one Reel" },
+    { "value": "5", "label": "Official festival selections" },
+    { "value": "500", "label": "AR visitors in 2025" },
+    { "value": "21", "label": "Salon participants" }
+  ],
+  "axesHeading": "Three ways to work with us",
+  "axes": [
     {
-      "title": "Online never reaches the door.",
-      "body": "Reels and ads get views. The plaza stays quiet. There is no bridge from the phone to the street."
+      "id": "marketing",
+      "title": "AI Marketing",
+      "body": "When you need short-form and ads for a shop or brand."
     },
     {
-      "title": "The place has a story. Nothing shows it.",
-      "body": "History, makers, and seasonal events stay on signs people walk past. No reason to linger."
+      "id": "webar",
+      "title": "WebAR & Local Campaigns",
+      "body": "When you want people to walk a street and stop at a store."
     },
     {
-      "title": "One campaign dies when the budget ends.",
-      "body": "A poster run or a hired film leaves nothing ownable. Next season starts from zero."
+      "id": "workshops",
+      "title": "AI Video Workshops",
+      "body": "When you want to learn AI video — or book a class for your group."
     }
   ],
-  "workHeading": "Everything we’ve opened",
-  "workLead": "One glance. These are live pieces — each one a brick that built the firm.",
-  "work": [
-    {
-      "href": "/lee.html",
-      "tag": "AR · Seogwipo",
-      "title": "Fantasy of Seogwipo",
-      "body": "Lee Jung-seob’s picture in the space in front of you.",
-      "image": "/assets/news/youth-camp.jpg",
-      "alt": "The Fantasy of Seogwipo tent by the sea",
-      "frame": "frame-work",
-      "fit": "cover",
-      "ratioNote": "",
-      "swatch": ""
-    },
-    {
-      "href": "/ar.html",
-      "tag": "WebXR · Museum",
-      "title": "Lee Jung-seob Museum",
-      "body": "NFC + AR on a phone, opened at the museum.",
-      "image": "/assets/home/hero-ar.jpg",
-      "alt": "A phone held up inside Lee Jung-seob’s room",
-      "frame": "frame-work",
-      "fit": "cover",
-      "ratioNote": "",
-      "swatch": ""
-    },
-    {
-      "href": "/en/cherry-blossom-ar.html",
-      "tag": "Festival · Photo zone",
-      "title": "Cherry blossom tunnel",
-      "body": "Browser photo zone. Nothing to install.",
-      "image": "/assets/cherry-blossom-ar/layer1_bg.png",
-      "alt": "Cherry blossom tunnel artwork",
-      "frame": "frame-work",
-      "fit": "cover",
-      "ratioNote": "",
-      "swatch": ""
-    },
-    {
-      "href": "/en/virtual-ooh-ar.html",
-      "tag": "Street · Virtual OOH",
-      "title": "An ad over the street",
-      "body": "A sign in the air. No physical board.",
-      "image": "/assets/news/virtual-ooh.jpg",
-      "alt": "A virtual billboard hanging over a street",
-      "frame": "frame-work",
-      "fit": "cover",
-      "ratioNote": "",
-      "swatch": ""
-    },
-    {
-      "href": "/rain-portal-ar.html",
-      "tag": "AR · Scene",
-      "title": "Beneath the Rain",
-      "body": "A rain scene that opens on the camera.",
-      "image": "",
-      "alt": "",
-      "frame": "frame-work",
-      "fit": "cover",
-      "ratioNote": "",
-      "swatch": "is-rain"
-    },
-    {
-      "href": "/lookdown/",
-      "tag": "Character · IP",
-      "title": "LOOK DOWN",
-      "body": "Point at the ground. Woongdee rises from a puddle.",
-      "image": "/assets/news/lookdown.jpg",
-      "alt": "Woongdee in a puddle on a real floor",
-      "frame": "frame-work",
-      "fit": "cover",
-      "ratioNote": "",
-      "swatch": ""
-    }
-  ],
-  "firmHeading": "Those pieces gathered into a firm.",
-  "firmLead": "Not three separate services. One stack: get people to stop online, bring them to the street, leave a face that stays.",
-  "firm": [
-    {
-      "idx": "01",
-      "title": "Video that makes people stop — and visit.",
-      "body": "Creator-led short-form (Reels · TikTok · Shorts) that turns a local place into a discovery. From field shoots in Seogwipo to Vancouver brand reels with tens of thousands of organic views.",
-      "from": "Grew from festival films and on-street shoots",
-      "image": "/assets/news/the-next-step.jpg",
-      "alt": "On-street filming for a local activation",
-      "frame": "frame-firm",
-      "fit": "cover",
-      "ratioNote": "16:9"
-    },
-    {
-      "idx": "02",
-      "title": "The street tells its story. No app.",
-      "body": "WebAR trails and photo zones in the browser. Scan NFC or QR at the spot — the hidden story appears. Built for plazas, shopping streets, and festival sites.",
-      "from": "Grew from museum NFC, cherry blossom, virtual OOH, rain",
-      "image": "/assets/news/service-screens.jpg",
-      "alt": "WebAR screens from the Lee Jung-seob Street trail",
-      "frame": "frame-firm",
-      "fit": "cover",
-      "ratioNote": "16:9"
-    },
-    {
-      "idx": "03",
-      "title": "A character that outlives the campaign.",
-      "body": "Optional IP so a district or brand keeps a face after the budget ends. Start with Woongdee, or commission one for your place.",
-      "from": "Grew from LOOK DOWN and the Woongdee short film",
-      "image": "/assets/news/lookdown.jpg",
-      "alt": "Woongdee looking up from a puddle on the floor",
-      "frame": "frame-firm",
-      "fit": "cover",
-      "ratioNote": "1:1"
-    }
-  ],
-  "offerHeading": "How to buy it",
-  "offerLead": "Start small on one street. Expand what works.",
-  "bundles": [
-    {
-      "id": "starter",
-      "className": "is-main",
-      "title": "Street pilot",
-      "includes": [
-        "WebAR story-trail pilot (5 stops, 6 weeks)",
-        "Short-form video set for the district’s channels",
-        "Character option available"
-      ],
-      "price": "CAD $4,800 · Full trails from CAD $18,000"
-    },
-    {
-      "id": "event",
-      "className": "",
-      "title": "Festival / pop-up",
-      "includes": [
-        "AR photo zone + on-site missions",
-        "Event recap video"
-      ],
-      "price": "Custom quote"
-    },
-    {
-      "id": "partner",
-      "className": "",
-      "title": "Monthly partner",
-      "includes": [
-        "Monthly video + seasonal AR + quarterly roadmap"
-      ],
-      "price": "Custom quote"
-    }
-  ],
-  "priceAnchor": "Pilots CAD $4,800 · Full trails from CAD $18,000 · Single shorts from CAD $200",
-  "proofHeading": "Receipts",
-  "proof": [
-    "Korea Tourism Organization tourism-venture program (2025)",
-    "WebAR story trail live on Lee Jung-seob Street, Seogwipo",
-    "NFC-tag AR content — patent pending",
-    "WOONGDEE: Still Here, Unreflected — AI short, 10+ festivals",
-    "Local-brand reel, 60K+ organic views (@lilyyoon2026)"
-  ],
-  "processHeading": "How we work",
-  "process": [
-    { "title": "Watch first", "body": "3-min walkthrough, or a 10-min demo at your plaza" },
-    { "title": "Pilot small", "body": "Minimal deposit. We prove it with a working draft." },
-    { "title": "Scale what worked", "body": "Expand stops, video, and seasons from pilot data." }
-  ],
-  "cta": {
-    "title": "See it before you buy it.",
-    "watch": "Watch the 3-min walkthrough",
-    "demo": "Book a 10-min plaza demo",
-    "email": "Email — contact@epispace.kr"
+  "homeContactLead": "Tell us which path fits. We reply from contact@epispace.kr.",
+  "marketing": {
+    "heading": "AI marketing content",
+    "lead": "Short-form and ads in one flow: shoot, generate with AI, edit, and publish in more than one language.",
+    "stats": [
+      { "value": "105,754", "label": "Peak views on one Reel (@soori.ca)" },
+      { "value": "163K", "label": "Views in the last 30 days" },
+      { "value": "1,402", "label": "Shares on one Reel" },
+      { "value": "44.6% → 22.8%", "label": "First-3-second drop-off, cut in half" }
+    ],
+    "statsNote": "@soori.ca Insights · as of 2026-12-10. Non-followers were 96.6% of the 30-day views. We will refresh these numbers before a public launch.",
+    "casesHeading": "Cases",
+    "cases": [
+      {
+        "tag": "Reels",
+        "title": "Vancouver daily Reels",
+        "body": "Live posts and Insights from @soori.ca. Peak views and shares are not assumed to be the same post.",
+        "href": "",
+        "sample": false,
+        "image": "/assets/news/the-next-step.jpg",
+        "alt": "On-street filming for local content",
+        "frame": "frame-work"
+      },
+      {
+        "tag": "IP",
+        "title": "Woongdee",
+        "body": "Our character IP. Reels, four-panel Instagram comics, and loop Reels in English, Korean, and Traditional Chinese. LOOK DOWN continues on the WebAR page.",
+        "href": "/lookdown/",
+        "sample": false,
+        "image": "/assets/home/woongdee-still.jpg",
+        "alt": "Woongdee on a phone held over a puddle",
+        "frame": "frame-work"
+      },
+      {
+        "tag": "YouTube",
+        "title": "Vancouver business channel",
+        "body": "Long-form and Shorts. Korean versions remade in Chinese. We do not name the channel or show identifying screens.",
+        "href": "",
+        "sample": false,
+        "image": "",
+        "alt": "",
+        "frame": "frame-work",
+        "swatch": "is-rain"
+      },
+      {
+        "tag": "Farm",
+        "title": "Yoonchae Farm",
+        "body": "Marketing content for a farm brand.",
+        "href": "",
+        "sample": false,
+        "image": "/assets/news/youth-camp.jpg",
+        "alt": "Outdoor event tent by the water",
+        "frame": "frame-work"
+      },
+      {
+        "tag": "Exhibition",
+        "title": "Sculptor solo show · AI film",
+        "body": "An AI film made for a sculptor’s exhibition.",
+        "href": "",
+        "sample": false,
+        "image": "",
+        "alt": "",
+        "frame": "frame-work",
+        "swatch": ""
+      },
+      {
+        "tag": "Sample",
+        "title": "Realtor listing film",
+        "body": "A fictional realtor. Drone for the neighbourhood and exterior, moving cuts from interior photos, voice and captions, then contact details.",
+        "href": "",
+        "sample": true,
+        "image": "",
+        "alt": "",
+        "frame": "frame-work",
+        "swatch": ""
+      }
+    ],
+    "awardsHeading": "Selections and awards",
+    "awardStats": [
+      { "value": "14", "label": "Festival submissions" },
+      { "value": "5", "label": "Official selections" },
+      { "value": "1", "label": "Award" }
+    ],
+    "awardsNote": "Short film WOONGDEE: Still Here, Unreflected. Submissions, selections, and the award are listed separately.",
+    "awards": [
+      "Cine Prague AI — official selection and Honorable Mention",
+      "ANIMA-KECH (Marrakech)",
+      "The AI in Anime (Las Vegas screening)",
+      "Video Hackers Film Festival (Italy)",
+      "T-AIFF quarterfinalist (among 737 films)",
+      "Morphic Korea Creator Program, cohort 1",
+      "Clean Content Honest UCC contest award — My Picture, Your Picture"
+    ],
+    "toolsHeading": "Our tools",
+    "tools": [
+      {
+        "title": "Multi-platform publishing",
+        "body": "One master cut becomes platform copy, language captions, and scheduled posts."
+      },
+      {
+        "title": "Long-running ad analysis",
+        "body": "We collect ads that stay up a long time, pull shared patterns, and turn them into scripts."
+      }
+    ],
+    "processHeading": "How we work",
+    "process": [
+      { "title": "Goals and channels", "body": "We confirm the audience and where the film will run." },
+      { "title": "Shoot and generate", "body": "We shoot on site and generate with AI as needed." },
+      { "title": "Edit and captions", "body": "We review cuts, voice, and language captions together." },
+      { "title": "Publish", "body": "We ship language versions to each platform." }
+    ],
+    "contactTopic": "AI marketing video"
   },
-  "footer": "Epispace — local marketing firm · Jeju → Vancouver · contact@epispace.kr",
-  "phone": "010-8513-3668",
-  "phoneHref": "tel:+821085133668",
+  "webar": {
+    "heading": "WebAR · virtual OOH · local districts",
+    "lead": "Tap NFC or scan a QR. AR opens in the browser — no app. People walk the street and stop at shops.",
+    "stats": [
+      { "value": "500", "label": "AR visitors in 2025" },
+      { "value": "₩30M", "label": "Korea Tourism Organization tourism-venture grant" },
+      { "value": "4 · 1", "label": "Papers · patent application" },
+      { "value": "0", "label": "Apps to install" }
+    ],
+    "statsNote": "2025 Korea Tourism Organization tourism-venture grant, listed as program support. NFC AR patent application 10-2025-0123983 is not a grant.",
+    "productsHeading": "Three products",
+    "products": [
+      { "title": "Local story AR trail", "body": "Stops along a street. NFC or QR opens the story on the spot." },
+      { "title": "Festival and event AR", "body": "Photo zones and on-site missions for plazas and festivals." },
+      { "title": "Virtual OOH", "body": "A billboard in the air. No physical board." }
+    ],
+    "casesHeading": "Cases",
+    "cases": [
+      {
+        "tag": "Trail",
+        "title": "Ongil · Lee Jung-seob Street WebAR",
+        "body": "Built under the tourism-venture program. Paid visits began in November 2025. Linked to Fantasy of Seogwipo and the museum NFC AR.",
+        "href": "/ar.html",
+        "sample": false,
+        "image": "/assets/home/hero-ar.jpg",
+        "alt": "A phone held up inside Lee Jung-seob’s room",
+        "frame": "frame-work"
+      },
+      {
+        "tag": "AR",
+        "title": "Fantasy of Seogwipo",
+        "body": "Lee Jung-seob’s picture in the space in front of you.",
+        "href": "/lee.html",
+        "sample": false,
+        "image": "/assets/news/youth-camp.jpg",
+        "alt": "The Fantasy of Seogwipo tent by the sea",
+        "frame": "frame-work"
+      },
+      {
+        "tag": "Festival",
+        "title": "Cherry blossom tunnel",
+        "body": "Browser photo zone. Nothing to install.",
+        "href": "/en/cherry-blossom-ar.html",
+        "sample": false,
+        "image": "/assets/home/cherry-tunnel.jpg",
+        "alt": "Cherry blossom tunnel artwork",
+        "frame": "frame-work"
+      },
+      {
+        "tag": "OOH",
+        "title": "Virtual out-of-home sample",
+        "body": "A billboard over the street. No physical board.",
+        "href": "/en/virtual-ooh-ar.html",
+        "sample": false,
+        "image": "/assets/news/virtual-ooh.jpg",
+        "alt": "A virtual billboard hanging over a street",
+        "frame": "frame-work"
+      },
+      {
+        "tag": "Scene",
+        "title": "Beneath the Rain",
+        "body": "A rain scene that opens on the camera.",
+        "href": "/rain-portal-ar.html",
+        "sample": false,
+        "image": "",
+        "alt": "",
+        "frame": "frame-work",
+        "swatch": "is-rain"
+      },
+      {
+        "tag": "IP",
+        "title": "LOOK DOWN · Woongdee",
+        "body": "Point at the ground. Woongdee rises from a puddle. Continues from the marketing page.",
+        "href": "/lookdown/",
+        "sample": false,
+        "image": "/assets/news/lookdown.jpg",
+        "alt": "Woongdee in a puddle on a real floor",
+        "frame": "frame-work"
+      }
+    ],
+    "moreHeading": "Also",
+    "more": [
+      "Lacohé AR",
+      "Samcheong-dong AR pop-up",
+      "Indigenous VR in Canada",
+      "Dol hareubang exhibition and pop-up book",
+      "Korean Sculptors Association AR exhibition",
+      "Samwolhwang MOU (partnership)"
+    ],
+    "fifaNote": "FIFA AR keeps its URL (/fifa-ar.html) but currently redirects home. We will not promote a live try link until the experience is restored.",
+    "processHeading": "How we work",
+    "process": [
+      { "title": "Place and goal", "body": "We confirm the site and why people should walk it." },
+      { "title": "Route design", "body": "We plan stops people can follow on foot." },
+      { "title": "AR build", "body": "We build browser AR for NFC and QR." },
+      { "title": "Field test", "body": "We test on site and hand off operations." }
+    ],
+    "contactTopic": "District, festival, or out-of-home AR"
+  },
+  "workshops": {
+    "heading": "AI video workshops and classes",
+    "lead": "People who have made the work teach it. We share what we know. When you get stuck, we make it together.",
+    "stats": [
+      { "value": "5", "label": "Sessions in four weeks" },
+      { "value": "21", "label": "Total participants" },
+      { "value": "9", "label": "Occupations in the room" },
+      { "value": "7.5h", "label": "Total run time" }
+    ],
+    "statsNote": "Vancouver salon · 2026-11-22 to 12-16 · 90 minutes each. “One day” is listed with session 3 below. Applications and attendance are separate counts.",
+    "nextHeading": "Next sessions",
+    "next": [
+      {
+        "title": "Videos that sell",
+        "body": "Planned for January 2027. A 90-minute class plus a four-session advanced track."
+      },
+      {
+        "title": "Aha! Moms Branding · Vancouver tasting",
+        "body": "An offline tasting session. Date not set yet."
+      }
+    ],
+    "nextCta": "Ask about the next session",
+    "sessionsHeading": "Past sessions",
+    "sessions": [
+      { "date": "11/22", "title": "Watch the AI films we made", "body": "3 people" },
+      { "date": "11/29", "title": "Critique", "body": "4 people. Shared worries: looking AI-made, credit costs." },
+      { "date": "12/06", "title": "How to fail while saving credits", "body": "About 8 people, including 4 realtors. Applications closed in one day — 7 applied for 5 seats." },
+      { "date": "12/13", "title": "Previs — shoot before you press generate", "body": "5 people · Emily Carr" },
+      { "date": "12/16", "title": "Beginner salon, first meeting", "body": "Run 1:1" }
+    ],
+    "jobsHeading": "Occupations across the salon",
+    "jobs": "Hairdresser · realtor · restaurant owner · physiotherapist · office worker · design student · YouTuber · novelist · small-business video maker",
+    "teachingHeading": "Teaching history",
+    "teaching": [
+      "Jeju International Training Center AI video course — 4 sessions, 8 hours (January 2026)",
+      "Jeju National University lecture (2026-01-05) and capstone mentoring",
+      "A Jeju student taught remotely won a Jeju Superintendent of Education award (December 2026) — listed as the student’s result"
+    ],
+    "labHeading": "Beginner notes",
+    "labBody": "Public notes for what to check before you make a film, how to fix tool problems, and practice prompts. Login, points, and payment stay in a later stage.",
+    "labHref": "/ai-video/",
+    "labCta": "Open beginner notes",
+    "processHeading": "How a workshop runs",
+    "process": [
+      { "title": "Check the date", "body": "We post the next open session when it is set." },
+      { "title": "Apply", "body": "Send a short request. A seat is not confirmed until we reply." },
+      { "title": "Make and review", "body": "We make and critique together in the room." },
+      { "title": "Practice notes", "body": "You keep practice materials after the session." }
+    ],
+    "contactTopic": "Workshop or group class"
+  },
+  "firm": {
+    "heading": "About Epispace",
+    "lead": "We started in Seogwipo, Jeju. Today we work from Vancouver. A marketing firm and content studio — not only an AR company.",
+    "story": [
+      "Founded 2025-05-25. CEO Sooryeon Yoon (Sogang University Art & Technology, M.A.). CTO Jihyun Song. Advisors from Sogang University.",
+      "We work with Korean-Canadian businesses in Vancouver and with local governments, commercial streets, and festival teams in Korea.",
+      "Channels: Instagram and Threads @epispace.official · YouTube @Epispace · contact@epispace.kr"
+    ],
+    "proofHeading": "Receipts",
+    "proof": [
+      "Korea Tourism Organization tourism-venture program (2025)",
+      "WebAR story trail on Lee Jung-seob Street, Seogwipo",
+      "NFC-tag AR — patent application 10-2025-0123983",
+      "WOONGDEE short film — festival selections and one award",
+      "Vancouver salon — 5 sessions, 21 participants (Nov–Dec 2026)"
+    ]
+  },
+  "cta": {
+    "title": "Contact",
+    "watch": "Watch the walkthrough",
+    "email": "Email — contact@epispace.kr",
+    "topicsLabel": "What is this about?",
+    "topics": [
+      { "id": "marketing", "label": "AI marketing video" },
+      { "id": "webar", "label": "District, festival, or out-of-home AR" },
+      { "id": "workshops", "label": "Workshop or group class" },
+      { "id": "other", "label": "Something else" }
+    ]
+  },
+  "sampleLabel": "Sample",
+  "contactCta": "Contact",
+  "footer": "Epispace — marketing firm and content studio · Jeju → Vancouver · contact@epispace.kr",
+  "localeAlt": "ko_KR",
+  "geoPlacename": "Seogwipo, Jeju",
+  "geoPosition": "33.2472110;126.5576718",
+  "geoIcbm": "33.2472110, 126.5576718",
   "address": "302-D, 3F, 86 Jungjeong-ro, Seogwipo, Jeju",
-  "legal": "Sooryeon Yoon · Korean business registration 308-16-32557"
+  "legal": "Sooryeon Yoon · Korean business registration 308-16-32557",
+  "channels": {
+    "instagram": "https://www.instagram.com/epispace.official/",
+    "threads": "https://www.threads.net/@epispace.official",
+    "youtube": "https://www.youtube.com/@Epispace"
+  }
 }

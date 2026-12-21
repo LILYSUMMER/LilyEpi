@@ -1,0 +1,28 @@
+{
+  "redirects": [
+    { "source": "/work", "destination": "/#axes-title", "permanent": false },
+    { "source": "/work/", "destination": "/#axes-title", "permanent": false },
+    { "source": "/ko/work", "destination": "/ko/#axes-title", "permanent": false },
+    { "source": "/ko/work/", "destination": "/ko/#axes-title", "permanent": false },
+    { "source": "/offer", "destination": "/contact/", "permanent": false },
+    { "source": "/offer/", "destination": "/contact/", "permanent": false },
+    { "source": "/ko/offer", "destination": "/ko/contact/", "permanent": false },
+    { "source": "/ko/offer/", "destination": "/ko/contact/", "permanent": false },
+    { "source": "/proposal-download.html", "destination": "/contact/?topic=webar", "permanent": false },
+    { "source": "/en/proposal-download.html", "destination": "/contact/?topic=webar", "permanent": false },
+    { "source": "/ai-video", "destination": "/ko/ai-video/", "permanent": false },
+    { "source": "/ai-video/", "destination": "/ko/ai-video/", "permanent": false }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        { "key": "X-Frame-Options", "value": "SAMEORIGIN" },
+        { "key": "Permissions-Policy", "value": "camera=(self), microphone=(), geolocation=(self), payment=(self)" },
+        { "key": "Strict-Transport-Security", "value": "max-age=31536000; includeSubDomains" }
+      ]
+    }
+  ]
+}

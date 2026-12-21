@@ -3,17 +3,87 @@
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
     <url>
         <loc>https://epispace.kr/</loc>
-        <lastmod>2026-11-01</lastmod>
+        <lastmod>2026-12-21</lastmod>
         <xhtml:link rel="alternate" hreflang="en" href="https://epispace.kr/"/>
         <xhtml:link rel="alternate" hreflang="ko" href="https://epispace.kr/ko/"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://epispace.kr/"/>
     </url>
     <url>
         <loc>https://epispace.kr/ko/</loc>
-        <lastmod>2026-11-01</lastmod>
+        <lastmod>2026-12-21</lastmod>
         <xhtml:link rel="alternate" hreflang="en" href="https://epispace.kr/"/>
         <xhtml:link rel="alternate" hreflang="ko" href="https://epispace.kr/ko/"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://epispace.kr/"/>
+    </url>
+    <url>
+        <loc>https://epispace.kr/marketing/</loc>
+        <lastmod>2026-12-21</lastmod>
+        <xhtml:link rel="alternate" hreflang="en" href="https://epispace.kr/marketing/"/>
+        <xhtml:link rel="alternate" hreflang="ko" href="https://epispace.kr/ko/marketing/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://epispace.kr/marketing/"/>
+    </url>
+    <url>
+        <loc>https://epispace.kr/ko/marketing/</loc>
+        <lastmod>2026-12-21</lastmod>
+        <xhtml:link rel="alternate" hreflang="en" href="https://epispace.kr/marketing/"/>
+        <xhtml:link rel="alternate" hreflang="ko" href="https://epispace.kr/ko/marketing/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://epispace.kr/marketing/"/>
+    </url>
+    <url>
+        <loc>https://epispace.kr/webar/</loc>
+        <lastmod>2026-12-21</lastmod>
+        <xhtml:link rel="alternate" hreflang="en" href="https://epispace.kr/webar/"/>
+        <xhtml:link rel="alternate" hreflang="ko" href="https://epispace.kr/ko/webar/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://epispace.kr/webar/"/>
+    </url>
+    <url>
+        <loc>https://epispace.kr/ko/webar/</loc>
+        <lastmod>2026-12-21</lastmod>
+        <xhtml:link rel="alternate" hreflang="en" href="https://epispace.kr/webar/"/>
+        <xhtml:link rel="alternate" hreflang="ko" href="https://epispace.kr/ko/webar/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://epispace.kr/webar/"/>
+    </url>
+    <url>
+        <loc>https://epispace.kr/workshops/</loc>
+        <lastmod>2026-12-21</lastmod>
+        <xhtml:link rel="alternate" hreflang="en" href="https://epispace.kr/workshops/"/>
+        <xhtml:link rel="alternate" hreflang="ko" href="https://epispace.kr/ko/workshops/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://epispace.kr/workshops/"/>
+    </url>
+    <url>
+        <loc>https://epispace.kr/ko/workshops/</loc>
+        <lastmod>2026-12-21</lastmod>
+        <xhtml:link rel="alternate" hreflang="en" href="https://epispace.kr/workshops/"/>
+        <xhtml:link rel="alternate" hreflang="ko" href="https://epispace.kr/ko/workshops/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://epispace.kr/workshops/"/>
+    </url>
+    <url>
+        <loc>https://epispace.kr/firm/</loc>
+        <lastmod>2026-12-21</lastmod>
+        <xhtml:link rel="alternate" hreflang="en" href="https://epispace.kr/firm/"/>
+        <xhtml:link rel="alternate" hreflang="ko" href="https://epispace.kr/ko/firm/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://epispace.kr/firm/"/>
+    </url>
+    <url>
+        <loc>https://epispace.kr/ko/firm/</loc>
+        <lastmod>2026-12-21</lastmod>
+        <xhtml:link rel="alternate" hreflang="en" href="https://epispace.kr/firm/"/>
+        <xhtml:link rel="alternate" hreflang="ko" href="https://epispace.kr/ko/firm/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://epispace.kr/firm/"/>
+    </url>
+    <url>
+        <loc>https://epispace.kr/contact/</loc>
+        <lastmod>2026-12-21</lastmod>
+        <xhtml:link rel="alternate" hreflang="en" href="https://epispace.kr/contact/"/>
+        <xhtml:link rel="alternate" hreflang="ko" href="https://epispace.kr/ko/contact/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://epispace.kr/contact/"/>
+    </url>
+    <url>
+        <loc>https://epispace.kr/ko/contact/</loc>
+        <lastmod>2026-12-21</lastmod>
+        <xhtml:link rel="alternate" hreflang="en" href="https://epispace.kr/contact/"/>
+        <xhtml:link rel="alternate" hreflang="ko" href="https://epispace.kr/ko/contact/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://epispace.kr/contact/"/>
     </url>
     <url>
         <loc>https://epispace.kr/news.html</loc>
@@ -72,19 +142,5 @@
     <url>
         <loc>https://epispace.kr/lookdown/</loc>
         <lastmod>2026-11-01</lastmod>
-    </url>
-    <url>
-        <loc>https://epispace.kr/proposal-download.html</loc>
-        <lastmod>2026-10-05</lastmod>
-        <xhtml:link rel="alternate" hreflang="ko" href="https://epispace.kr/proposal-download.html"/>
-        <xhtml:link rel="alternate" hreflang="en" href="https://epispace.kr/en/proposal-download.html"/>
-        <xhtml:link rel="alternate" hreflang="x-default" href="https://epispace.kr/proposal-download.html"/>
-    </url>
-    <url>
-        <loc>https://epispace.kr/en/proposal-download.html</loc>
-        <lastmod>2026-10-05</lastmod>
-        <xhtml:link rel="alternate" hreflang="ko" href="https://epispace.kr/proposal-download.html"/>
-        <xhtml:link rel="alternate" hreflang="en" href="https://epispace.kr/en/proposal-download.html"/>
-        <xhtml:link rel="alternate" hreflang="x-default" href="https://epispace.kr/proposal-download.html"/>
     </url>
 </urlset>

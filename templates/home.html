@@ -6,13 +6,21 @@
     <title>{{meta.title}}</title>
     <meta name="description" content="{{meta.description}}">
     <meta name="robots" content="index, follow">
+    <meta name="author" content="Epispace">
     <meta name="theme-color" content="#00A76A">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' https://www.googletagmanager.com https://www.google-analytics.com; connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; img-src 'self' data: https://www.google-analytics.com https://www.googletagmanager.com; style-src 'self'; font-src 'self'; form-action 'self' mailto:; upgrade-insecure-requests">
+    <meta name="geo.region" content="KR-49">
+    <meta name="geo.placename" content="{{geoPlacename}}">
+    <meta name="geo.position" content="{{geoPosition}}">
+    <meta name="ICBM" content="{{geoIcbm}}">
     <link rel="canonical" href="{{canonical}}">
-    <link rel="alternate" hreflang="en" href="https://epispace.kr/">
-    <link rel="alternate" hreflang="ko" href="https://epispace.kr/ko/">
-    <link rel="alternate" hreflang="x-default" href="https://epispace.kr/">
+    <link rel="alternate" hreflang="en" href="{{hreflangEn}}">
+    <link rel="alternate" hreflang="ko" href="{{hreflangKo}}">
+    <link rel="alternate" hreflang="x-default" href="{{hreflangEn}}">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="{{locale}}">
+    <meta property="og:locale:alternate" content="{{localeAlt}}">
     <meta property="og:site_name" content="Epispace">
     <meta property="og:url" content="{{canonical}}">
     <meta property="og:title" content="{{meta.title}}">
@@ -26,26 +34,13 @@
     <meta name="twitter:description" content="{{meta.description}}">
     <meta name="twitter:image" content="https://epispace.kr{{meta.ogImage}}">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-    <link rel="preload" href="https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-7Bold.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-4Regular.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/fonts/Pretendard.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/fonts/Paperlogy-Bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/assets/site.css">
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-DXQEGVBYP8"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-DXQEGVBYP8');
-    </script>
+    <script src="/assets/analytics.js"></script>
     <script type="application/ld+json">
-    {
-        "@context": "https://schema.org",
-        "@type": "Organization",
-        "name": "Epispace",
-        "url": "{{canonical}}",
-        "email": "contact@epispace.kr",
-        "description": {{{metaDescriptionJson}}}
-    }
+    {{{jsonLd}}}
     </script>
 </head>
 <body data-video-url="{{walkthroughVideoUrl}}" data-soon="{{comingSoon}}">
@@ -58,7 +53,7 @@
             </nav>
             <div class="bar-end">
                 <nav class="lang" aria-label="{{langLabel}}">{{{langHtml}}}</nav>
-                <button class="cta header-cta js-watch" type="button">{{header.cta}}</button>
+                <a class="cta header-cta" href="{{contactHref}}">{{contactLabel}}</a>
                 <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" data-menu-button>
                     <span class="visually-hidden">{{menuLabel}}</span>
                     <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2">
@@ -69,98 +64,18 @@
         </div>
         <div class="wrap menu" id="menu" data-menu hidden>
             {{{menuHtml}}}
-            <button class="cta js-watch" type="button">{{header.cta}}</button>
+            <a class="cta" href="{{contactHref}}">{{contactLabel}}</a>
         </div>
     </header>
 
     <main id="main">
-        <section class="hero" aria-labelledby="hero-title">
-            <div class="hero-media" aria-hidden="true">
-                {{{heroMedia}}}
-            </div>
-            <div class="hero-veil"></div>
-            <div class="wrap hero-copy">
-                <p class="brand-mark">{{header.logo}}</p>
-                <p class="kicker">{{hero.kicker}}</p>
-                <h1 id="hero-title">{{hero.headline}}</h1>
-                <p class="lede">{{hero.sub}}</p>
-                <div class="hero-actions">
-                    <a class="cta" href="#work">{{hero.primaryCta}}</a>
-                    <a class="text-link" href="#offer">{{hero.secondaryCta}}</a>
-                </div>
-                <p class="hero-cap">{{hero.caption}}</p>
-            </div>
-        </section>
-
-        <section id="pain" class="pain" aria-labelledby="pain-title">
-            <div class="wrap">
-                <p class="section-label">01</p>
-                <h2 id="pain-title">{{painHeading}}</h2>
-                <p class="lede">{{painLead}}</p>
-                <ol class="pain-list">{{{painHtml}}}</ol>
-            </div>
-        </section>
-
-        <section id="work" class="work" aria-labelledby="work-title">
-            <div class="wrap">
-                <p class="section-label">02</p>
-                <h2 id="work-title">{{workHeading}}</h2>
-                <p class="lede">{{workLead}}</p>
-                <ul class="work-wall">{{{workHtml}}}</ul>
-            </div>
-        </section>
-
-        <section id="firm" class="firm" aria-labelledby="firm-title">
-            <div class="wrap">
-                <p class="section-label">03</p>
-                <h2 id="firm-title">{{firmHeading}}</h2>
-                <p class="lede">{{firmLead}}</p>
-                <div class="firm-stack">{{{firmHtml}}}</div>
-            </div>
-        </section>
-
-        <section id="offer" class="offer" aria-labelledby="offer-title">
-            <div class="wrap">
-                <p class="section-label">04</p>
-                <h2 id="offer-title">{{offerHeading}}</h2>
-                <p class="lede">{{offerLead}}</p>
-            </div>
-            <div class="bundles">{{{bundlesHtml}}}</div>
-            <p class="price-strip">{{priceAnchor}}</p>
-        </section>
-
-        <section id="proof" class="proof" aria-labelledby="proof-title">
-            <div class="wrap">
-                <h2 id="proof-title">{{proofHeading}}</h2>
-                <ul class="proof-list">{{{proofHtml}}}</ul>
-            </div>
-        </section>
-
-        <section id="process" aria-labelledby="process-title">
-            <div class="wrap">
-                <h2 id="process-title">{{processHeading}}</h2>
-                <ol class="steps">{{{processHtml}}}</ol>
-            </div>
-        </section>
-
-        <section id="contact" class="contact" aria-labelledby="contact-title">
-            <div class="wrap">
-                <h2 id="contact-title">{{cta.title}}</h2>
-                <div class="cta-row">
-                    <button class="cta js-watch" type="button">{{cta.watch}}</button>
-                    <a class="cta cta-line" href="{{demoMailto}}">{{cta.demo}}</a>
-                    <a class="cta cta-line" href="{{emailMailto}}">{{cta.email}}</a>
-                </div>
-                <p class="reach"><a href="{{phoneHref}}">{{phone}}</a></p>
-                <p class="reach">{{address}}</p>
-            </div>
-        </section>
+        {{{main}}}
     </main>
 
     <footer class="site-footer">
         <div class="wrap">
+            <nav class="foot-nav" aria-label="{{header.navLabel}}">{{{navHtml}}}</nav>
             <p>{{footer}}</p>
-            <p><a href="{{phoneHref}}">{{phone}}</a></p>
             <p>{{address}}</p>
             <p>{{legal}}</p>
         </div>
