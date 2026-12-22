@@ -222,7 +222,8 @@ lighthouse https://your-site.com --output html
 ## 📞 문의
 
 - **Email**: contact@epispace.kr
-- **Instagram**: [@epispace.official](https://www.instagram.com/epispace.official/)
+- **Instagram (studio)**: [@epispace.official](https://www.instagram.com/epispace.official/)
+- **Instagram (WOONGDEE)**: [@0oo00oog](https://www.instagram.com/0oo00oog/)
 - **Blog**: [브런치](https://brunch.co.kr/@sooryeonyoun)
 
 ## 📄 라이선스

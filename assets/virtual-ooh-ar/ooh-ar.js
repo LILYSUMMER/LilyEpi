@@ -914,7 +914,7 @@ function fillCard(lang) {
     el.textContent = copy[el.dataset.card];
   });
   // 중국어·일본어 홈페이지는 없어서, 한국어가 아니면 영어 홈페이지의 문의로 보냅니다.
-  sheet.querySelector('[data-card="cta"]').href = lang === 'ko' ? '/index.html#contact' : '/en/index.html#contact';
+  sheet.querySelector('[data-card="cta"]').href = lang === 'ko' ? '/ko/contact/' : '/contact/';
 }
 
 function openSheet() {
