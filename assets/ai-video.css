@@ -15,11 +15,26 @@
 .sum strong { display: block; font-size: clamp(1.5rem, 4vw, 2rem); line-height: 1.25; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
 .sum span { display: block; margin-top: 0.3rem; color: var(--mute); font-size: 0.95rem; }
 
+.guides { background: var(--wash); }
+.guide-list { margin: 2rem 0 0; border-top: 2px solid var(--ink); }
+.guide-list > div {
+  display: grid;
+  gap: 0.75rem 2rem;
+  padding: 1.5rem 0;
+  border-bottom: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+.guide-list dt { font-weight: 700; font-size: 1.3rem; line-height: 1.4; }
+.guide-list dt span { display: block; font-size: 1rem; color: var(--green-ink); }
+.guide-list dd { margin: 0; }
+.guide-list dd:last-child { border-left: 3px solid var(--green); padding-left: 1rem; }
+.guide-list dd:last-child b { color: var(--green-ink); margin-right: 0.25rem; }
+
 .chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1.75rem 0 1.25rem; }
 .chip { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0.4rem 1rem; border: 1.5px solid var(--ink); background: #fff; color: var(--ink); font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; }
 .chip[aria-pressed="true"] { background: var(--ink); color: #fff; }
 
-.note { border-top: 1px solid var(--line); }
+.note { border-top: 1px solid var(--line); color: var(--ink); font-size: 1rem; }
 .note:last-child { border-bottom: 1px solid var(--line); }
 .note[hidden] { display: none; }
 .note summary { display: grid; grid-template-columns: 1fr auto; gap: 0.15rem 1rem; align-items: start; padding: 1.1rem 0; cursor: pointer; list-style: none; }
@@ -71,6 +86,7 @@
 .hand .lede { color: rgba(244, 244, 244, 0.82); }
 
 @media (min-width: 900px) {
+  .guide-list > div { grid-template-columns: 1fr 2fr 2fr; align-items: start; }
   .start { padding: 5rem 0; }
   .start-grid { grid-template-columns: 1.1fr 0.9fr; align-items: center; gap: 4rem; }
   .calc { padding: 2rem; }

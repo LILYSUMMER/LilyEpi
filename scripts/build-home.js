@@ -485,6 +485,25 @@ function assertCopy(html, file) {
   if (/혁신|최초|압도적/.test(html)) throw new Error(file + ' uses banned hype wording');
 }
 
+// The beginner guides are hand-authored, so they do not pass through the page renderer.
+function assertBeginnerNotes(lang, labHref) {
+  const route = href(lang, 'ai-video');
+  if (labHref !== route) throw new Error(`${lang} workshops must link to ${route}`);
+  const file = path.join(root, route, 'index.html');
+  const html = fs.readFileSync(file, 'utf8');
+  assertCopy(html, file);
+  if (!html.includes('class="guide-list"') || html.includes('원문')) {
+    throw new Error(`${file} must show the guide summaries inline`);
+  }
+  const page = new URL(route, 'https://epispace.kr');
+  for (const [, , target] of html.matchAll(/<a\b[^>]*?\bhref\s*=\s*(["'])(.*?)\1/gi)) {
+    const url = new URL(target, page);
+    if (url.origin === page.origin) continue;
+    if (url.protocol === 'mailto:' && url.pathname === 'contact@epispace.kr') continue;
+    throw new Error(`${file} links outside Epispace: ${target}`);
+  }
+}
+
 function decorate(base, pageId) {
   const meta = pageMeta(base, pageId);
   return {
@@ -529,6 +548,7 @@ function main() {
   const ko = readJson('ko.json');
   assertSameKeys(en, ko);
   [['en', en], ['ko', ko]].forEach(([lang, data]) => {
+    assertBeginnerNotes(lang, data.workshops.labHref);
     PAGE_IDS.forEach((id) => {
       const file = id === 'home'
         ? (lang === 'ko' ? 'ko/index.html' : 'index.html')
