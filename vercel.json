@@ -9,9 +9,7 @@
     { "source": "/ko/offer", "destination": "/ko/contact/", "permanent": false },
     { "source": "/ko/offer/", "destination": "/ko/contact/", "permanent": false },
     { "source": "/proposal-download.html", "destination": "/contact/?topic=webar", "permanent": false },
-    { "source": "/en/proposal-download.html", "destination": "/contact/?topic=webar", "permanent": false },
-    { "source": "/ai-video", "destination": "/ko/ai-video/", "permanent": false },
-    { "source": "/ai-video/", "destination": "/ko/ai-video/", "permanent": false }
+    { "source": "/en/proposal-download.html", "destination": "/contact/?topic=webar", "permanent": false }
   ],
   "headers": [
     {

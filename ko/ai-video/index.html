@@ -3,214 +3,69 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AI 영상 노트 — 지금 할 것 하나만 | Epispace</title>
-    <meta name="description" content="클링, 힉스필드, 런웨이, 구글 플로우 가이드를 읽고 문제마다 먼저 할 것 하나로 줄였습니다. 원문 링크와 7일 챌린지, 영상 진단도 있습니다.">
+    <title>초보자 자료 — 지금 할 것 하나만 | Epispace</title>
+    <meta name="description" content="AI 영상을 만들 때 막히는 문제를 먼저 할 것 하나로 줄였습니다. 문제 해결, 연습 문장, 7일 연습표는 모두 이 페이지에 있습니다.">
     <meta name="robots" content="index, follow">
+    <meta name="author" content="Epispace">
     <meta name="theme-color" content="#00A76A">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' https://www.googletagmanager.com https://www.google-analytics.com; connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; img-src 'self' data: https://www.google-analytics.com https://www.googletagmanager.com; style-src 'self'; font-src 'self'; form-action 'self' mailto:; upgrade-insecure-requests">
+    <meta name="geo.region" content="KR-49">
+    <meta name="geo.placename" content="서귀포시, 제주">
     <link rel="canonical" href="https://epispace.kr/ko/ai-video/">
+    <link rel="alternate" hreflang="en" href="https://epispace.kr/ai-video/">
+    <link rel="alternate" hreflang="ko" href="https://epispace.kr/ko/ai-video/">
+    <link rel="alternate" hreflang="x-default" href="https://epispace.kr/ai-video/">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="ko_KR">
     <meta property="og:site_name" content="Epispace">
     <meta property="og:url" content="https://epispace.kr/ko/ai-video/">
-    <meta property="og:title" content="AI 영상 노트 — 지금 할 것 하나만 | Epispace">
-    <meta property="og:description" content="클링, 힉스필드, 런웨이, 구글 플로우 가이드를 읽고 문제마다 먼저 할 것 하나로 줄였습니다. 원문 링크와 7일 챌린지, 영상 진단도 있습니다.">
+    <meta property="og:title" content="초보자 자료 — 지금 할 것 하나만 | Epispace">
+    <meta property="og:description" content="AI 영상을 만들 때 막히는 문제를 먼저 할 것 하나로 줄였습니다. 문제 해결, 연습 문장, 7일 연습표는 모두 이 페이지에 있습니다.">
+    <meta property="og:image" content="https://epispace.kr/assets/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Epispace — AI 광고 영상, 거리 WebAR, AI 영상 모임">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="preload" href="/assets/fonts/Pretendard.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/fonts/Paperlogy-Bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/assets/site.css">
+    <link rel="stylesheet" href="/assets/ai-video.css">
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-DXQEGVBYP8"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-DXQEGVBYP8');
-    </script>
-    <style>
-      h1, h2 { line-height: 1.16; }
-      h3 { line-height: 1.3; }
-      .start { background: var(--void); color: #f4f4f4; padding: 3.5rem 0; }
-      .start-grid { display: grid; gap: 2.5rem; }
-      .start h1 { color: #fff; font-size: clamp(2.3rem, 6vw, 4.2rem); }
-      .start .lede { color: rgba(244,244,244,.82); }
-      .start .text-link { font-weight: 700; text-underline-offset: .22em; }
-      .calc { background: #fff; color: var(--ink); padding: 1.5rem; }
-      .calc h2 { font-size: 1.35rem; letter-spacing: -.03em; margin-bottom: 1.1rem; }
-      .row { display: grid; grid-template-columns: 1fr auto; gap: .1rem 1rem; align-items: center; margin-bottom: .8rem; }
-      .row label { font-weight: 500; }
-      .row output { font-weight: 700; font-variant-numeric: tabular-nums; }
-      .row input[type=range] { grid-column: 1 / -1; width: 100%; height: 1.75rem; margin: 0; accent-color: var(--green); }
-      .costs { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; padding-top: .9rem; border-top: 1px solid var(--line); }
-      .costs label { font-size: .9rem; color: var(--mute); }
-      .costs input { display: block; width: 100%; min-height: 2.75rem; margin-top: .25rem; padding: .4rem .7rem; border: 1px solid #8a8a8a; border-radius: 0; font: inherit; color: var(--ink); background: #fff; }
-      .sum { margin-top: 1.1rem; padding-top: 1rem; border-top: 2px solid var(--ink); }
-      .sum strong { display: block; font-size: clamp(1.5rem, 4vw, 2rem); line-height: 1.25; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
-      .sum span { display: block; margin-top: .3rem; color: var(--mute); font-size: .95rem; }
-      .chips { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1.75rem 0 1.25rem; }
-      .chip { min-height: 2.75rem; padding: .4rem 1rem; border: 1.5px solid var(--ink); background: #fff; color: var(--ink); font: inherit; font-weight: 700; cursor: pointer; }
-      .chip[aria-pressed=true] { background: var(--ink); color: #fff; }
-      .note { border-top: 1px solid var(--line); }
-      .note:last-child { border-bottom: 1px solid var(--line); }
-      .note[hidden] { display: none; }
-      .note summary { display: grid; grid-template-columns: 1fr auto; gap: .15rem 1rem; align-items: center; padding: 1.1rem 0; cursor: pointer; list-style: none; }
-      .note summary::-webkit-details-marker { display: none; }
-      .note summary::after { content: "+"; grid-column: 2; grid-row: 1 / span 2; font-size: 1.7rem; line-height: 1; color: var(--green-ink); }
-      .note[open] summary::after { content: "−"; }
-      .note-cat { grid-column: 1; color: var(--blue); font-size: .85rem; font-weight: 700; }
-      .note-q { grid-column: 1; font-size: 1.25rem; font-weight: 700; letter-spacing: -.03em; line-height: 1.35; }
-      .note-body { padding: 0 0 1.6rem; max-width: 42rem; }
-      .note-body ol { margin: .4rem 0 1rem; padding-left: 1.3rem; }
-      .note-body li { margin: .35rem 0; }
-      .note-else { padding: .9rem 1rem; background: var(--wash); }
-      .note-else b { display: block; }
-      .challenge { background: var(--wash); }
-      .facts { display: flex; flex-wrap: wrap; gap: .5rem 1.75rem; margin: 1.4rem 0 0; padding: 0; list-style: none; font-weight: 700; }
-      .days { list-style: none; margin: 2rem 0 0; padding: 0; border-top: 2px solid var(--ink); }
-      .days li { display: grid; grid-template-columns: 3rem 1fr; gap: .1rem 1rem; align-items: center; padding: .8rem 0; border-bottom: 1px solid var(--line); }
-      .stamp { grid-row: 1 / span 2; width: 3rem; height: 3rem; border: 1.5px solid var(--ink); background: #fff; color: var(--ink); font: inherit; font-size: 1.25rem; font-weight: 700; cursor: pointer; }
-      .stamp[aria-pressed=true] { background: var(--green-ink); border-color: var(--green-ink); color: #fff; }
-      .t small { display: block; color: var(--mute); font-size: .88rem; line-height: 1.4; }
-      .prog { margin-top: 2rem; }
-      .prog p b { display: block; font-size: 1.25rem; letter-spacing: -.03em; }
-      .prog p span { color: var(--mute); }
-      .bar7 { height: .6rem; margin-top: .75rem; background: #d5d5d5; }
-      .bar7 i { display: block; width: 0; height: 100%; background: var(--green); transition: width .25s ease; }
-      .prog + .days { margin-top: 1.25rem; }
-      .after { display: grid; gap: 1.75rem; margin-top: 2rem; }
-      .after ul { margin: .5rem 0 0; padding-left: 1.2rem; }
-      .after p { margin: .3rem 0 .9rem; color: var(--mute); }
-      .store { background: var(--void); color: #f4f4f4; }
-      .store h2 { color: #fff; }
-      .store .lede { color: rgba(244,244,244,.82); }
-      .earn { margin: 1.75rem 0 0; }
-      .earn div { display: flex; justify-content: space-between; gap: 1rem; padding: .85rem 0; border-top: 1px solid rgba(255,255,255,.25); }
-      .earn dd { margin: 0; font-weight: 700; color: #7fe0b5; }
-      .balance { margin-top: 1.25rem; font-size: 1.35rem; font-weight: 700; letter-spacing: -.03em; }
-      .item { padding: 1.5rem; background: #fff; color: var(--ink); }
-      .item h3 { font-size: 1.6rem; }
-      .item ul { display: flex; flex-wrap: wrap; gap: .2rem 1.1rem; margin: 1rem 0; padding: 0; list-style: none; font-weight: 700; }
-      .item-meta { margin-bottom: 1.1rem; color: var(--mute); font-size: .95rem; }
-      .item .form-note { margin-top: .7rem; }
-      .asks { margin: 2rem 0 0; border-top: 2px solid var(--ink); }
-      .asks div { padding: 1rem 0; border-bottom: 1px solid var(--line); }
-      .asks dt { font-size: 1.15rem; font-weight: 700; letter-spacing: -.02em; }
-      .asks dd { margin: 0; color: var(--mute); }
-      .apply { margin-top: 2.5rem; }
-      .notfit { margin-top: 1.25rem; color: var(--mute); }
-      .notfit b { display: block; color: var(--ink); }
-      .log-form { background: #fff; padding: 1.1rem 1rem 1.4rem; }
-      .pair { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
-      #log { width: min(100% - 2rem, 32rem); }
-      [data-member-only][hidden] { display: none !important; }
-      .c { grid-column: 2; color: #5a5a5a; font-size: .92rem; }
-      .c.on { color: var(--green-ink); font-weight: 700; }
-      .act { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1.25rem; margin-top: 1.75rem; }
-      .act p { color: var(--mute); max-width: 32rem; }
-      .two { display: grid; gap: 2rem; }
-      .get { margin: 0; padding: 0; list-style: none; border-top: 2px solid var(--ink); }
-      .get li { padding: .9rem 0; border-bottom: 1px solid var(--line); }
-      .tag-price { margin-top: 1.25rem; font-size: 1.5rem; font-weight: 700; letter-spacing: -.03em; line-height: 1.3; }
-      .tag-price small { display: block; margin-top: .25rem; font-size: 1rem; font-weight: 400; letter-spacing: 0; color: var(--mute); }
-      .hand { background: var(--void); color: #f4f4f4; }
-      .hand h2 { color: #fff; }
-      .hand .lede { color: rgba(244,244,244,.82); }
-      .hand .cta-line { color: #fff; box-shadow: inset 0 0 0 1.5px #fff; }
-      .hand .cta-line:hover { background: #fff; color: var(--ink); }
-      .note-one { grid-column: 1; margin-top: .2rem; color: var(--green-ink); font-weight: 700; line-height: 1.5; }
-      .note summary { align-items: start; }
-      .note summary::after { grid-row: 1 / span 3; align-self: center; }
-      .sub { margin: 1.25rem 0 .5rem; font-size: 1.05rem; }
-      .tools { margin: 0 0 1.1rem; }
-      .tools div { padding: .7rem 0; border-top: 1px solid var(--line); }
-      .tools dt { font-weight: 700; }
-      .tools dd { margin: 0; color: var(--mute); }
-      .tools a { color: var(--green-ink); font-weight: 700; white-space: nowrap; text-underline-offset: .2em; }
-      .copy { margin: 0 0 1.1rem; padding: 1rem; border: 1.5px solid var(--ink); }
-      .copy p[lang] { font-weight: 700; word-break: normal; }
-      .copy .ko { margin: .25rem 0 .75rem; color: var(--mute); }
-      .save { margin-top: 1rem; }
-      .checked { margin-top: 1.25rem; color: var(--mute); font-size: .95rem; }
-      .fights { background: var(--void); color: #f4f4f4; }
-      .fights h2, .fights h3 { color: #fff; }
-      .fights .lede { color: rgba(244,244,244,.82); }
-      .fight-grid { display: grid; gap: 2.5rem; margin-top: 2rem; }
-      .fight { display: flex; flex-direction: column; }
-      .fight .tools { flex: 1; margin-top: .6rem; }
-      .fight .tools div { border-color: rgba(255,255,255,.22); }
-      .fight .tools dd { color: rgba(244,244,244,.82); }
-      .fight .tools a { color: #7fe0b5; }
-      .verdict { padding: 1.1rem; background: #fff; color: var(--ink); }
-      .verdict b { display: block; font-size: 1.15rem; line-height: 1.45; }
-      .verdict span { display: block; margin-top: .4rem; color: var(--mute); font-size: .95rem; }
-      .links { list-style: none; margin: 1.75rem 0 0; padding: 0; border-top: 2px solid var(--ink); }
-      .links li { display: grid; gap: .1rem 1.5rem; padding: .95rem 0; border-bottom: 1px solid var(--line); }
-      .links a { font-weight: 700; text-underline-offset: .2em; }
-      .links span { color: var(--mute); }
-      .links small { color: #5a5a5a; font-size: .9rem; }
-      .get { margin-top: 1.5rem !important; }
-      .order { display: grid; gap: 1rem; padding: 1.5rem; background: var(--wash); }
-      .order[hidden] { display: none; }
-      .order label { font-weight: 700; }
-      .order input:not([type=checkbox]), .order textarea { display: block; width: 100%; min-height: 3rem; margin-top: .35rem; padding: .6rem .8rem; border: 1px solid #8a8a8a; border-radius: 0; background: #fff; color: var(--ink); font: inherit; font-weight: 400; }
-      .order .check { display: flex; gap: .7rem; align-items: start; font-weight: 400; }
-      .order .check input { flex: none; width: 1.35rem; height: 1.35rem; margin: .15rem 0 0; accent-color: var(--green); }
-      .order .cta[disabled] { background: #5a5a5a; cursor: default; }
-      .form-note { color: var(--mute); font-size: .95rem; }
-      .form-note.bad { color: #b3260f; font-weight: 700; }
-      .member-btn { padding: .3rem .8rem; font-size: .95rem; white-space: nowrap; }
-      .member-btn[hidden], .save[hidden], .act[hidden] { display: none; }
-      #member { width: min(100% - 2rem, 28rem); }
-      .member-body { display: grid; gap: .8rem; padding: 1.25rem 1rem 1.5rem; }
-      .member-body h3 { margin: .6rem 0 0; font-size: 1.1rem; }
-      .member-body .big { width: 100%; min-height: 3.1rem; font-size: 1.05rem; }
-      .member-body .kakao { background: #fee500; color: #191600; }
-      .member-body .kakao:hover { background: #f2d900; }
-      .member-body ul { list-style: none; margin: 0; padding: 0; }
-      .member-body li { padding: .7rem 0; border-top: 1px solid var(--line); }
-      .member-body small { display: block; color: var(--mute); font-size: .92rem; }
-      @media (min-width: 900px) {
-        .fight-grid { grid-template-columns: repeat(3, 1fr); gap: 2rem; }
-        .links li { grid-template-columns: 1.1fr 1.6fr 6rem; align-items: baseline; }
-      }
-      .site-footer { border-top: 1px solid #333; }
-      @media (min-width: 900px) {
-        .start { padding: 5rem 0; }
-        .start-grid { grid-template-columns: 1.1fr .9fr; align-items: center; gap: 4rem; }
-        .calc { padding: 2rem; }
-        .days li { grid-template-columns: 3rem 1fr 8rem; gap: .1rem 1.25rem; }
-        .stamp { grid-row: 1; }
-        .after { grid-template-columns: 1fr 1fr; gap: 4rem; }
-        .asks div { display: grid; grid-template-columns: 1fr 1.3fr; gap: 2rem; }
-        .c { grid-column: 3; text-align: right; }
-        .two { grid-template-columns: 1fr 1fr; gap: 4rem; }
-      }
-    </style>
+    <script src="/assets/analytics.js"></script>
 </head>
 <body>
     <a class="skip" href="#main">본문으로 건너뛰기</a>
     <header class="site-header">
         <div class="wrap bar">
-            <a class="logo" href="/ko/"><img src="/assets/epispace-logo.png" alt="Epispace 홈" width="86" height="36"></a>
+            <a class="logo" href="/ko/"><img src="/assets/epispace-logo.png" alt="Epispace" width="86" height="36"></a>
             <nav class="nav" aria-label="주요">
-                <a href="#notes">막힌 곳 찾기</a>
-                <a href="#fights">헷갈리는 조언</a>
-                <a href="#challenge">7일 챌린지</a>
-                <a href="#review">영상 진단</a>
-                <a href="#partner">맡기기</a>
+                <a href="/ko/marketing/">AI 마케팅</a>
+                <a href="/ko/webar/">WebAR·상권</a>
+                <a href="/ko/workshops/">AI 영상 모임</a>
+                <a href="/ko/firm/">소개</a>
+                <a href="/ko/contact/">문의하기</a>
             </nav>
             <div class="bar-end">
-                <button class="chip member-btn" type="button" data-member hidden>로그인</button>
-                <a class="cta header-cta" href="#challenge">챌린지 보기</a>
+                <nav class="lang" aria-label="언어"><a href="/ai-video/" hreflang="en">EN</a>
+<span aria-hidden="true">|</span>
+<a href="/ko/ai-video/" hreflang="ko" aria-current="page">KO</a></nav>
+                <a class="cta header-cta" href="/ko/contact/">문의하기</a>
                 <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" data-menu-button>
                     <span class="visually-hidden">메뉴</span>
-                    <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+                    <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M4 7h16M4 12h16M4 17h16"></path>
+                    </svg>
                 </button>
             </div>
         </div>
         <div class="wrap menu" id="menu" data-menu hidden>
-                <a href="#notes">막힌 곳 찾기</a>
-                <a href="#fights">헷갈리는 조언</a>
-                <a href="#challenge">7일 챌린지</a>
-                <a href="#review">영상 진단</a>
-                <a href="#partner">맡기기</a>
+            <a href="/ko/marketing/">AI 마케팅</a>
+            <a href="/ko/webar/">WebAR·상권</a>
+            <a href="/ko/workshops/">AI 영상 모임</a>
+            <a href="/ko/firm/">소개</a>
+            <a href="/ko/contact/">문의하기</a>
+            <a class="cta" href="/ko/contact/">문의하기</a>
         </div>
     </header>
 
@@ -218,24 +73,20 @@
         <section class="start" aria-labelledby="start-title">
             <div class="wrap start-grid">
                 <div>
-                    <p class="kicker">AI 영상 노트</p>
+                    <p class="kicker">초보자 자료</p>
                     <h1 id="start-title">AI 영상,<br>지금 할 것 하나만.</h1>
-                    <p class="lede">정보가 너무 많아서 시작을 못 하셨나요? 클링, 힉스필드, 런웨이, 구글 플로우의 가이드를 읽고 문제마다 먼저 할 것 하나로 줄였습니다.</p>
+                    <p class="lede">정보가 너무 많아서 시작을 못 하셨나요? 우리가 직접 만들며 정리한 방법을 이 페이지에 모두 적었습니다. 문제마다 먼저 할 것 하나만 따라 하시면 됩니다.</p>
                     <div class="hero-actions">
                         <a class="cta" href="#notes">막힌 곳 찾기</a>
                         <a class="text-link" href="#challenge">7일 동안 1편 만들기</a>
                     </div>
                 </div>
-                <form class="calc" aria-labelledby="calc-title" onsubmit="return false">
+                <form class="calc" aria-labelledby="calc-title">
                     <h2 id="calc-title">내 영상, 몇 번 만들게 될까?</h2>
                     <div class="row"><label for="cuts">컷 수</label><output id="o-cuts" for="cuts">3컷</output><input id="cuts" type="range" min="1" max="10" value="3"></div>
                     <div class="row"><label for="imgs">컷마다 이미지 시도</label><output id="o-imgs" for="imgs">4번</output><input id="imgs" type="range" min="1" max="10" value="4"></div>
                     <div class="row"><label for="vids">컷마다 영상 시도</label><output id="o-vids" for="vids">3번</output><input id="vids" type="range" min="1" max="10" value="3"></div>
-                    <div class="costs">
-                        <label>이미지 1회 크레딧<input id="ci" type="number" min="0" inputmode="numeric" placeholder="선택"></label>
-                        <label>영상 1회 크레딧<input id="cv" type="number" min="0" inputmode="numeric" placeholder="선택"></label>
-                    </div>
-                    <div class="sum" aria-live="polite"><strong id="total">이미지 12회, 영상 9회</strong><span id="tip">쓰는 툴의 1회 크레딧을 넣으면 합계가 나옵니다.</span></div>
+                    <div class="sum" aria-live="polite"><strong id="total">이미지 12회, 영상 9회</strong><span>이미지가 마음에 든 다음에 영상을 만들면 횟수를 줄일 수 있습니다.</span></div>
                 </form>
             </div>
         </section>
@@ -243,155 +94,201 @@
         <section id="notes" aria-labelledby="notes-title">
             <div class="wrap">
                 <h2 id="notes-title">어디서 막혔나요?</h2>
-                <p class="lede">초록 글씨 한 줄만 따라 해도 됩니다. 더 필요할 때만 열어 보세요.</p>
-                <div class="chips" role="group" aria-label="문제 종류"><button type="button" class="chip" data-filter="all" aria-pressed="true">전체</button><button type="button" class="chip" data-filter="start" aria-pressed="false">시작</button><button type="button" class="chip" data-filter="credit" aria-pressed="false">크레딧</button><button type="button" class="chip" data-filter="look" aria-pressed="false">AI 티</button><button type="button" class="chip" data-filter="move" aria-pressed="false">움직임</button><button type="button" class="chip" data-filter="edit" aria-pressed="false">편집</button></div>
+                <p class="lede">초록 글씨 한 줄만 따라 해도 됩니다. 더 필요할 때만 열어 보세요. 필요한 설명은 이 페이지 안에 있습니다.</p>
+                <nav class="chips" aria-label="이 페이지 안의 순서">
+                    <a class="chip" href="#notes">문제</a>
+                    <a class="chip" href="#rules">우리 기준</a>
+                    <a class="chip" href="#challenge">7일 연습</a>
+                </nav>
+                <div class="chips" role="group" aria-label="문제 종류">
+                    <button type="button" class="chip" data-filter="all" aria-pressed="true">전체</button>
+                    <button type="button" class="chip" data-filter="start" aria-pressed="false">시작</button>
+                    <button type="button" class="chip" data-filter="credit" aria-pressed="false">크레딧</button>
+                    <button type="button" class="chip" data-filter="look" aria-pressed="false">AI 티</button>
+                    <button type="button" class="chip" data-filter="move" aria-pressed="false">움직임</button>
+                    <button type="button" class="chip" data-filter="edit" aria-pressed="false">편집</button>
+                </div>
                 <div>
-                    <details class="note" id="note-idea" data-cat="start" data-note="idea" data-title="무슨 영상을 만들지 모르겠어요">
+                    <details class="note" data-cat="start">
                         <summary><span class="note-cat">시작</span><span class="note-q">무슨 영상을 만들지 모르겠어요</span><span class="note-one">누구에게 무엇을 알릴지 한 문장이 나올 때까지 툴을 열지 마세요.</span></summary>
                         <div class="note-body">
-                            <ol><li>“동네 이웃에게 겨울 메뉴를 알린다”처럼 한 문장을 적습니다.</li><li>그 문장을 보여 줄 장면을 3개만 고릅니다.</li><li>전체 길이는 15초로 정합니다.</li></ol>
+                            <ol>
+                                <li>“동네 이웃에게 겨울 메뉴를 알린다”처럼 한 문장을 적습니다.</li>
+                                <li>그 문장을 보여 줄 장면을 3개만 고릅니다.</li>
+                                <li>전체 길이는 15초로 정합니다.</li>
+                            </ol>
                             <p class="note-else"><b>여기서 멈추세요</b> 한 문장이 안 나오면 보여 줄 사람 한 명의 이름부터 적으세요.</p>
-                            <button type="button" class="chip save" data-save="idea" aria-pressed="false" hidden>내 페이지에 저장</button>
                         </div>
                     </details>
-                    <details class="note" id="note-tools" data-cat="start" data-note="tools" data-title="툴이 너무 많아서 못 고르겠어요">
-                        <summary><span class="note-cat">시작</span><span class="note-q">툴이 너무 많아서 못 고르겠어요</span><span class="note-one">이미 결제했거나 무료로 써 볼 수 있는 툴 하나로 첫 편을 끝내세요.</span></summary>
+                    <details class="note" data-cat="start">
+                        <summary><span class="note-cat">시작</span><span class="note-q">툴이 너무 많아서 못 고르겠어요</span><span class="note-one">이미 쓰는 툴 하나로 첫 편을 끝내세요.</span></summary>
                         <div class="note-body">
-                            <ol><li>이미지, 영상, 편집에 툴을 하나씩만 정합니다.</li><li>첫 편을 끝낼 때까지 새 툴을 열지 않습니다.</li><li>끝낸 뒤 부족했던 기능 한 가지만 보고 바꿉니다.</li></ol>
-                            <h3 class="sub">내가 쓰는 툴에서는</h3>
-                            <dl class="tools"><div><dt>클링 4.0</dt><dd>한 번에 3~30초까지 만듭니다. 긴 장면을 끊지 않고 보여 줄 때 맞습니다. <a href="https://kling.ai/quickstart/kling-4-model-user-guide" target="_blank" rel="noopener">원문</a></dd></div><div><dt>구글 플로우 (Veo 3.1 Lite)</dt><dd>4, 6, 8초로 짧게 만듭니다. 컷을 나눠 이어 붙일 때 맞습니다. <a href="https://support.google.com/flow/answer/16352836?hl=en" target="_blank" rel="noopener">원문</a></dd></div><div><dt>힉스필드</dt><dd>같은 사람이 계속 나오는 시리즈라면 인물을 등록해 쓸 수 있습니다. 유료 요금제가 필요합니다. <a href="https://higgsfield.ai/blog/keep-ai-character-consistent" target="_blank" rel="noopener">원문</a></dd></div></dl>
-                            <p class="note-else"><b>여기서 멈추세요</b> 첫 15초를 끝내기 전에는 1년 요금제를 결제하지 마세요.</p>
-                            <button type="button" class="chip save" data-save="tools" aria-pressed="false" hidden>내 페이지에 저장</button>
+                            <ol>
+                                <li>이미지, 영상, 편집에 툴을 하나씩만 정합니다.</li>
+                                <li>첫 편을 끝낼 때까지 새 툴을 열지 않습니다.</li>
+                                <li>긴 장면 하나가 필요하면 한 번에 길게 만들고, 짧은 컷을 이어 붙일 생각이면 짧게 만듭니다.</li>
+                            </ol>
+                            <p class="note-else"><b>여기서 멈추세요</b> 첫 15초를 끝내기 전에는 툴을 바꾸지 마세요.</p>
                         </div>
                     </details>
-                    <details class="note" id="note-change" data-cat="credit" data-note="change" data-title="고칠수록 더 이상해져요">
+                    <details class="note" data-cat="credit">
                         <summary><span class="note-cat">크레딧</span><span class="note-q">고칠수록 더 이상해져요</span><span class="note-one">한 번에 하나만 바꾸세요.</span></summary>
                         <div class="note-body">
-                            <ol><li>꼭 필요한 움직임 하나만 짧게 적습니다.</li><li>결과를 보고 한 가지만 더하거나 바꿉니다.</li><li>무엇을 바꿨는지 한 줄로 남깁니다.</li></ol>
-                            <h3 class="sub">내가 쓰는 툴에서는</h3>
-                            <dl class="tools"><div><dt>런웨이</dt><dd>단순한 문장으로 시작해 조금씩 더하면서 차이를 보라고 안내합니다. <a href="https://help.runwayml.com/hc/en-us/articles/48324313115155-Image-to-Video-Prompting-Guide" target="_blank" rel="noopener">원문</a></dd></div><div><dt>힉스필드</dt><dd>컷이 바뀔 때 장소나 각도 중 하나만 바꾸라고 합니다. <a href="https://higgsfield.ai/blog/how-to-avoid-distortions-ai-videos" target="_blank" rel="noopener">원문</a></dd></div><div><dt>클링 4.0</dt><dd>분위기를 뜻하는 말보다 화면에 보이는 것을 적으라고 합니다. <a href="https://kling.ai/quickstart/kling-4-model-user-guide" target="_blank" rel="noopener">원문</a></dd></div></dl>
+                            <ol>
+                                <li>꼭 필요한 움직임 하나만 짧게 적습니다.</li>
+                                <li>결과를 보고 한 가지만 더하거나 바꿉니다.</li>
+                                <li>무엇을 바꿨는지 한 줄로 남깁니다.</li>
+                                <li>분위기 말보다 화면에 보이는 것을 적습니다.</li>
+                            </ol>
                             <p class="note-else"><b>여기서 멈추세요</b> 세 번 실패하면 문장이 아니라 장면을 바꾸세요.</p>
-                            <button type="button" class="chip save" data-save="change" aria-pressed="false" hidden>내 페이지에 저장</button>
                         </div>
                     </details>
-                    <details class="note" id="note-credit" data-cat="credit" data-note="credit" data-title="영상을 뽑다가 크레딧이 끝나요">
-                        <summary><span class="note-cat">크레딧</span><span class="note-q">영상을 뽑다가 크레딧이 끝나요</span><span class="note-one">영상 말고 이미지에서 실패하세요.</span></summary>
+                    <details class="note" data-cat="credit">
+                        <summary><span class="note-cat">크레딧</span><span class="note-q">영상을 뽑다가 횟수가 끝나요</span><span class="note-one">영상 말고 이미지에서 실패하세요.</span></summary>
                         <div class="note-body">
-                            <ol><li>이미지가 마음에 든 다음에만 영상으로 만듭니다.</li><li>가장 어려운 컷을 먼저 시험합니다. 안 되면 일찍 계획을 바꿀 수 있습니다.</li><li>빠른 모델로 움직임을 확인하고 마지막에만 좋은 모델을 씁니다.</li></ol>
-                            <h3 class="sub">내가 쓰는 툴에서는</h3>
-                            <dl class="tools"><div><dt>힉스필드</dt><dd>안내된 예시에서 이미지 한 번은 0.125크레딧, 5초 영상(Seedance 2.5, 1080p) 한 번은 80크레딧입니다. 640배 차이입니다. <a href="https://higgsfield.ai/blog/keep-ai-character-consistent" target="_blank" rel="noopener">원문</a></dd></div><div><dt>클링 4.0 Flash</dt><dd>자주 만들 때 쓰라고 나온 빠른 모델입니다. 화질은 720p까지입니다. <a href="https://kling.ai/quickstart/kling-4-model-user-guide" target="_blank" rel="noopener">원문</a></dd></div><div><dt>구글 플로우</dt><dd>만들기 전에 입력창 설정에서 모델과 크레딧을 확인할 수 있습니다. <a href="https://support.google.com/flow/answer/16352836?hl=en" target="_blank" rel="noopener">원문</a></dd></div></dl>
+                            <ol>
+                                <li>이미지가 마음에 든 다음에만 영상으로 만듭니다.</li>
+                                <li>가장 어려운 컷을 먼저 시험합니다. 안 되면 일찍 계획을 바꿀 수 있습니다.</li>
+                                <li>움직임만 볼 때는 빠른 설정을 쓰고, 마지막에만 좋은 설정을 씁니다.</li>
+                                <li>만들기 전에 쓰는 툴 화면에서 이번 생성에 드는 횟수를 확인합니다.</li>
+                            </ol>
                             <p class="note-else"><b>여기서 멈추세요</b> 정해 둔 횟수를 다 쓰면 그중 가장 나은 것으로 편집까지 가세요.</p>
-                            <button type="button" class="chip save" data-save="credit" aria-pressed="false" hidden>내 페이지에 저장</button>
                         </div>
                     </details>
-                    <details class="note" id="note-ai-look" data-cat="look" data-note="ai-look" data-title="딱 봐도 AI 같아요">
+                    <details class="note" data-cat="look">
                         <summary><span class="note-cat">AI 티</span><span class="note-q">딱 봐도 AI 같아요</span><span class="note-one">직접 찍은 사진에서 시작하고, 마지막에 현장 소리를 넣으세요.</span></summary>
                         <div class="note-body">
-                            <ol><li>글로만 만들지 말고 실제 사진을 첫 장면으로 넣습니다.</li><li>“고급스러운” 대신 빛의 방향, 낡은 정도, 재질을 적습니다.</li><li>편집할 때 필름 입자를 아주 약하게 넣습니다.</li></ol>
-                            <div class="copy"><p lang="en">Soft window light from the left, worn wooden counter, faint steam rising from the cup.</p><p class="ko">왼쪽 창에서 드는 부드러운 빛, 낡은 나무 카운터, 컵에서 옅게 오르는 김</p><button type="button" class="chip" data-copy="Soft window light from the left, worn wooden counter, faint steam rising from the cup.">영어 문장 복사</button></div>
-                            <h3 class="sub">내가 쓰는 툴에서는</h3>
-                            <dl class="tools"><div><dt>클링 4.0</dt><dd>“프리미엄 느낌”, “빈티지 느낌” 같은 말을 조명과 물건 묘사로 바꾸라고 합니다. <a href="https://kling.ai/quickstart/kling-4-model-user-guide" target="_blank" rel="noopener">원문</a></dd></div><div><dt>루마</dt><dd>사진에서 시작하고, 후반 작업에서 입자와 소리를 더하는 방법을 권합니다. <a href="https://lumalabs.ai/news/prompt-realistic-ai-videos" target="_blank" rel="noopener">원문</a></dd></div></dl>
+                            <ol>
+                                <li>글로만 만들지 말고 실제 사진을 첫 장면으로 넣습니다.</li>
+                                <li>“고급스러운” 대신 빛의 방향, 낡은 정도, 재질을 적습니다.</li>
+                                <li>편집할 때 필름 입자는 휴대폰에서 겨우 보일 만큼만 넣습니다.</li>
+                            </ol>
+                            <div class="copy">
+                                <p lang="en">Soft window light from the left, worn wooden counter, faint steam rising from the cup.</p>
+                                <p class="ko">왼쪽 창에서 드는 부드러운 빛, 낡은 나무 카운터, 컵에서 옅게 오르는 김</p>
+                                <button type="button" class="chip" data-copy="Soft window light from the left, worn wooden counter, faint steam rising from the cup." data-label="영어 문장 복사">영어 문장 복사</button>
+                            </div>
                             <p class="note-else"><b>여기서 멈추세요</b> 휴대폰 크기로 봤을 때 안 거슬리면 더 고치지 마세요.</p>
-                            <button type="button" class="chip save" data-save="ai-look" aria-pressed="false" hidden>내 페이지에 저장</button>
                         </div>
                     </details>
-                    <details class="note" id="note-face" data-cat="look" data-note="face" data-title="컷마다 얼굴이 달라져요">
-                        <summary><span class="note-cat">AI 티</span><span class="note-q">컷마다 얼굴이 달라져요</span><span class="note-one">한 편만 만들면 기준 사진 1장, 시리즈면 인물 등록을 쓰세요.</span></summary>
+                    <details class="note" data-cat="look">
+                        <summary><span class="note-cat">AI 티</span><span class="note-q">컷마다 얼굴이 달라져요</span><span class="note-one">기준 사진 1장을 정하고, 모든 컷에 그 사진을 넣으세요.</span></summary>
                         <div class="note-body">
-                            <ol><li>정면 얼굴이 잘 보이는 이미지 하나를 기준으로 정합니다.</li><li>모든 컷에 그 이미지를 넣고, 글에는 얼굴 대신 움직임만 적습니다.</li><li>얼굴이 작게 나오는 먼 컷은 줄이거나 가까이 잡습니다.</li></ol>
-                            <h3 class="sub">내가 쓰는 툴에서는</h3>
-                            <dl class="tools"><div><dt>힉스필드 Soul ID</dt><dd>한 사람의 사진 20~80장으로 인물을 등록합니다. 등록에 25~30크레딧이 듭니다. <a href="https://higgsfield.ai/blog/keep-ai-character-consistent" target="_blank" rel="noopener">원문</a></dd></div><div><dt>클링 4.0</dt><dd>인물마다 이미지를 따로 넣고, 무엇을 유지할지 각각 적습니다. <a href="https://kling.ai/quickstart/kling-4-model-user-guide" target="_blank" rel="noopener">원문</a></dd></div></dl>
+                            <ol>
+                                <li>정면 얼굴이 잘 보이는 이미지 하나를 기준으로 정합니다.</li>
+                                <li>모든 컷에 그 이미지를 넣고, 글에는 얼굴 대신 움직임만 적습니다.</li>
+                                <li>얼굴이 작게 나오는 먼 컷은 줄이거나 가까이 잡습니다.</li>
+                                <li>같은 사람이 계속 나오는 시리즈이고, 쓰는 툴에 인물 등록이 있으면 그때 등록합니다.</li>
+                            </ol>
                             <p class="note-else"><b>여기서 멈추세요</b> 손, 뒷모습, 물건 컷으로 바꿀 수 있다면 얼굴을 맞추지 않아도 됩니다. 다른 사람의 사진은 허락을 받고 쓰세요.</p>
-                            <button type="button" class="chip save" data-save="face" aria-pressed="false" hidden>내 페이지에 저장</button>
                         </div>
                     </details>
-                    <details class="note" id="note-text" data-cat="look" data-note="text" data-title="글자와 로고가 깨져요">
+                    <details class="note" data-cat="look">
                         <summary><span class="note-cat">AI 티</span><span class="note-q">글자와 로고가 깨져요</span><span class="note-one">글자는 편집할 때 올리세요.</span></summary>
                         <div class="note-body">
-                            <ol><li>영상에는 글자가 들어갈 빈자리만 남깁니다.</li><li>자막과 로고는 편집 앱에서 실제 파일로 올립니다.</li><li>제품에 적힌 글자가 중요하면 실제 사진 컷을 씁니다.</li></ol>
-                            <div class="copy"><p lang="en">No subtitles. No background music.</p><p class="ko">자막 없음. 배경 음악 없음.</p><button type="button" class="chip" data-copy="No subtitles. No background music.">영어 문장 복사</button></div>
-                            <h3 class="sub">내가 쓰는 툴에서는</h3>
-                            <dl class="tools"><div><dt>클링 4.0</dt><dd>글자와 로고가 움직여도 안정적이라고 소개합니다. 이 모델을 쓴다면 한 번은 시험해 볼 만합니다. <a href="https://kling.ai/quickstart/kling-4-model-user-guide" target="_blank" rel="noopener">원문</a></dd></div><div><dt>클링 4.0</dt><dd>자막과 배경 음악이 저절로 붙을 수 있습니다. 필요 없으면 둘 다 빼 달라고 적습니다. <a href="https://kling.ai/quickstart/kling-4-model-user-guide" target="_blank" rel="noopener">원문</a></dd></div></dl>
+                            <ol>
+                                <li>영상에는 글자가 들어갈 빈자리만 남깁니다.</li>
+                                <li>자막과 로고는 편집 앱에서 실제 파일로 올립니다.</li>
+                                <li>제품에 적힌 글자가 중요하면 실제 사진 컷을 씁니다.</li>
+                                <li>자막과 배경 음악이 저절로 붙으면 둘 다 빼 달라고 적습니다.</li>
+                            </ol>
+                            <div class="copy">
+                                <p lang="en">No subtitles. No background music.</p>
+                                <p class="ko">자막 없음. 배경 음악 없음.</p>
+                                <button type="button" class="chip" data-copy="No subtitles. No background music." data-label="영어 문장 복사">영어 문장 복사</button>
+                            </div>
                             <p class="note-else"><b>여기서 멈추세요</b> 상호나 가격처럼 틀리면 안 되는 글자는 AI에 맡기지 마세요.</p>
-                            <button type="button" class="chip save" data-save="text" aria-pressed="false" hidden>내 페이지에 저장</button>
                         </div>
                     </details>
-                    <details class="note" id="note-hands" data-cat="move" data-note="hands" data-title="손이나 물건이 휘어요">
+                    <details class="note" data-cat="move">
                         <summary><span class="note-cat">움직임</span><span class="note-q">손이나 물건이 휘어요</span><span class="note-one">움직임 대신 시작 자세와 끝 자세를 적으세요.</span></summary>
                         <div class="note-body">
-                            <ol><li>첫 장면 이미지에서 손이 멀쩡한지 먼저 봅니다.</li><li>시작할 때와 끝날 때 손이 어디 있는지 적습니다.</li><li>결과가 나오면 손부터 확인합니다.</li></ol>
-                            <div class="copy"><p lang="en">Start: right hand rests beside the cup. End: right hand holds the handle, cup still on the table.</p><p class="ko">시작: 오른손이 컵 옆에 있다. 끝: 오른손이 손잡이를 잡고, 컵은 그대로 탁자 위에 있다.</p><button type="button" class="chip" data-copy="Start: right hand rests beside the cup. End: right hand holds the handle, cup still on the table.">영어 문장 복사</button></div>
-                            <h3 class="sub">내가 쓰는 툴에서는</h3>
-                            <dl class="tools"><div><dt>런웨이</dt><dd>첫 이미지의 흐릿한 손이나 얼굴은 영상에서 더 나빠질 수 있다고 합니다. <a href="https://help.runwayml.com/hc/en-us/articles/48324313115155-Image-to-Video-Prompting-Guide" target="_blank" rel="noopener">원문</a></dd></div><div><dt>힉스필드</dt><dd>손 설명을 맨 앞에 쓰고, 그 손 모양을 찍은 사진을 함께 넣으라고 합니다. <a href="https://higgsfield.ai/blog/ai-video-hands-faces" target="_blank" rel="noopener">원문</a></dd></div></dl>
+                            <ol>
+                                <li>첫 장면 이미지에서 손이 멀쩡한지 먼저 봅니다.</li>
+                                <li>시작할 때와 끝날 때 손이 어디 있는지 적습니다.</li>
+                                <li>결과가 나오면 손부터 확인합니다.</li>
+                            </ol>
+                            <div class="copy">
+                                <p lang="en">Start: right hand rests beside the cup. End: right hand holds the handle, cup still on the table.</p>
+                                <p class="ko">시작: 오른손이 컵 옆에 있다. 끝: 오른손이 손잡이를 잡고, 컵은 그대로 탁자 위에 있다.</p>
+                                <button type="button" class="chip" data-copy="Start: right hand rests beside the cup. End: right hand holds the handle, cup still on the table." data-label="영어 문장 복사">영어 문장 복사</button>
+                            </div>
                             <p class="note-else"><b>여기서 멈추세요</b> 손으로 만지는 장면이 꼭 필요하면 그 컷만 직접 찍는 편이 빠릅니다.</p>
-                            <button type="button" class="chip save" data-save="hands" aria-pressed="false" hidden>내 페이지에 저장</button>
                         </div>
                     </details>
-                    <details class="note" id="note-camera" data-cat="move" data-note="camera" data-title="카메라가 제멋대로 움직여요">
+                    <details class="note" data-cat="move">
                         <summary><span class="note-cat">움직임</span><span class="note-q">카메라가 제멋대로 움직여요</span><span class="note-one">카메라 움직임은 하나만 적고, 멈추게 하려면 고정이라고 쓰세요.</span></summary>
                         <div class="note-body">
-                            <ol><li>다가가기, 옆으로 가기, 고정 중 하나만 고릅니다.</li><li>사진에 흔들린 흔적이 있으면 다른 사진으로 바꿉니다.</li><li>끝 장면이 중요하면 마지막 이미지도 함께 넣습니다.</li></ol>
-                            <div class="copy"><p lang="en">Locked-off camera. Only the steam moves.</p><p class="ko">고정 카메라. 김만 움직인다.</p><button type="button" class="chip" data-copy="Locked-off camera. Only the steam moves.">영어 문장 복사</button></div>
-                            <h3 class="sub">내가 쓰는 툴에서는</h3>
-                            <dl class="tools"><div><dt>런웨이</dt><dd>카메라가 고정되어 있다고 분명히 적는 방법을 안내합니다. 사진 속 움직임과 반대로 쓰지 말라고도 합니다. <a href="https://help.runwayml.com/hc/en-us/articles/48324313115155-Image-to-Video-Prompting-Guide" target="_blank" rel="noopener">원문</a></dd></div><div><dt>클링 4.0</dt><dd>키프레임 메뉴에서 첫 장면과 마지막 장면을 정할 수 있습니다. <a href="https://kling.ai/quickstart/kling-4-model-user-guide" target="_blank" rel="noopener">원문</a></dd></div><div><dt>구글 플로우 (Veo 3.1 Lite)</dt><dd>첫 장면만, 또는 첫 장면과 마지막 장면을 함께 넣을 수 있습니다. <a href="https://support.google.com/flow/answer/16352836?hl=en" target="_blank" rel="noopener">원문</a></dd></div><div><dt>힉스필드</dt><dd>빠른 회전과 갑작스러운 방향 전환을 피하라고 합니다. <a href="https://higgsfield.ai/blog/how-to-avoid-distortions-ai-videos" target="_blank" rel="noopener">원문</a></dd></div></dl>
+                            <ol>
+                                <li>다가가기, 옆으로 가기, 고정 중 하나만 고릅니다.</li>
+                                <li>사진에 흔들린 흔적이 있으면 다른 사진으로 바꿉니다.</li>
+                                <li>끝 장면이 중요하면 마지막 이미지도 함께 넣습니다.</li>
+                                <li>빠른 회전과 갑작스러운 방향 전환은 넣지 않습니다.</li>
+                            </ol>
+                            <div class="copy">
+                                <p lang="en">Locked-off camera. Only the steam moves.</p>
+                                <p class="ko">고정 카메라. 김만 움직인다.</p>
+                                <button type="button" class="chip" data-copy="Locked-off camera. Only the steam moves." data-label="영어 문장 복사">영어 문장 복사</button>
+                            </div>
                             <p class="note-else"><b>여기서 멈추세요</b> 움직임이 두 개 필요하면 컷을 둘로 나누세요.</p>
-                            <button type="button" class="chip save" data-save="camera" aria-pressed="false" hidden>내 페이지에 저장</button>
                         </div>
                     </details>
-                    <details class="note" id="note-join" data-cat="edit" data-note="join" data-title="컷을 이어도 어색해요">
+                    <details class="note" data-cat="edit">
                         <summary><span class="note-cat">편집</span><span class="note-q">컷을 이어도 어색해요</span><span class="note-one">앞 컷의 마지막 장면을 다음 컷의 첫 장면으로 쓰세요.</span></summary>
                         <div class="note-body">
-                            <ol><li>앞 영상의 마지막 장면을 이미지로 저장합니다.</li><li>그 이미지로 다음 컷을 시작합니다.</li><li>빛 설명은 모든 컷에 똑같이 복사합니다.</li></ol>
-                            <div class="copy"><p lang="en">One continuous take in the same place, same light.</p><p class="ko">같은 장소, 같은 빛에서 한 번에 이어지는 장면</p><button type="button" class="chip" data-copy="One continuous take in the same place, same light.">영어 문장 복사</button></div>
-                            <h3 class="sub">내가 쓰는 툴에서는</h3>
-                            <dl class="tools"><div><dt>런웨이</dt><dd>긴 장면은 마지막 장면을 꺼내 다음 영상에 넣으라고 안내합니다. <a href="https://help.runwayml.com/hc/en-us/articles/48324313115155-Image-to-Video-Prompting-Guide" target="_blank" rel="noopener">원문</a></dd></div><div><dt>힉스필드</dt><dd>짧게 만들어 같은 방법으로 잇고, 빛과 렌즈 설명을 똑같이 쓰라고 합니다. <a href="https://higgsfield.ai/blog/how-to-avoid-distortions-ai-videos" target="_blank" rel="noopener">원문</a></dd></div></dl>
+                            <ol>
+                                <li>앞 영상의 마지막 장면을 이미지로 저장합니다.</li>
+                                <li>그 이미지로 다음 컷을 시작합니다.</li>
+                                <li>빛 설명은 모든 컷에 똑같이 복사합니다.</li>
+                            </ol>
+                            <div class="copy">
+                                <p lang="en">One continuous take in the same place, same light.</p>
+                                <p class="ko">같은 장소, 같은 빛에서 한 번에 이어지는 장면</p>
+                                <button type="button" class="chip" data-copy="One continuous take in the same place, same light." data-label="영어 문장 복사">영어 문장 복사</button>
+                            </div>
                             <p class="note-else"><b>여기서 멈추세요</b> 장소가 바뀌는 컷은 억지로 잇지 말고 소리만 이어 주세요.</p>
-                            <button type="button" class="chip save" data-save="join" aria-pressed="false" hidden>내 페이지에 저장</button>
                         </div>
                     </details>
                 </div>
-                <p class="checked">2026년 12월 16일에 원문을 확인했습니다. 툴은 자주 바뀌니, 크레딧과 기능은 만들기 전에 한 번 더 보세요.</p>
+                <p class="checked">툴의 기능과 횟수는 자주 바뀝니다. 만들기 전에 쓰는 툴 화면에서 한 번 더 확인하세요.</p>
             </div>
         </section>
 
-        <section id="fights" class="fights" aria-labelledby="ft-title">
+        <section id="rules" class="rules" aria-labelledby="rules-title">
             <div class="wrap">
-                <h2 id="ft-title">서로 다르게 말하는 조언</h2>
-                <p class="lede">검색할수록 헷갈리는 이유입니다. 원문을 나란히 놓고 하나로 정했습니다.</p>
-                <div class="fight-grid">
-                <article class="fight">
-                    <h3>“이상한 손 금지”처럼 빼고 싶은 것을 적어야 하나요?</h3>
-                    <dl class="tools"><div><dt>적으라는 글</dt><dd>클링, 하이루오처럼 따로 적는 칸이 있으면 “여분의 손가락” 같은 말을 넣으라고 합니다. <a href="https://aitoolsguidebook.com/en/articles/ai-video-hands-disappear-during-motion/" target="_blank" rel="noopener">원문</a></dd></div><div><dt>클링 4.0 공식 가이드</dt><dd>그런 말이 오히려 오류를 늘릴 수 있고, 꼭 필요한 것은 자막과 배경 음악을 빼는 말뿐이라고 합니다. <a href="https://kling.ai/quickstart/kling-4-model-user-guide" target="_blank" rel="noopener">원문</a></dd></div><div><dt>공식 가이드 비교</dt><dd>Seedance 2.5도 자막과 소리에만 쓰고, Veo 3.1은 뺄 대상을 이름으로 적습니다. <a href="https://scenemakers.club/guides/ai-video-prompts" target="_blank" rel="noopener">원문</a></dd></div></dl>
-                    <p class="verdict"><b>원하는 모습을 적으세요. 빼는 말은 자막과 음악에만 쓰세요.</b><span>툴과 버전마다 안내가 다른데, 이 방법은 세 공식 가이드와 모두 어긋나지 않습니다.</span></p>
-                </article>
-                <article class="fight">
-                    <h3>프롬프트는 길게 써야 하나요, 짧게 써야 하나요?</h3>
-                    <dl class="tools"><div><dt>런웨이</dt><dd>사진에 이미 있는 것은 다시 쓰지 말고 움직임만 적으라고 합니다. <a href="https://help.runwayml.com/hc/en-us/articles/48324313115155-Image-to-Video-Prompting-Guide" target="_blank" rel="noopener">원문</a></dd></div><div><dt>힉스필드</dt><dd>인물, 장면, 동작, 카메라를 자세히 정하라고 합니다. <a href="https://higgsfield.ai/blog/how-to-avoid-distortions-ai-videos" target="_blank" rel="noopener">원문</a></dd></div></dl>
-                    <p class="verdict"><b>사진으로 시작하면 움직임만 짧게, 글로만 시작하면 장면까지 자세히 쓰세요.</b><span>런웨이의 조언은 사진에서 시작할 때를 말합니다.</span></p>
-                </article>
-                <article class="fight">
-                    <h3>필름 입자는 얼마나 넣어야 하나요?</h3>
-                    <dl class="tools"><div><dt>루마</dt><dd>15~20%를 말합니다. <a href="https://lumalabs.ai/news/prompt-realistic-ai-videos" target="_blank" rel="noopener">원문</a></dd></div><div><dt>디사이트 스튜디오</dt><dd>2~3%를 말합니다. <a href="https://www.desightstudio.com/en/insights/make-ai-videos-look-real-4-edits-in-2-minutes" target="_blank" rel="noopener">원문</a></dd></div></dl>
-                    <p class="verdict"><b>숫자는 무시하고, 휴대폰에서 겨우 보일 만큼만 넣으세요.</b><span>편집 앱마다 1%의 세기가 달라서 숫자를 그대로 옮길 수 없습니다.</span></p>
-                </article>
-                </div>
+                <h2 id="rules-title">헷갈릴 때 쓰는 우리 기준</h2>
+                <p class="lede">검색하면 서로 다른 말이 나옵니다. 우리는 이 세 가지로 정했습니다. 필요한 문장은 모두 위에 있습니다.</p>
+                <ul class="rule-list">
+                    <li>
+                        <h3>원하는 모습을 적습니다</h3>
+                        <p>빼 달라는 말은 자막과 배경 음악에만 씁니다. “이상한 손 금지”처럼 틀린 모습을 나열하면 오히려 그 모습이 나올 수 있습니다.</p>
+                    </li>
+                    <li>
+                        <h3>시작에 따라 길이를 정합니다</h3>
+                        <p>사진으로 시작하면 사진에 이미 있는 것은 다시 쓰지 않고, 움직임만 짧게 적습니다. 글로만 시작하면 인물, 장소, 동작을 자세히 적습니다.</p>
+                    </li>
+                    <li>
+                        <h3>입자는 숫자로 정하지 않습니다</h3>
+                        <p>편집 앱마다 세기가 다릅니다. 휴대폰에서 겨우 보일 만큼만 넣고, 보이면 바로 줄입니다.</p>
+                    </li>
+                </ul>
             </div>
         </section>
 
         <section id="challenge" class="challenge" aria-labelledby="ch-title">
             <div class="wrap">
                 <h2 id="ch-title">7일 동안 15초 영상 1편</h2>
-                <p class="lede">내 일이나 가게를 알리는 영상을 정해진 횟수 안에서 완성합니다. 하루 20~40분이면 됩니다.</p>
-                <ul class="facts"><li>2027년 1월 11일~17일</li><li>온라인, 10명</li><li>참가비 무료</li></ul>
-                <div class="prog" id="prog"><p><b id="prog-n">7일 중 0일 했어요</b><span>끝낸 날의 숫자를 누르세요. 놓친 날은 나중에 해도 됩니다.</span></p><div class="bar7" aria-hidden="true"><i id="prog-bar"></i></div></div>
+                <p class="lede">내 일이나 가게를 알리는 영상을 정해진 횟수 안에서 완성합니다. 하루 20~40분이면 됩니다. 연습표는 이 페이지에서 바로 따라 하시면 됩니다.</p>
+                <ul class="facts"><li>2027년 1월 11일~17일</li><li>온라인, 10명</li><li>신청은 메일로 받습니다</li></ul>
+                <div class="prog" id="prog"><p><b id="prog-n">7일 중 0일 했어요</b><span>끝낸 날의 숫자를 누르세요. 표시는 이 브라우저에만 남습니다.</span></p><div class="bar7" aria-hidden="true"><i id="prog-bar"></i></div></div>
                 <ol class="days">
                     <li><button type="button" class="stamp" data-day="1" aria-pressed="false" aria-label="1일차 했어요">1</button><span class="t"><small>월요일</small>보여 줄 사람과 알릴 것을 한 문장으로 쓰고, 사진 3장 고르기</span><span class="c">생성 없음</span></li>
-                    <li><button type="button" class="stamp" data-day="2" aria-pressed="false" aria-label="2일차 했어요">2</button><span class="t"><small>화요일</small>참고할 영상 1개를 보고 3컷을 손으로 그리기</span><span class="c">생성 없음</span></li>
+                    <li><button type="button" class="stamp" data-day="2" aria-pressed="false" aria-label="2일차 했어요">2</button><span class="t"><small>화요일</small>이 페이지의 연습 문장을 보고 3컷을 손으로 그리기</span><span class="c">생성 없음</span></li>
                     <li><button type="button" class="stamp" data-day="3" aria-pressed="false" aria-label="3일차 했어요">3</button><span class="t"><small>수요일</small>내 사진으로 컷 이미지 3장 만들기</span><span class="c on">이미지 12회</span></li>
                     <li><button type="button" class="stamp" data-day="4" aria-pressed="false" aria-label="4일차 했어요">4</button><span class="t"><small>목요일</small>가장 쉬운 컷 1개를 영상으로 만들고 실패 기록 쓰기</span><span class="c on">영상 3회</span></li>
                     <li><button type="button" class="stamp" data-day="5" aria-pressed="false" aria-label="5일차 했어요">5</button><span class="t"><small>금요일</small>나머지 2컷을 영상으로 만들기</span><span class="c on">영상 6회</span></li>
                     <li><button type="button" class="stamp" data-day="6" aria-pressed="false" aria-label="6일차 했어요">6</button><span class="t"><small>토요일</small>3컷을 잇고 자막과 소리 넣기</span><span class="c">생성 없음</span></li>
-                    <li><button type="button" class="stamp" data-day="7" aria-pressed="false" aria-label="7일차 했어요">7</button><span class="t"><small>일요일</small>한 군데만 고쳐 완성하고, 다른 사람 영상에 답글 쓰기</span><span class="c">생성 없음</span></li>
+                    <li><button type="button" class="stamp" data-day="7" aria-pressed="false" aria-label="7일차 했어요">7</button><span class="t"><small>일요일</small>한 군데만 고쳐 완성하고, 고친 점을 한 줄로 적기</span><span class="c">생성 없음</span></li>
                 </ol>
                 <div class="after">
                     <div>
@@ -402,102 +299,25 @@
                             <li>다음 편에 다시 쓸 기준 사진과 문장</li>
                         </ul>
                     </div>
-                    <div data-member-only hidden>
+                    <div>
                         <h3>실패도 쓸모가 있습니다</h3>
-                        <p>원한 장면과 실제로 나온 것을 적어 두면 같은 실수에 크레딧을 덜 씁니다.</p>
-                        <button type="button" class="chip" data-log>실패 기록 쓰기, 하루 한 번 100P</button>
+                        <p>원한 장면과 실제로 나온 것을 적어 두면 같은 실수에 횟수를 덜 씁니다.</p>
                     </div>
                 </div>
                 <div class="act">
-                    <a class="cta" id="apply" href="mailto:contact@epispace.kr?subject=7%EC%9D%BC%20AI%20%EC%98%81%EC%83%81%20%EC%B1%8C%EB%A6%B0%EC%A7%80%20%EC%8B%A0%EC%B2%AD&amp;body=1.%20%EB%AC%B4%EC%97%87%EC%9D%84%20%EC%95%8C%EB%A6%AC%EA%B3%A0%20%EC%8B%B6%EC%9C%BC%EC%84%B8%EC%9A%94%3F%0A%0A2.%20%EA%B7%B8%20%EC%98%81%EC%83%81%EC%9D%84%20%EB%88%84%EA%B5%AC%EC%97%90%EA%B2%8C%20%EB%B3%B4%EC%97%AC%20%EC%A3%BC%EA%B3%A0%20%EC%8B%B6%EC%9C%BC%EC%84%B8%EC%9A%94%3F%0A%0A3.%20AI%20%EC%98%81%EC%83%81%EC%97%90%EC%84%9C%20%EC%A0%9C%EC%9D%BC%20%EB%A7%89%ED%9E%88%EA%B1%B0%EB%82%98%20%EA%B2%81%EB%82%98%EB%8A%94%20%EA%B2%8C%20%EB%AD%90%EC%98%88%EC%9A%94%3F%0A%0A%EC%9D%B4%EB%A6%84%3A%0A%EC%B9%B4%EC%B9%B4%EC%98%A4%ED%86%A1%20%EC%98%A4%ED%94%88%EC%B1%84%ED%8C%85%20%EB%A7%81%ED%81%AC%EB%A5%BC%20%EB%B0%9B%EC%9D%84%20%EC%9D%B4%EB%A9%94%EC%9D%BC%3A%0A" data-next="mailto:contact@epispace.kr?subject=7%EC%9D%BC%20AI%20%EC%98%81%EC%83%81%20%EC%B1%8C%EB%A6%B0%EC%A7%80%20%EB%8B%A4%EC%9D%8C%20%ED%9A%8C%EC%B0%A8%20%EC%95%8C%EB%A6%BC&amp;body=%EB%8B%A4%EC%9D%8C%20%ED%9A%8C%EC%B0%A8%EA%B0%80%20%EC%97%B4%EB%A6%AC%EB%A9%B4%20%EC%9D%B4%20%EB%A9%94%EC%9D%BC%EB%A1%9C%20%EC%95%8C%EB%A0%A4%20%EC%A3%BC%EC%84%B8%EC%9A%94.%0A%0A%EC%9D%B4%EB%A6%84%3A%0A">챌린지 신청하기</a>
-                    <p id="apply-note">1월 9일까지 받습니다. 질문 3개에 답을 보내면 확정됩니다. AI 툴 비용은 각자 부담합니다.</p>
+                    <a class="cta" id="apply" href="mailto:contact@epispace.kr?subject=7%EC%9D%BC%20AI%20%EC%98%81%EC%83%81%20%EC%97%B0%EC%8A%B5%20%EC%8B%A0%EC%B2%AD&amp;body=1.%20%EB%AC%B4%EC%97%87%EC%9D%84%20%EC%95%8C%EB%A6%AC%EA%B3%A0%20%EC%8B%B6%EC%9C%BC%EC%84%B8%EC%9A%94%3F%0A%0A2.%20%EA%B7%B8%20%EC%98%81%EC%83%81%EC%9D%84%20%EB%88%84%EA%B5%AC%EC%97%90%EA%B2%8C%20%EB%B3%B4%EC%97%AC%20%EC%A3%BC%EA%B3%A0%20%EC%8B%B6%EC%9C%BC%EC%84%B8%EC%9A%94%3F%0A%0A3.%20AI%20%EC%98%81%EC%83%81%EC%97%90%EC%84%9C%20%EC%A0%9C%EC%9D%BC%20%EB%A7%89%ED%9E%88%EA%B1%B0%EB%82%98%20%EA%B2%81%EB%82%98%EB%8A%94%20%EA%B2%8C%20%EB%AD%90%EC%98%88%EC%9A%94%3F%0A%0A%EC%9D%B4%EB%A6%84%3A%0A" data-next="mailto:contact@epispace.kr?subject=7%EC%9D%BC%20AI%20%EC%98%81%EC%83%81%20%EC%97%B0%EC%8A%B5%20%EB%8B%A4%EC%9D%8C%20%ED%9A%8C%EC%B0%A8%20%EC%95%8C%EB%A6%BC&amp;body=%EB%8B%A4%EC%9D%8C%20%ED%9A%8C%EC%B0%A8%EA%B0%80%20%EC%97%B4%EB%A6%AC%EB%A9%B4%20%EC%9D%B4%20%EB%A9%94%EC%9D%BC%EB%A1%9C%20%EC%95%8C%EB%A0%A4%20%EC%A3%BC%EC%84%B8%EC%9A%94.%0A%0A%EC%9D%B4%EB%A6%84%3A%0A">연습 신청하기</a>
+                    <p id="apply-note">1월 9일까지 받습니다. 질문 3개에 답을 보내면 확정됩니다. 쓰는 툴은 각자 준비합니다.</p>
                 </div>
             </div>
         </section>
 
-        <section id="store" class="store" aria-labelledby="st-title" data-member-only hidden>
-            <div class="wrap two">
-                <div>
-                    <h2 id="st-title">해 본 만큼 받는 자료</h2>
-                    <p class="lede">포인트는 사는 것이 아니라 직접 만들어 보면 쌓입니다.</p>
-                    <dl class="earn">
-                        <div><dt>챌린지 하루 끝내기</dt><dd>50P</dd></div>
-                        <div><dt>실패 기록 쓰기, 하루 한 번</dt><dd>100P</dd></div>
-                    </dl>
-                    <p class="balance" id="balance">로그인하면 내 포인트가 보입니다.</p>
-                </div>
-                <article class="item">
-                    <h3>바로 쓰는 컷 문장 30개</h3>
-                    <p>내 사진을 영상으로 바꿀 때 붙여 넣는 영어 문장입니다. 뜻과 준비할 사진을 함께 적었습니다.</p>
-                    <ul><li>카페와 식당</li><li>집과 공간</li><li>제품</li><li>사람과 수업</li><li>컷 잇기</li></ul>
-                    <p class="item-meta">PDF 6쪽. 문장은 공식 가이드의 원칙에 맞춰 썼으며, 결과는 툴과 사진마다 다릅니다.</p>
-                    <button type="button" class="cta" data-buy="shots30" data-price="300">300P로 받기</button>
-                    <p class="form-note" id="buy-msg" role="status"></p>
-                </article>
-            </div>
-        </section>
-
-        <section id="review" aria-labelledby="rv-title">
+        <section class="hand" aria-labelledby="ask-title">
             <div class="wrap">
-                <h2 id="rv-title">만든 영상을 봐 드립니다</h2>
-                <p class="lede">어디를 고쳐야 할지 모를 때 신청하세요. 영상 1편을 보고 고칠 점을 녹화로 보내 드립니다.</p>
-                <dl class="asks">
-                    <div><dt>어디부터 고쳐야 하나요?</dt><dd>효과가 큰 순서로 세 가지만 골라 드립니다.</dd></div>
-                    <div><dt>왜 AI처럼 보이나요?</dt><dd>어색한 순간을 멈춰 놓고 이유를 설명합니다.</dd></div>
-                    <div><dt>처음부터 다시 만들어야 하나요?</dt><dd>다시 만들 컷과 편집으로 살릴 컷을 나눠 드립니다.</dd></div>
-                    <div><dt>이 영상이 내 일에 도움이 될까요?</dt><dd>첫 3초와 마지막 안내를 보여 줄 사람의 눈으로 봅니다.</dd></div>
-                </dl>
-            </div>
-            <div class="wrap two apply">
-                <div>
-                    <p class="tag-price">첫 5명 3만 원<small>이후에는 5만 원입니다.</small></p>
-                    <ul class="get">
-                        <li>1분 이하 영상 1편</li>
-                        <li>고칠 점 3가지를 설명한 10분 안팎의 녹화</li>
-                        <li>추가 질문 1번</li>
-                        <li>결제 뒤 5영업일 안에 메일로 전달</li>
-                        <li>보내 드리기 전에는 전액 환불</li>
-                    </ul>
-                    <p class="notfit"><b>이런 분께는 맞지 않습니다</b>조회수나 매출을 보장받고 싶은 분, 영상을 대신 고쳐 주길 바라는 분. 대신 만들어 드리는 일은 <a href="#partner">월간 파트너</a>에서 합니다.</p>
-                </div>
-                <div>
-                    <div class="act" data-mail-apply><a class="cta" href="mailto:contact@epispace.kr?subject=%EC%98%81%EC%83%81%20%EC%A7%84%EB%8B%A8%20%EC%8B%A0%EC%B2%AD&amp;body=%EC%98%81%EC%83%81%20%EB%A7%81%ED%81%AC%281%EB%B6%84%20%EC%9D%B4%ED%95%98%29%3A%0A%0A%EC%9D%B4%20%EC%98%81%EC%83%81%EC%9D%84%20%EB%88%84%EA%B5%AC%EC%97%90%EA%B2%8C%20%EB%B3%B4%EC%97%AC%20%EC%A3%BC%EB%82%98%EC%9A%94%3F%0A%0A%EC%A0%9C%EC%9D%BC%20%EA%B3%A0%EC%B9%98%EA%B3%A0%20%EC%8B%B6%EC%9D%80%20%EC%A0%90%3A%0A%0A%EC%9D%B4%EB%A6%84%3A%0A">메일로 신청하기</a></div>
-                    <form class="order" id="order" hidden>
-                        <label>영상 링크<input name="video_url" type="url" required maxlength="500" placeholder="https://"></label>
-                        <label>누구에게 보여 주는 영상인가요?<input name="audience" type="text" required maxlength="300"></label>
-                        <label>제일 고치고 싶은 점<textarea name="question" required maxlength="1000" rows="3"></textarea></label>
-                        <label>답변 받을 이메일<input name="email" type="email" required maxlength="100" autocomplete="email"></label>
-                        <label class="check"><input name="agree" type="checkbox" required><span><a href="/ko/ai-video/policy/" target="_blank" rel="noopener">환불 규정과 개인정보 수집</a>에 동의합니다.</span></label>
-                        <button class="cta" type="submit" id="pay">결제하기</button>
-                        <p class="form-note" id="order-msg" role="status">결제는 토스페이먼츠에서 합니다. 해외 카드가 안 되면 contact@epispace.kr로 알려 주세요.</p>
-                    </form>
-                </div>
-            </div>
-        </section>
-
-        <section id="sources" aria-labelledby="sr-title">
-            <div class="wrap">
-                <h2 id="sr-title">더 읽고 싶을 때만</h2>
-                <p class="lede">모두 읽을 필요는 없습니다. 지금 상황에 맞는 하나만 여세요.</p>
-                <ul class="links">
-                    <li><a href="https://kling.ai/quickstart/kling-4-model-user-guide" target="_blank" rel="noopener">클링 4.0 사용 가이드</a><span>클링을 쓰는데 무엇을 적어야 할지 모를 때</span><small>영어, 김</small></li>
-                    <li><a href="https://help.runwayml.com/hc/en-us/articles/48324313115155-Image-to-Video-Prompting-Guide" target="_blank" rel="noopener">런웨이 사진으로 영상 만들기</a><span>내 사진을 움직이게 하고 싶을 때</span><small>영어, 짧음</small></li>
-                    <li><a href="https://support.google.com/flow/answer/16352836?hl=en" target="_blank" rel="noopener">구글 플로우 기능 지원표</a><span>어떤 모델이 무엇을 할 수 있는지 볼 때</span><small>영어, 표</small></li>
-                    <li><a href="https://cloud.google.com/blog/products/ai-machine-learning/ultimate-prompting-guide-for-veo-3-1" target="_blank" rel="noopener">Veo 3.1 프롬프트 가이드</a><span>구글 영상 모델의 문장 구조를 볼 때</span><small>영어, 김</small></li>
-                    <li><a href="https://higgsfield.ai/blog/keep-ai-character-consistent" target="_blank" rel="noopener">힉스필드 얼굴 유지하기</a><span>같은 인물로 시리즈를 만들 때</span><small>영어, 보통</small></li>
-                    <li><a href="https://higgsfield.ai/blog/ai-video-hands-faces" target="_blank" rel="noopener">힉스필드 손과 얼굴</a><span>손이 자꾸 무너질 때</span><small>영어, 짧음</small></li>
-                    <li><a href="https://scenemakers.club/guides/ai-video-prompts" target="_blank" rel="noopener">공식 가이드 세 곳 비교</a><span>Seedance, Veo, 클링의 차이를 한 번에 볼 때</span><small>영어, 짧음</small></li>
-                </ul>
-            </div>
-        </section>
-
-        <section id="partner" class="hand" aria-labelledby="pt-title">
-            <div class="wrap">
-                <h2 id="pt-title">직접 만들 시간이 없다면</h2>
-                <p class="lede">에피스페이스가 매달 영상을 기획하고 만듭니다. 최소 3개월부터 함께합니다.</p>
-                <div class="act">
-                    <a class="cta" href="mailto:contact@epispace.kr?subject=%EC%9B%94%EA%B0%84%20%ED%8C%8C%ED%8A%B8%EB%84%88%20%EC%83%81%EB%8B%B4&amp;body=%EA%B0%80%EA%B2%8C%EB%82%98%20%EB%B8%8C%EB%9E%9C%EB%93%9C%20%EC%9D%B4%EB%A6%84%3A%0A%0A%EC%A7%80%EA%B8%88%20%EC%98%AC%EB%A6%AC%EB%8A%94%20%EC%B1%84%EB%84%90%20%EB%A7%81%ED%81%AC%3A%0A%0A%EB%A7%A1%EA%B8%B0%EA%B3%A0%20%EC%8B%B6%EC%9D%80%20%EC%9D%BC%3A%0A">월간 파트너 상담하기</a>
-                    <a class="cta cta-line" href="/ko/work/">작업 보기</a>
+                <h2 id="ask-title">막히면 같이 봅니다</h2>
+                <p class="lede">이 페이지를 따라 해도 막히면 문의해 주세요. 직접 만들 시간이 없으면 우리가 영상을 만듭니다.</p>
+                <div class="hero-actions">
+                    <a class="cta" href="/ko/contact/">문의하기</a>
+                    <a class="text-link" href="/ko/workshops/">AI 영상 모임 보기</a>
                 </div>
             </div>
         </section>
@@ -505,97 +325,20 @@
 
     <footer class="site-footer">
         <div class="wrap">
-            <p><a href="/ko/ai-video/policy/">환불과 포인트 규정</a> · <a href="/privacy.html">개인정보처리방침</a> · <a href="/terms.html">이용약관</a></p>
-            <p>Epispace — 로컬 마케팅 펌 · 제주에서 밴쿠버로 · contact@epispace.kr</p>
+            <nav class="foot-nav" aria-label="주요">
+                <a href="/ko/marketing/">AI 마케팅</a>
+                <a href="/ko/webar/">WebAR·상권</a>
+                <a href="/ko/workshops/">AI 영상 모임</a>
+                <a href="/ko/firm/">소개</a>
+                <a href="/ko/contact/">문의하기</a>
+            </nav>
+            <p>Epispace — 마케팅 펌 · 콘텐츠 스튜디오 · 제주에서 밴쿠버로 · contact@epispace.kr</p>
             <p>제주특별자치도 서귀포시 중정로 86, 3층 302-D호</p>
             <p>대표 윤수련 · 사업자등록번호 308-16-32557</p>
+            <p><a href="/privacy.html">개인정보처리방침</a> · <a href="/terms.html">이용약관</a></p>
         </div>
     </footer>
-    <dialog id="log" aria-labelledby="log-title">
-        <div class="dialog-bar"><p id="log-title">실패 기록 쓰기</p><button type="button" class="dialog-close" data-log-close>닫기</button></div>
-        <form class="order log-form" id="log-form">
-            <label>원한 장면<input name="wanted" required minlength="2" maxlength="500" placeholder="예: 손이 컵을 잡는다"></label>
-            <label>실제로 나온 것<input name="got" required minlength="2" maxlength="500" placeholder="예: 손가락이 여섯 개였다"></label>
-            <div class="pair"><label>쓴 툴<input name="tool" required maxlength="100"></label><label>시도한 횟수<input name="tries" type="number" required min="1" max="200" inputmode="numeric"></label></div>
-            <label>바꿔 본 것과 결과<textarea name="changed" required minlength="2" maxlength="500" rows="3"></textarea></label>
-            <label class="check"><input name="share" type="checkbox"><span>이름 없이 자료에 실어도 됩니다. (선택)</span></label>
-            <button class="cta" type="submit">기록하기</button>
-            <p class="form-note" id="log-msg" role="status"></p>
-        </form>
-    </dialog>
-    <dialog id="member" aria-labelledby="member-title">
-        <div class="dialog-bar"><p id="member-title">로그인</p><button type="button" class="dialog-close" data-member-close>닫기</button></div>
-        <div class="member-body" id="member-body"></div>
-    </dialog>
     <script src="/assets/site.js"></script>
-    <script>
-    (function () {
-      var $ = function (id) { return document.getElementById(id); };
-      function calc() {
-        var c = +$("cuts").value, i = +$("imgs").value, v = +$("vids").value;
-        $("o-cuts").textContent = c + "컷"; $("o-imgs").textContent = i + "번"; $("o-vids").textContent = v + "번";
-        $("total").textContent = "이미지 " + c * i + "회, 영상 " + c * v + "회";
-        var ci = Math.max(0, +$("ci").value || 0), cv = Math.max(0, +$("cv").value || 0);
-        if (!ci && !cv) { $("tip").textContent = "쓰는 툴의 1회 크레딧을 넣으면 합계가 나옵니다."; return; }
-        var sum = c * i * ci + c * v * cv, one = i * ci + v * cv;
-        $("tip").textContent = "모두 " + sum.toLocaleString("ko-KR") + "크레딧." + (c > 1 ? " 컷을 하나 줄이면 " + one.toLocaleString("ko-KR") + "크레딧을 아낍니다." : "");
-      }
-      ["cuts", "imgs", "vids", "ci", "cv"].forEach(function (id) { $(id).addEventListener("input", calc); });
-      calc();
-
-      var chips = document.querySelectorAll(".chip"), notes = document.querySelectorAll(".note");
-      chips.forEach(function (chip) {
-        chip.addEventListener("click", function () {
-          chips.forEach(function (x) { x.setAttribute("aria-pressed", String(x === chip)); });
-          var f = chip.getAttribute("data-filter");
-          notes.forEach(function (n) { n.hidden = f !== "all" && n.getAttribute("data-cat") !== f; });
-        });
-      });
-
-      document.querySelectorAll("[data-copy]").forEach(function (b) {
-        b.addEventListener("click", function () {
-          var done = function (t) { b.textContent = t; setTimeout(function () { b.textContent = "영어 문장 복사"; }, 1800); };
-          navigator.clipboard.writeText(b.getAttribute("data-copy")).then(function () { done("복사했어요"); }, function () { done("길게 눌러 복사해 주세요"); });
-        });
-      });
-
-      /* 도장판: 로그인 전에는 이 브라우저에만 저장합니다. 로그인하면 member.js가 이어받습니다. */
-      var KEY = "epi-days", stamps = document.querySelectorAll("[data-day]"), days = {};
-      try { (JSON.parse(localStorage.getItem(KEY)) || []).forEach(function (d) { days[d] = 1; }); } catch (e) {}
-      var board = window.epiDays = {
-        toggle: null,
-        local: function () { return Object.keys(days); },
-        set: function (list) {
-          days = {};
-          list.forEach(function (d) { days[d] = 1; });
-          var n = Object.keys(days).length;
-          stamps.forEach(function (b) { b.setAttribute("aria-pressed", String(!!days[b.getAttribute("data-day")])); });
-          $("prog-n").textContent = n === 7 ? "7일을 모두 끝냈어요" : "7일 중 " + n + "일 했어요";
-          $("prog-bar").style.width = n / 7 * 100 + "%";
-        }
-      };
-      board.set(board.local());
-      stamps.forEach(function (b) {
-        b.addEventListener("click", function () {
-          var d = b.getAttribute("data-day");
-          if (board.toggle) return board.toggle(d);
-          var list = board.local(), i = list.indexOf(d);
-          if (i < 0) list.push(d); else list.splice(i, 1);
-          board.set(list);
-          try { localStorage.setItem(KEY, JSON.stringify(list)); } catch (e) {}
-        });
-      });
-
-      /* 마감(밴쿠버 시간 1월 9일 밤 12시) 뒤에는 내용은 그대로 두고 버튼만 다음 회차 알림으로 바뀝니다. */
-      if (Date.now() >= Date.parse("2027-01-10T00:00:00-08:00")) {
-        var a = $("apply");
-        a.href = a.getAttribute("data-next");
-        a.textContent = "다음 회차 알림 받기";
-        $("apply-note").textContent = "이번 회차 신청은 끝났습니다. 미션표는 계속 보실 수 있습니다.";
-      }
-    })();
-    </script>
-    <script src="/assets/member-config.js"></script>
-    <script src="/assets/member.js"></script>
+    <script src="/assets/ai-video.js"></script>
 </body>
 </html>

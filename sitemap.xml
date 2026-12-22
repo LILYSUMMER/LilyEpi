@@ -86,6 +86,20 @@
         <xhtml:link rel="alternate" hreflang="x-default" href="https://epispace.kr/contact/"/>
     </url>
     <url>
+        <loc>https://epispace.kr/ai-video/</loc>
+        <lastmod>2026-12-21</lastmod>
+        <xhtml:link rel="alternate" hreflang="en" href="https://epispace.kr/ai-video/"/>
+        <xhtml:link rel="alternate" hreflang="ko" href="https://epispace.kr/ko/ai-video/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://epispace.kr/ai-video/"/>
+    </url>
+    <url>
+        <loc>https://epispace.kr/ko/ai-video/</loc>
+        <lastmod>2026-12-21</lastmod>
+        <xhtml:link rel="alternate" hreflang="en" href="https://epispace.kr/ai-video/"/>
+        <xhtml:link rel="alternate" hreflang="ko" href="https://epispace.kr/ko/ai-video/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://epispace.kr/ai-video/"/>
+    </url>
+    <url>
         <loc>https://epispace.kr/news.html</loc>
         <lastmod>2026-10-16</lastmod>
         <xhtml:link rel="alternate" hreflang="ko" href="https://epispace.kr/news.html"/>

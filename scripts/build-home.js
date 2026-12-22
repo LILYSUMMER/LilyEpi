@@ -549,7 +549,6 @@ function main() {
   writeRedirect('ko/offer/index.html', '/ko/contact/');
   writeRedirect('proposal-download.html', '/contact/?topic=webar');
   writeRedirect('en/proposal-download.html', '/contact/?topic=webar');
-  writeRedirect('ai-video/index.html', '/ko/ai-video/');
 }
 
 main();
