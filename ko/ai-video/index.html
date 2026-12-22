@@ -96,31 +96,78 @@
             <div class="wrap">
                 <h2 id="guides-title">도구별 사용법 요약</h2>
                 <p class="lede">같은 카페 장면을 다섯 가지 도구로 만드는 방법입니다. 지금 쓰는 도구 하나를 골라 따라 해 보세요.</p>
+                <p class="guide-credit">장면을 설명하기 위해 AI로 만든 예시 이미지입니다. 각 도구에서 생성한 결과물은 아닙니다.</p>
                 <dl class="guide-list">
                     <div>
                         <dt>클링 4.0<span>시작과 끝 정하기</span></dt>
                         <dd>한 장면을 3~30초로 만들 수 있습니다. <b>Keyframes</b>에서 첫 사진과 마지막 사진을 지정합니다. 두 사진의 구도와 조명을 맞추고 중간에 일어날 동작만 적습니다.</dd>
                         <dd><b>예시</b> 첫 사진은 컵 옆에 손을 둔 모습, 마지막 사진은 손잡이를 잡은 모습입니다. “오른손이 천천히 손잡이를 잡는다. 컵은 제자리에 있다.”</dd>
+                        <dd class="shots">
+                            <figure>
+                                <img src="/assets/ai-video/reach.webp" width="608" height="342" loading="lazy" alt="컵 손잡이에서 손가락이 조금 떨어진 채 오른손이 탁자에 놓여 있습니다.">
+                                <figcaption>시작 · 컵 옆에 놓인 손</figcaption>
+                            </figure>
+                            <figure>
+                                <img src="/assets/ai-video/grip.webp" width="608" height="342" loading="lazy" alt="컵은 같은 자리에 있고 오른손이 손잡이를 감쌉니다.">
+                                <figcaption>끝 · 손잡이를 잡은 손</figcaption>
+                            </figure>
+                        </dd>
                     </div>
                     <div>
                         <dt>구글 플로우<span>짧은 장면 나누기</span></dt>
                         <dd><b>Veo 3.1 Lite</b>의 <b>Frames to Video</b>에서 첫 사진만 넣거나 마지막 사진도 넣습니다. 길이는 4초, 6초, 8초 중 고릅니다. 참고 자료를 넣는 <b>Ingredients</b> 모드는 8초만 지원합니다.</dd>
                         <dd><b>예시</b> 카페 전경 4초, 컵에서 김이 오르는 장면 6초, 손잡이를 잡는 장면 6초를 만듭니다. 마지막 컷의 끝을 1초 덜어 내면 15초입니다.</dd>
+                        <dd class="shots">
+                            <figure>
+                                <img src="/assets/ai-video/cafe.webp" width="624" height="351" loading="lazy" alt="햇빛이 드는 카페의 창가 테이블과 뒤쪽 커피 바가 한눈에 보입니다.">
+                                <figcaption>0–4초 · 카페 전경</figcaption>
+                            </figure>
+                            <figure>
+                                <img src="/assets/ai-video/steam.webp" width="624" height="351" loading="lazy" alt="가까이에서 본 커피잔 위로 김이 피어오릅니다.">
+                                <figcaption>4–10초 · 김</figcaption>
+                            </figure>
+                            <figure>
+                                <img src="/assets/ai-video/grip.webp" width="608" height="342" loading="lazy" alt="갈색 소매를 입은 사람의 오른손이 컵 손잡이를 잡습니다.">
+                                <figcaption>10–15초 · 손동작</figcaption>
+                            </figure>
+                        </dd>
                     </div>
                     <div>
                         <dt>런웨이<span>사진에 움직임 더하기</span></dt>
                         <dd><b>Image to Video</b>에서는 사진이 첫 화면이 됩니다. 사진에 이미 담긴 색과 배경은 그대로 두고, 카메라와 피사체가 어떻게 움직일지 적습니다.</dd>
                         <dd><b>예시</b> “카메라는 고정한다. 김만 위로 천천히 오른다.” 화면이 흔들리면 사진에 흔들린 자국이 있는지 먼저 확인합니다.</dd>
+                        <dd class="shots">
+                            <figure>
+                                <img src="/assets/ai-video/steam.webp" width="624" height="351" loading="lazy" alt="짙은 초록색 배경 앞에 놓인 흰 컵에서 밝은 김이 위로 오릅니다.">
+                                <figcaption>고정 구도 · 컵 위로 김이 움직일 공간을 남깁니다.</figcaption>
+                            </figure>
+                        </dd>
                     </div>
                     <div>
                         <dt>힉스필드<span>같은 인물 유지하기</span></dt>
                         <dd>몇 컷만 만들 때는 같은 얼굴 사진을 매번 넣거나 <b>Element</b>로 저장해 다시 선택합니다. 여러 편에 같은 사람이 등장한다면 본인 동의를 받고 <b>Soul ID</b>에 한 사람의 사진 20~80장으로 등록할 수 있습니다.</dd>
                         <dd><b>예시</b> 첫 컷에서 바리스타가 카메라를 보고, 다음 컷에서 컵을 봅니다. 두 컷에 같은 인물을 지정하고 시선만 바꿉니다.</dd>
+                        <dd class="shots">
+                            <figure>
+                                <img src="/assets/ai-video/look-up.webp" width="624" height="702" loading="lazy" alt="초록색 앞치마를 입고 잔을 든 가상의 바리스타가 정면을 봅니다.">
+                                <figcaption>첫 컷 · 카메라를 봅니다.</figcaption>
+                            </figure>
+                            <figure>
+                                <img src="/assets/ai-video/look-down.webp" width="624" height="702" loading="lazy" alt="같은 옷차림의 바리스타가 손에 든 잔을 내려다봅니다.">
+                                <figcaption>다음 컷 · 잔을 봅니다.</figcaption>
+                            </figure>
+                        </dd>
                     </div>
                     <div>
                         <dt>루마<span>실제 촬영처럼 보이게 하기</span></dt>
                         <dd>직접 찍은 사진으로 구도와 빛을 정합니다. 빛이 오는 방향과 물건의 표면을 구체적으로 묘사합니다. 편집할 때 컷마다 색을 맞추고 현장 소리를 작게 깝니다.</dd>
                         <dd><b>예시</b> “따뜻한 카페”를 “왼쪽 창에서 들어온 햇빛이 나무 탁자의 긁힌 자국을 비춘다”로 바꿉니다. 컵을 내려놓는 순간에 찻잔 소리를 맞춥니다.</dd>
+                        <dd class="shots">
+                            <figure>
+                                <img src="/assets/ai-video/wood-light.webp" width="1280" height="720" loading="lazy" alt="왼쪽 햇살에 나뭇결과 긁힌 자국이 드러나고 컵 그림자가 오른쪽으로 뻗습니다.">
+                                <figcaption>빛과 질감 · 그림자 방향과 탁자의 결을 보세요.</figcaption>
+                            </figure>
+                        </dd>
                     </div>
                 </dl>
             </div>
@@ -370,6 +417,12 @@
             <p><a href="/privacy.html">개인정보처리방침</a> · <a href="/terms.html">이용약관</a></p>
         </div>
     </footer>
+    <dialog id="shot-viewer" aria-labelledby="shot-caption">
+        <form method="dialog" class="dialog-bar">
+            <p id="shot-caption"></p>
+            <button class="dialog-close" autofocus>닫기</button>
+        </form>
+    </dialog>
     <script src="/assets/site.js"></script>
     <script src="/assets/ai-video.js"></script>
 </body>

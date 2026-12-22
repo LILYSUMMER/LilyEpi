@@ -16,6 +16,7 @@
 .sum span { display: block; margin-top: 0.3rem; color: var(--mute); font-size: 0.95rem; }
 
 .guides { background: var(--wash); }
+.guide-credit { margin-top: 0.75rem; color: var(--mute); font-size: 0.9rem; }
 .guide-list { margin: 2rem 0 0; border-top: 2px solid var(--ink); }
 .guide-list > div {
   display: grid;
@@ -27,8 +28,34 @@
 .guide-list dt { font-weight: 700; font-size: 1.3rem; line-height: 1.4; }
 .guide-list dt span { display: block; font-size: 1rem; color: var(--green-ink); }
 .guide-list dd { margin: 0; }
-.guide-list dd:last-child { border-left: 3px solid var(--green); padding-left: 1rem; }
-.guide-list dd:last-child b { color: var(--green-ink); margin-right: 0.25rem; }
+.guide-list dd + dd:not(.shots) { border-left: 3px solid var(--green); padding-left: 1rem; }
+.guide-list dd + dd b { color: var(--green-ink); margin-right: 0.25rem; }
+.shots { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 0.5rem; }
+.shots figure { margin: 0; }
+.shots img { width: 100%; height: auto; }
+.shots figcaption { margin-top: 0.45rem; font-size: 0.9rem; font-weight: 600; line-height: 1.4; }
+.shots button {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: zoom-in;
+}
+.shots button::after {
+  content: "+";
+  position: absolute;
+  right: 0.3rem;
+  bottom: 0.3rem;
+  width: 1.4rem;
+  color: #fff;
+  background: rgb(0 0 0 / 70%);
+  font: 1.2rem/1.4rem sans-serif;
+}
+#shot-viewer { width: fit-content; max-width: calc(100% - 2rem); }
+#shot-viewer img { width: auto; height: auto; max-height: 75vh; object-fit: contain; margin: auto; }
+#shot-viewer .dialog-close { flex: none; min-height: 2.75rem; }
 
 .chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1.75rem 0 1.25rem; }
 .chip { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0.4rem 1rem; border: 1.5px solid var(--ink); background: #fff; color: var(--ink); font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; }
@@ -86,7 +113,8 @@
 .hand .lede { color: rgba(244, 244, 244, 0.82); }
 
 @media (min-width: 900px) {
-  .guide-list > div { grid-template-columns: 1fr 2fr 2fr; align-items: start; }
+  .guide-list > div { grid-template-columns: 1fr 1.15fr; align-content: center; padding: 2rem 0; }
+  .guide-list .shots { grid-column: 2; grid-row: 1 / span 3; align-self: center; }
   .start { padding: 5rem 0; }
   .start-grid { grid-template-columns: 1.1fr 0.9fr; align-items: center; gap: 4rem; }
   .calc { padding: 2rem; }

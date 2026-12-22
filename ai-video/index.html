@@ -96,31 +96,78 @@
             <div class="wrap">
                 <h2 id="guides-title">Quick guides by tool</h2>
                 <p class="lede">Here are five ways to make the same café scene. Pick the tool you already use.</p>
+                <p class="guide-credit">These AI-generated stills illustrate the shots. They are not outputs from the individual tools.</p>
                 <dl class="guide-list">
                     <div>
                         <dt>Kling 4.0<span>Set the start and finish</span></dt>
                         <dd>Choose a duration of 3–30 seconds. Under <b>Keyframes</b>, add your first and last photos. Match their framing and light, then describe what happens between them.</dd>
                         <dd><b>Example</b> Start with a hand beside the cup and end with it on the handle. “The right hand slowly takes hold of the handle. The cup stays still.”</dd>
+                        <dd class="shots">
+                            <figure>
+                                <img src="/assets/ai-video/reach.webp" width="608" height="342" loading="lazy" alt="A right hand rests on the table with a small gap between the fingers and the handle.">
+                                <figcaption>Start · Hand beside the cup</figcaption>
+                            </figure>
+                            <figure>
+                                <img src="/assets/ai-video/grip.webp" width="608" height="342" loading="lazy" alt="The right hand holds the handle while the cup stays in the same place.">
+                                <figcaption>Finish · Hand on the handle</figcaption>
+                            </figure>
+                        </dd>
                     </div>
                     <div>
                         <dt>Google Flow<span>Plan short clips</span></dt>
                         <dd>In <b>Veo 3.1 Lite</b>, choose <b>Frames to Video</b> and add the first photo alone or both the first and last. Pick 4, 6 or 8 seconds. The separate <b>Ingredients</b> mode supports only 8 seconds.</dd>
                         <dd><b>Example</b> Allow 4 seconds for the café, 6 for the steam and 6 for the hand taking the handle. Trim a second off the last shot to finish at 15 seconds.</dd>
+                        <dd class="shots">
+                            <figure>
+                                <img src="/assets/ai-video/cafe.webp" width="624" height="351" loading="lazy" alt="A wide view of a sunlit café with a table by the window and a coffee bar behind it.">
+                                <figcaption>0–4s · Café</figcaption>
+                            </figure>
+                            <figure>
+                                <img src="/assets/ai-video/steam.webp" width="624" height="351" loading="lazy" alt="Close-up of steam rising from the coffee.">
+                                <figcaption>4–10s · Steam</figcaption>
+                            </figure>
+                            <figure>
+                                <img src="/assets/ai-video/grip.webp" width="608" height="342" loading="lazy" alt="A right hand in a rust-coloured sleeve grips the handle.">
+                                <figcaption>10–15s · Grip</figcaption>
+                            </figure>
+                        </dd>
                     </div>
                     <div>
                         <dt>Runway<span>Animate a photo</span></dt>
                         <dd>In <b>Image to Video</b>, your photo is the first frame. It already sets the colours and background, so describe how the camera and subject move.</dd>
                         <dd><b>Example</b> “The camera stays still. Only the steam rises slowly.” If the view drifts, check your photo for motion blur before rewriting the prompt.</dd>
+                        <dd class="shots">
+                            <figure>
+                                <img src="/assets/ai-video/steam.webp" width="624" height="351" loading="lazy" alt="The dark green background makes the steam above the ivory mug stand out.">
+                                <figcaption>Fixed camera · Leave room above the cup for steam to rise.</figcaption>
+                            </figure>
+                        </dd>
                     </div>
                     <div>
                         <dt>Higgsfield<span>Keep a face consistent</span></dt>
                         <dd>For a few shots, attach the same portrait each time or save it as an <b>Element</b> and select it again. For a recurring role, <b>Soul ID</b> can use 20–80 photos of one person with their consent.</dd>
                         <dd><b>Example</b> The barista looks at the camera in the first shot and down at the cup in the second. Reuse the same reference and change only the direction of their gaze.</dd>
+                        <dd class="shots">
+                            <figure>
+                                <img src="/assets/ai-video/look-up.webp" width="624" height="702" loading="lazy" alt="A fictional barista wearing a green apron holds a cup and looks straight ahead.">
+                                <figcaption>First shot · Eyes on the camera</figcaption>
+                            </figure>
+                            <figure>
+                                <img src="/assets/ai-video/look-down.webp" width="624" height="702" loading="lazy" alt="The same barista in the same clothes looks down at the cup.">
+                                <figcaption>Next shot · Eyes on the cup</figcaption>
+                            </figure>
+                        </dd>
                     </div>
                     <div>
                         <dt>Luma<span>Make a scene feel real</span></dt>
                         <dd>Use your own photo to set the light and framing. Describe the direction of the light and the texture of the surfaces. Match colours across clips and mix in quiet room sound when editing.</dd>
                         <dd><b>Example</b> Replace “a cosy café” with “Sunlight from the left window catches scratches on the wooden table.” Time a soft clink to the moment the cup lands.</dd>
+                        <dd class="shots">
+                            <figure>
+                                <img src="/assets/ai-video/wood-light.webp" width="1280" height="720" loading="lazy" alt="Light from the left reveals scratches in the wood. The mug casts a shadow to the right.">
+                                <figcaption>Light and texture · Notice the shadow direction and the wood grain.</figcaption>
+                            </figure>
+                        </dd>
                     </div>
                 </dl>
             </div>
@@ -365,6 +412,12 @@
             <p><a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></p>
         </div>
     </footer>
+    <dialog id="shot-viewer" aria-labelledby="shot-caption">
+        <form method="dialog" class="dialog-bar">
+            <p id="shot-caption"></p>
+            <button class="dialog-close" autofocus>Close</button>
+        </form>
+    </dialog>
     <script src="/assets/site.js"></script>
     <script src="/assets/ai-video.js"></script>
 </body>

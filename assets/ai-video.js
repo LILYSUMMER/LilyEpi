@@ -1,6 +1,32 @@
 (function () {
   var $ = function (id) { return document.getElementById(id); };
 
+  var viewer = $("shot-viewer");
+  if (viewer && viewer.showModal) {
+    var zoomLabel = document.documentElement.lang === "ko" ? "크게 보기: " : "Enlarge: ";
+    document.querySelectorAll(".shots figure").forEach(function (figure) {
+      var image = figure.querySelector("img");
+      var caption = figure.querySelector("figcaption").textContent;
+      var button = document.createElement("button");
+      button.type = "button";
+      button.setAttribute("aria-haspopup", "dialog");
+      button.setAttribute("aria-label", zoomLabel + caption);
+      image.replaceWith(button);
+      button.appendChild(image);
+      button.addEventListener("click", function () {
+        $("shot-caption").textContent = caption;
+        viewer.appendChild(image.cloneNode());
+        viewer.showModal();
+      });
+    });
+    viewer.addEventListener("close", function () {
+      viewer.querySelector("img").remove();
+    });
+    viewer.addEventListener("click", function (event) {
+      if (event.target === viewer) viewer.close();
+    });
+  }
+
   function calc() {
     if (!$("cuts")) return;
     var ko = document.documentElement.lang === "ko";
