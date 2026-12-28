@@ -69,7 +69,9 @@ function select(id) {
     tab.setAttribute('aria-current', String(current));
     if (current) {
       const thumb = tab.querySelector('img');
-      poster.src = thumb.src;
+      // Begin with an empty street. Showing the final poster while the assets
+      // load would give away the reveal and make the subject blink out.
+      poster.src = paused ? thumb.src : `/assets/campaigns/${id}-street.webp`;
       poster.alt = thumb.alt;
     }
   }
@@ -77,12 +79,19 @@ function select(id) {
   track('concept_view');
   if (!cache.has(id)) cache.set(id, hero.then(view => view?.load(id)));
   cache.get(id).then(draw => {
-    if (!draw || active !== id) return;
+    if (active !== id) return;
+    if (!draw) {
+      poster.src = `/assets/campaigns/${id}.webp`;
+      return;
+    }
     layers = draw;
     controls();
     canvas.hidden = false;
     stage.classList.add('ready');
-  }).catch(() => cache.delete(id)); // Keep the complete poster if a layer fails.
+  }).catch(() => {
+    cache.delete(id);
+    if (active === id) poster.src = `/assets/campaigns/${id}.webp`;
+  });
 }
 
 function go(id) {
