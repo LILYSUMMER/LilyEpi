@@ -87,13 +87,6 @@
         <section class="stage" aria-label="가상옥외광고">
             <div class="scene">
                 <img class="poster" src="/assets/campaigns/tide-street.webp" alt="" fetchpriority="high">
-                <script>
-                    // Match deep links before the deferred animation module loads.
-                    const opening = location.hash.slice(1);
-                    if (["tide","zest","bloom","runway","woongdee"].includes(opening)) {
-                        document.currentScript.previousElementSibling.src = `/assets/campaigns/${opening}-street.webp`;
-                    }
-                </script>
                 <noscript><img class="poster" src="/assets/campaigns/tide.webp" alt="도심을 헤엄치는 빛의 고래"></noscript>
                 <canvas aria-hidden="true"></canvas>
             </div>
@@ -215,6 +208,18 @@
           <p class="brief-note">AI 이미지로 제작한 가상옥외광고 콘셉트입니다. 고객 참여와 지표는 집행 제안입니다. WebAR은 카메라에 같은 연출을 합성하며 실제 건물이나 바닥을 자동 인식하지 않습니다.</p>
           <a class="cta" data-event="inquiry" href="mailto:contact@epispace.kr?subject=WOONGDEE%20%E2%80%94%20%EC%9D%B4%20%EC%BD%98%EC%85%89%ED%8A%B8%EB%A1%9C%20%EB%AC%B8%EC%9D%98">이 콘셉트로 문의 ↗</a>
         </article></section>
+        <script>
+            // Match deep links before the deferred animation module loads.
+            {
+                const id = location.hash.slice(1);
+                const tabs = [...document.querySelectorAll('[data-select]')];
+                if (tabs.some(tab => tab.dataset.select === id)) {
+                    document.querySelector('.poster').src = `/assets/campaigns/${id}-street.webp`;
+                    tabs.forEach(tab => tab.setAttribute('aria-current', String(tab.dataset.select === id)));
+                    document.querySelectorAll('[data-scene]').forEach(el => el.hidden = el.dataset.scene !== id);
+                }
+            }
+        </script>
         <section class="gallery wrap" aria-labelledby="gallery-title">
             <p class="section-label">01 / 가상옥외광고</p>
             <h2 id="gallery-title">거리를 바꾸는 다섯 장면</h2>
