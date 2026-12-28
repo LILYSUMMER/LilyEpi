@@ -91,7 +91,7 @@ function dropResources(root, textures) {
   textures.forEach(tex => tex.dispose());
 }
 
-export function buildCampaign(kind, {camera, height = 0, grow, physical, skyPatch, sky, onLoad, onError}) {
+export function buildCampaign(kind, {camera, height = 0, grow, physical, onLoad, onError}) {
   const shot = shots[kind];
   const root = new THREE.Group(), frame = new THREE.Group(), turntable = new THREE.Group();
   root.add(frame);
@@ -123,17 +123,6 @@ export function buildCampaign(kind, {camera, height = 0, grow, physical, skyPatc
     shadow.scale.set(shot.shadow * 2.55, shot.shadow * 1.96, 1);
     shadow.renderOrder = -5;
     turntable.add(shadow);
-    if (sky) {
-      const patched = new Set();
-      frame.traverse(obj => {
-        if (!obj.material) return;
-        for (const mat of [obj.material].flat()) {
-          if (patched.has(mat) || mat.isShaderMaterial) continue;
-          skyPatch(mat, sky, mat.transparent ? 'fade' : 'cut');
-          patched.add(mat);
-        }
-      });
-    }
     await Promise.all(pending);
     if (disposed) return;
     loaded = true;
@@ -154,7 +143,8 @@ export function buildCampaign(kind, {camera, height = 0, grow, physical, skyPatc
       const elevation = height - eye.y;
       const distance = Math.hypot(horizontal, elevation);
       const span = 2 * distance * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
-      const fit = span * Math.min(camera.aspect * .88 / shot.width, kind === 'tide' ? .298 : .32);
+      const heightLimit = grow && camera.aspect > 1 ? .265 : kind === 'tide' ? .298 : .32;
+      const fit = span * Math.min(camera.aspect * (grow ? .815 : .88) / shot.width, heightLimit);
       // Never bill-board toward the viewer as they move past a GPS anchor.
       if (!bearing) bearing = [Math.atan2(elevation, horizontal), Math.atan2(eye.x, eye.z)];
       frame.rotation.set(bearing[0] + shot.tilt, bearing[1], 0, 'YXZ');

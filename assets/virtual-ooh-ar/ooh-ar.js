@@ -935,7 +935,7 @@ function buildShowcase(options) {
   function getItem(kind) {
     if (items[kind]) return items[kind];
     const item = kind === 'sign' ? buildAd(options) : kind === 'product' ? buildProduct(options)
-      : buildCampaign(kind, { ...options, height: CUP.center, skyPatch });
+      : buildCampaign(kind, { ...options, height: CUP.center });
     item.root.visible = false;
     root.add(item.root);
     items[kind] = item;
@@ -1452,10 +1452,7 @@ const SKY_APPLY = {
 
 // three.js의 Basic·Standard·Sprite 재질은 모두 opaque_fragment에서 색과 투명도가 정해지므로, 그 바로 뒤에 판단을 넣습니다.
 function skyPatch(material, uniforms, kind) {
-  const decorate = material.onBeforeCompile;
-  const originalKey = material.customProgramCacheKey();
-  material.onBeforeCompile = (shader, renderer) => {
-    decorate.call(material, shader, renderer);
+  material.onBeforeCompile = (shader) => {
     Object.assign(shader.uniforms, uniforms);
     shader.vertexShader = `varying vec3 vSkyView;\n${shader.vertexShader}`
       .replace('#include <fog_vertex>', '#include <fog_vertex>\n\tvSkyView = mvPosition.xyz;');
@@ -1463,7 +1460,7 @@ function skyPatch(material, uniforms, kind) {
       .replace('void main() {', `${SKY_GLSL}\n${SKY_DECIDE}\nvoid main() {`)
       .replace('#include <opaque_fragment>', `#include <opaque_fragment>\n\t${SKY_APPLY[kind]}`);
   };
-  material.customProgramCacheKey = () => `sky-${kind}-${originalKey}`;
+  material.customProgramCacheKey = () => `sky-${kind}`;
 }
 
 function skyUniforms() {
@@ -1657,6 +1654,9 @@ async function startAR(useGPS, signal) {
   renderer.setPixelRatio(renderDensity(innerWidth, innerHeight));
   // 모형, 광고판, 하늘 표시를 한 화면에 차례로 겹쳐 그리므로 화면은 직접 지웁니다.
   renderer.autoClear = false;
+  // Aiming clears the canvas before Three has rendered a scene. Explicitly
+  // initialize the clear alpha or the camera underneath can be solid black.
+  renderer.setClearColor(0, 0);
   ar.appendChild(renderer.domElement);
   const scene = new THREE.Scene();
   const releaseStudio = lightStudio(scene);
@@ -1698,10 +1698,18 @@ async function startAR(useGPS, signal) {
 
   const ray = new THREE.Raycaster();
   const tap = new THREE.Vector2();
+  const safeTap = new THREE.Vector2();
   // A ray pins the *direction* from this viewpoint, not a measured depth or detected surface.
   function anchorAtTap() {
     camera.updateMatrixWorld();
-    ray.setFromCamera(tap, camera);
+    safeTap.copy(tap);
+    if (CAMPAIGNS[adKind]) {
+      // Reserve room above the controls for the model's feet and contact shadow.
+      const half = Math.min(camera.aspect > 1 ? .30 : .35, .47 * camera.aspect);
+      const dockY = $('ad-kinds').getBoundingClientRect().top || innerHeight;
+      safeTap.y = Math.max(tap.y, 1 - 2 * Math.max(.47, dockY / innerHeight - half));
+    }
+    ray.setFromCamera(safeTap, camera);
     ad.root.position.copy(camera.position).addScaledVector(ray.ray.direction, 26);
     ad.root.position.y -= CUP.center;
   }
@@ -1941,7 +1949,10 @@ async function startAR(useGPS, signal) {
 
   // 다른 곳에서 앞쪽에 띄울 때는 주변에 무엇이 있는지 모르므로 가리지 않습니다.
   function draw() {
-    if (locationSession.signal.aborted) {
+    // The coarse mapped occluders describe the original elevated sign site.
+    // Cutting a foreground product with those proxy buildings leaves hard
+    // holes. Keep the GPS bearing but skip that mask for free-standing models.
+    if (locationSession.signal.aborted || (CAMPAIGNS[adKind] && !SHOW_OCCLUDERS)) {
       if (useGPS) ad.setSky(false);
       renderer.clear();
       if (ad.root.visible) renderer.render(scene, camera);
@@ -2047,7 +2058,7 @@ async function startAR(useGPS, signal) {
     hint.classList.toggle('is-on', onScreen && hintStart !== null && t - hintStart > 1.2 &&
       t - hintStart < 7 && !sheet.open && locHelp.hidden);
     if (!locationSession.signal.aborted) {
-      if (mode === 'onsite' || drawSkyOverlay) skyWatch.update(t);
+      if ((mode === 'onsite' && !CAMPAIGNS[adKind]) || drawSkyOverlay) skyWatch.update(t);
       showDebug(t, distance);
     }
     draw();
@@ -2278,6 +2289,8 @@ function stopAR() {
   $('ar').replaceChildren();
   $('ar-actions').hidden = $('ar-dock').hidden = $('reticle').hidden = $('pointer').hidden = true;
   $('hint').classList.remove('is-on');
+  $('status').classList.add('is-off');
+  $('status').textContent = '';
   document.documentElement.classList.remove('is-booting', 'is-running');
   suspendPreview?.(false);
 }

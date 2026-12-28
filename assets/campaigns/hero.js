@@ -35,12 +35,13 @@ export function createHero(canvas) {
       if (!w || !h) return;
       renderer.setViewport(0, 0, w, h);
       const narrow = w < h * 1.1;
-      const cx = narrow ? .5 : whale ? .538 : id === 'runway' ? .603 : .645;
+      const cx = narrow ? (whale ? .478 : .5) : whale ? .52 : id === 'bloom' ? .615 : .639;
       const cy = narrow ? .368 : whale ? .418 : .464;
       // Shift the lens rather than skew the model towards an off-axis camera.
       camera.setViewOffset(w, h, w * (.5 - cx - x * .013), h * (.5 - cy - y * .01), w, h);
-      const scale = narrow ? (whale ? 1.01 : Math.min(.91, .45 / camera.aspect + .16)) : (whale ? .86 : .88);
-      campaign.view(x * (whale || id === 'zest' ? .23 : id === 'runway' ? .24 : .48), scale);
+      const scale = narrow ? (whale ? .985 : Math.min(.91, .45 / camera.aspect + .16))
+        : (id === 'bloom' || id === 'runway' || whale) ? .805 : .86;
+      campaign.view(x * (whale || id === 'zest' || id === 'runway' ? .23 : .48), scale);
       campaign.root.rotation.z = narrow && whale ? -.31 : 0;
       campaign.update(time, camera.position);
       campaign.root.visible = !compare;
