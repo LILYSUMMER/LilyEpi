@@ -1,69 +1,63 @@
 {
-  "_draft": "DRAFT — 검토 필요",
   "lang": "ko",
   "locale": "ko_KR",
   "canonical": "https://epispace.kr/ko/",
   "skip": "본문으로 건너뛰기",
   "menuLabel": "메뉴",
   "langLabel": "언어",
-  "close": "닫기",
-  "comingSoon": "곧 공개",
-  "walkthroughVideoUrl": "",
   "demoMailto": "mailto:contact@epispace.kr?subject=%EA%B4%91%EC%9E%A5%20%EB%8D%B0%EB%AA%A8%20%EC%9A%94%EC%B2%AD",
   "emailMailto": "mailto:contact@epispace.kr",
   "meta": {
     "title": "Epispace — 보고, 찍고, 그 자리에 들어가는 로컬 마케팅",
-    "description": "상권은 열려 있는데 발길이 멈춥니다. 에피스페이스는 숏폼·거리 WebAR·캐릭터 IP를 하나의 마케팅 펌으로 묶습니다. 제주에서 연 프로젝트들이 모여 만들어졌습니다.",
-    "ogImage": "/assets/images/og-image.jpg",
-    "ogImageAlt": "Epispace — 보고, 찍고, 그 자리에 들어가는 로컬 마케팅"
+    "description": "제주와 밴쿠버를 잇는 에피스페이스. 가상옥외광고, 숏폼 영상, WebAR로 브랜드와 장소를 직접 경험하게 합니다.",
+    "ogImage": "/assets/campaigns/tide.webp",
+    "ogImageAlt": "도심을 헤엄치는 빛의 고래"
   },
   "header": {
     "logo": "Epispace",
     "logoHref": "/ko/",
     "navLabel": "주요",
-    "cta": "3분 영상 보기"
+    "cta": "프로젝트 문의"
   },
   "nav": [
-    { "href": "#work", "label": "작업" },
-    { "href": "#firm", "label": "펌이 된 이유" },
-    { "href": "#offer", "label": "제안" },
-    { "href": "#contact", "label": "문의" }
-  ],
-  "langs": [
-    { "code": "EN", "href": "/", "current": false, "hreflang": "en" },
-    { "code": "KO", "href": "/ko/", "current": true, "hreflang": "ko" }
-  ],
-  "hero": {
-    "kicker": "Epispace · 제주에서 밴쿠버로",
-    "headline": "거리는 열려 있는데, 아무도 안 멈춥니다.",
-    "sub": "광고는 스치고, 발길은 줄어듭니다. 에피스페이스는 보고, 그 자리에서 찍고, 들어가 보는 마케팅으로 그걸 고칩니다. 피치덱이 아니라, 이미 연 프로젝트에서 나왔습니다.",
-    "primaryCta": "작업 한눈에 보기",
-    "secondaryCta": "파일럿 시작 — CAD $4,800",
-    "caption": "서귀포 이중섭거리",
-    "image": "/assets/home/hero-ar.jpg",
-    "alt": "서귀포 이중섭이 살던 방 앞에서 휴대폰을 들어 비추는 사람",
-    "frame": "frame-hero",
-    "fit": "cover",
-    "ratioNote": "3:4"
-  },
-  "painHeading": "먼저 깨지는 것",
-  "painLead": "상권, 축제, 지역 브랜드가 같은 구멍을 갖고 있습니다.",
-  "pain": [
     {
-      "title": "온라인은 문 앞까지 못 옵니다.",
-      "body": "릴스와 광고는 조회가 나옵니다. 광장은 조용합니다. 폰에서 거리로 이어지는 다리가 없습니다."
+      "href": "/campaigns.html",
+      "label": "가상옥외광고"
     },
     {
-      "title": "자리에는 이야기가 있는데, 보여줄 게 없습니다.",
-      "body": "역사, 사람, 시즌 행사는 지나가는 표지판에만 남습니다. 머물 이유가 없습니다."
+      "href": "#work",
+      "label": "프로젝트"
     },
     {
-      "title": "캠페인 하나가 예산과 함께 끝납니다.",
-      "body": "포스터나 외주 영상은 남길 자산이 없습니다. 다음 시즌은 또 처음부터입니다."
+      "href": "#firm",
+      "label": "서비스"
+    },
+    {
+      "href": "#offer",
+      "label": "비용"
     }
   ],
-  "workHeading": "여태 열어 둔 것",
-  "workLead": "한눈에 보세요. 선반 위 데모가 아닙니다. 각각이 펌을 만든 벽돌입니다.",
+  "langs": [
+    {
+      "code": "EN",
+      "href": "/",
+      "current": false,
+      "hreflang": "en"
+    },
+    {
+      "code": "KO",
+      "href": "/ko/",
+      "current": true,
+      "hreflang": "ko"
+    }
+  ],
+  "hero": {
+    "headline": "시선을 멈추는 순간",
+    "sub": "숏폼에서 발견한 브랜드를 거리에서 직접 만납니다. 에피스페이스의 가상옥외광고와 WebAR로요.",
+    "primaryCta": "캠페인 살펴보기"
+  },
+  "workHeading": "현장에서 만나는 작업",
+  "workLead": "제주에서 시작한 실험부터 휴대폰으로 열어 보는 거리 체험까지.",
   "work": [
     {
       "href": "/lee.html",
@@ -103,11 +97,11 @@
     },
     {
       "href": "/virtual-ooh-ar.html",
-      "tag": "거리 · 가상 OOH",
-      "title": "간판 없는 거리 광고",
-      "body": "물리 간판 없이 거리 위에 광고판을 띄움.",
-      "image": "/assets/news/virtual-ooh.jpg",
-      "alt": "거리 위에 떠 있는 가상 광고판",
+      "tag": "WebAR · Virtual OOH",
+      "title": "내 거리에서 만나는 광고",
+      "body": "고래, 소다, 향수 중 하나를 골라 내 주변에 띄워 보세요.",
+      "image": "/assets/campaigns/zest.webp",
+      "alt": "제주 골목 위로 감귤과 함께 터지는 귤빛 소다",
       "frame": "frame-work",
       "fit": "cover",
       "ratioNote": "",
@@ -138,16 +132,16 @@
       "swatch": ""
     }
   ],
-  "firmHeading": "그 조각들이 모여 펌이 됐습니다.",
-  "firmLead": "서비스 세 개가 아닙니다. 온라인에서 멈추게 하고, 거리로 데려오고, 남는 얼굴을 남기는 한 스택입니다.",
+  "firmHeading": "브랜드를 만나는 세 가지 방법",
+  "firmLead": "짧은 영상으로 관심을 모으고, 거리에서 참여를 이끌고, 캐릭터로 기억에 남깁니다.",
   "firm": [
     {
       "idx": "01",
-      "title": "멈추게 하고, 찾아오게 하는 영상.",
-      "body": "릴스·틱톡·쇼츠. 지역 장소를 발견으로 바꾸는 크리에이터 숏폼입니다. 서귀포 현장 촬영부터, 밴쿠버 지역 브랜드 릴스 수만 조회까지.",
-      "from": "축제 필름과 거리 촬영에서 자랐습니다",
-      "image": "/assets/news/the-next-step.jpg",
-      "alt": "로컬 액티베이션 현장 촬영",
+      "title": "가상옥외광고와 숏폼",
+      "body": "익숙한 거리에 상상 속 제품을 합성하거나, 현장에서 브랜드의 이야기를 촬영합니다. 릴스·틱톡·쇼츠에 맞춰 연출합니다.",
+      "from": "제품 출시 · 지역 축제 · 팝업",
+      "image": "/assets/campaigns/bloom.webp",
+      "alt": "작약이 피어난 서울 거리 한가운데 거대한 향수병",
       "frame": "frame-firm",
       "fit": "cover",
       "ratioNote": "16:9"
@@ -175,8 +169,8 @@
       "ratioNote": "1:1"
     }
   ],
-  "offerHeading": "이렇게 삽니다",
-  "offerLead": "한 거리에서 작게 시작합니다. 된 것만 넓힙니다.",
+  "offerHeading": "프로젝트와 비용",
+  "offerLead": "단일 가상옥외광고는 장소, 제품 모델, 제작 형식에 맞춰 별도로 견적을 드립니다.",
   "bundles": [
     {
       "id": "starter",
@@ -210,23 +204,32 @@
     }
   ],
   "priceAnchor": "파일럿 CAD $4,800 · 전체 트레일 CAD $18,000부터 · 숏폼 한 편 CAD $200부터",
-  "proofHeading": "근거",
+  "proofHeading": "주요 이력",
   "proof": [
     "한국관광공사 예비관광벤처 선정 (2025)",
     "제주 서귀포 이중섭거리 WebAR 스토리 트레일",
     "NFC 태그 AR 콘텐츠, 특허 출원",
-    "WOONGDEE: Still Here, Unreflected — AI 단편, 해외 영화제 10곳+",
+    "WOONGDEE: Still Here, Unreflected — The AI in Anime 등 공식 선정",
     "지역 브랜드 릴스, 조회 6만+ (@lilyyoon2026)"
   ],
   "processHeading": "진행 방식",
   "process": [
-    { "title": "먼저 봅니다", "body": "3분 영상, 또는 광장 10분 대면 데모" },
-    { "title": "작게 파일럿", "body": "계약금은 최소. 동작하는 초안으로 확인합니다." },
-    { "title": "된 것만 넓힙니다", "body": "파일럿 데이터로 장소·영상·시즌을 늘립니다." }
+    {
+      "title": "먼저 봅니다",
+      "body": "캠페인 콘셉트를 보거나 10분 현장 데모를 요청하세요."
+    },
+    {
+      "title": "작게 파일럿",
+      "body": "계약금은 최소. 동작하는 초안으로 확인합니다."
+    },
+    {
+      "title": "된 것만 넓힙니다",
+      "body": "파일럿 데이터로 장소·영상·시즌을 늘립니다."
+    }
   ],
   "cta": {
-    "title": "사기 전에 먼저 보세요.",
-    "watch": "3분 워크스루 보기",
+    "title": "어떤 장소를 상상하시나요?",
+    "watch": "광고 콘셉트 보기",
     "demo": "광장 10분 대면 데모",
     "email": "이메일 — contact@epispace.kr"
   },
@@ -234,5 +237,62 @@
   "phone": "010-8513-3668",
   "phoneHref": "tel:+821085133668",
   "address": "제주특별자치도 서귀포시 중정로 86, 3층 302-D호",
-  "legal": "대표 윤수련 · 사업자등록번호 308-16-32557"
+  "legal": "대표 윤수련 · 사업자등록번호 308-16-32557",
+  "showcase": {
+    "url": "/campaigns.html",
+    "ar": "/virtual-ooh-ar.html",
+    "name": "가상옥외광고",
+    "title": "가상옥외광고 콘셉트 | 에피스페이스",
+    "description": "밴쿠버의 빛나는 고래, 제주 감귤 소다, 서울의 향수 팝업. 세 가지 가상옥외광고를 모션 합성과 카메라 AR로 만나 보세요.",
+    "concept": "콘셉트",
+    "pause": "모션 정지",
+    "play": "모션 재생",
+    "before": "거리만 보기",
+    "after": "광고 보기",
+    "heading": "같은 거리, 세 가지 상상",
+    "intro": "실제 집행 전의 콘셉트입니다. 각 장면을 열어 광고를 넣기 전후로 비교하거나, 카메라로 내 주변에 띄워 보세요.",
+    "try": "AR로 체험하기",
+    "more": "기획 보기",
+    "idea": "연출",
+    "action": "고객 참여",
+    "metric": "측정 계획",
+    "request": "이 콘셉트로 문의",
+    "note": "AI로 제작한 이미지에 움직임을 더한 가상옥외광고(FOOH) 콘셉트로, 실제 집행 사례가 아닙니다. AR 체험은 별도 카메라 모드로, 보이는 배경과 연출은 기기에 따라 다릅니다.",
+    "items": [
+      {
+        "id": "tide",
+        "name": "High Tide",
+        "location": "밴쿠버",
+        "category": "해양 예술제",
+        "alt": "도심을 헤엄치는 빛의 고래",
+        "hook": "도시 한가운데 고래가 지나간다면?",
+        "idea": "비가 그친 밴쿠버, 유리 빌딩 사이로 빛을 머금은 혹등고래가 헤엄칩니다. 꼬리가 만든 물방울이 쏟아지는 순간을 축제 예고편의 첫 장면으로 씁니다.",
+        "action": "포스터의 QR을 찍으면 휴대폰 너머로 고래가 나타납니다. 고래를 터치해 오늘의 상영 장소와 시간을 확인하는 동선을 제안합니다.",
+        "metric": "포스터 위치별 QR 유입, 고래를 띄운 비율, 프로그램 열람"
+      },
+      {
+        "id": "zest",
+        "name": "GYULBIT",
+        "location": "제주",
+        "category": "탄산음료 출시",
+        "alt": "제주 골목 위로 감귤과 함께 터지는 귤빛 소다",
+        "hook": "제주 골목에서 터지는 첫 모금.",
+        "idea": "돌담 사이로 솟아오른 귤빛 소다 캔 주위에 과즙과 얼음이 터집니다. 제품 로고가 정면으로 향하는 순간을 신메뉴 공개 장면으로 잡습니다.",
+        "action": "숏폼에서 본 캔을 매장 앞 QR로 다시 띄웁니다. 제품을 누르면 시음권을 열고 직원에게 보여 주는 캠페인으로 확장할 수 있습니다.",
+        "metric": "매장별 체험 시작, 제품 터치, 매장에서 확인한 시음권 사용"
+      },
+      {
+        "id": "bloom",
+        "name": "ÉCLOS",
+        "location": "서울",
+        "category": "향수 팝업",
+        "alt": "작약이 피어난 서울 거리 한가운데 거대한 향수병",
+        "hook": "향기가 눈에 보이는 거리.",
+        "idea": "팝업 매장 외벽을 덮은 작약 사이로 유리 향수병이 떠오릅니다. 바람에 흩어지는 꽃잎이 향의 잔상을 대신합니다.",
+        "action": "초대장의 QR로 향수병을 실제 공간에 띄우고, 병을 누르면 향의 노트와 시향 예약으로 이어지도록 기획합니다.",
+        "metric": "초대장별 체험 유입, 향 정보 열람, 예약 시스템의 확정 건수"
+      }
+    ]
+  },
+  "creator": "윤수련 포트폴리오"
 }

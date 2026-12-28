@@ -1,69 +1,63 @@
 {
-  "_draft": "",
   "lang": "en",
   "locale": "en_US",
   "canonical": "https://epispace.kr/",
   "skip": "Skip to content",
   "menuLabel": "Menu",
   "langLabel": "Language",
-  "close": "Close",
-  "comingSoon": "Coming soon",
-  "walkthroughVideoUrl": "",
   "demoMailto": "mailto:contact@epispace.kr?subject=Plaza%20demo%20request",
   "emailMailto": "mailto:contact@epispace.kr",
   "meta": {
     "title": "Epispace — Local marketing people can see, scan, and step into",
-    "description": "Local places lose foot traffic to screens. Epispace turns short-form video, street WebAR, and character IP into one marketing firm — built from live projects in Jeju and Vancouver.",
-    "ogImage": "/assets/images/og-image.jpg",
-    "ogImageAlt": "Epispace — local marketing people can see, scan, and step into"
+    "description": "Epispace creates virtual outdoor campaigns, short films and interactive WebAR experiences for brands and places, from Jeju to Vancouver.",
+    "ogImage": "/assets/campaigns/tide.webp",
+    "ogImageAlt": "A luminous whale swimming through Vancouver"
   },
   "header": {
     "logo": "Epispace",
     "logoHref": "/",
     "navLabel": "Primary",
-    "cta": "See a 3-min walkthrough"
+    "cta": "Start a project"
   },
   "nav": [
-    { "href": "#work", "label": "Work" },
-    { "href": "#firm", "label": "The firm" },
-    { "href": "#offer", "label": "Offer" },
-    { "href": "#contact", "label": "Contact" }
-  ],
-  "langs": [
-    { "code": "EN", "href": "/", "current": true, "hreflang": "en" },
-    { "code": "KO", "href": "/ko/", "current": false, "hreflang": "ko" }
-  ],
-  "hero": {
-    "kicker": "Epispace · Jeju → Vancouver",
-    "headline": "Your street is open. Nobody stops.",
-    "sub": "Ads scroll past. Foot traffic thins. Epispace fixes that with marketing people can watch, scan on the spot, and walk into — built from real projects, not a pitch deck.",
-    "primaryCta": "See the work",
-    "secondaryCta": "Start a pilot — CAD $4,800",
-    "caption": "Lee Jung-seob Street, Seogwipo",
-    "image": "/assets/home/hero-ar.jpg",
-    "alt": "A person holding a phone up in front of Lee Jung-seob’s room in Seogwipo",
-    "frame": "frame-hero",
-    "fit": "cover",
-    "ratioNote": "3:4"
-  },
-  "painHeading": "What breaks first",
-  "painLead": "Commercial streets, festivals, and local brands share the same hole.",
-  "pain": [
     {
-      "title": "Online never reaches the door.",
-      "body": "Reels and ads get views. The plaza stays quiet. There is no bridge from the phone to the street."
+      "href": "/en/campaigns.html",
+      "label": "Virtual OOH"
     },
     {
-      "title": "The place has a story. Nothing shows it.",
-      "body": "History, makers, and seasonal events stay on signs people walk past. No reason to linger."
+      "href": "#work",
+      "label": "Work"
     },
     {
-      "title": "One campaign dies when the budget ends.",
-      "body": "A poster run or a hired film leaves nothing ownable. Next season starts from zero."
+      "href": "#firm",
+      "label": "Services"
+    },
+    {
+      "href": "#offer",
+      "label": "Pricing"
     }
   ],
-  "workHeading": "Everything we’ve opened",
-  "workLead": "One glance. These are live pieces — each one a brick that built the firm.",
+  "langs": [
+    {
+      "code": "EN",
+      "href": "/",
+      "current": true,
+      "hreflang": "en"
+    },
+    {
+      "code": "KO",
+      "href": "/ko/",
+      "current": false,
+      "hreflang": "ko"
+    }
+  ],
+  "hero": {
+    "headline": "Make them look up.",
+    "sub": "From a first impression on social to a street you can explore. We make short films, virtual outdoor ads and WebAR.",
+    "primaryCta": "Explore campaigns"
+  },
+  "workHeading": "In the field",
+  "workLead": "From our first experiments in Jeju to experiences you can open on your phone.",
   "work": [
     {
       "href": "/lee.html",
@@ -103,11 +97,11 @@
     },
     {
       "href": "/en/virtual-ooh-ar.html",
-      "tag": "Street · Virtual OOH",
-      "title": "An ad over the street",
-      "body": "A sign in the air. No physical board.",
-      "image": "/assets/news/virtual-ooh.jpg",
-      "alt": "A virtual billboard hanging over a street",
+      "tag": "WebAR · Virtual OOH",
+      "title": "Outdoor ads in your camera",
+      "body": "Choose a whale, a soda or a fragrance and place it in your surroundings.",
+      "image": "/assets/campaigns/zest.webp",
+      "alt": "A burst of Jeju citrus around an oversized soda can",
       "frame": "frame-work",
       "fit": "cover",
       "ratioNote": "",
@@ -138,16 +132,16 @@
       "swatch": ""
     }
   ],
-  "firmHeading": "Those pieces gathered into a firm.",
-  "firmLead": "Not three separate services. One stack: get people to stop online, bring them to the street, leave a face that stays.",
+  "firmHeading": "What we make",
+  "firmLead": "Short films for discovery, interactive streets for participation and characters that people remember.",
   "firm": [
     {
       "idx": "01",
-      "title": "Video that makes people stop — and visit.",
-      "body": "Creator-led short-form (Reels · TikTok · Shorts) that turns a local place into a discovery. From field shoots in Seogwipo to Vancouver brand reels with tens of thousands of organic views.",
-      "from": "Grew from festival films and on-street shoots",
-      "image": "/assets/news/the-next-step.jpg",
-      "alt": "On-street filming for a local activation",
+      "title": "Virtual OOH and short films",
+      "body": "We create the shot that stops the scroll, from an impossible product reveal over a street to a short film shot at your venue.",
+      "from": "Product launches · Festivals · Pop-ups",
+      "image": "/assets/campaigns/bloom.webp",
+      "alt": "A crystal perfume bottle framed by giant pink peonies",
       "frame": "frame-firm",
       "fit": "cover",
       "ratioNote": "16:9"
@@ -175,8 +169,8 @@
       "ratioNote": "1:1"
     }
   ],
-  "offerHeading": "How to buy it",
-  "offerLead": "Start small on one street. Expand what works.",
+  "offerHeading": "Packages & pricing",
+  "offerLead": "Single virtual outdoor campaigns are quoted separately based on the location, product model and format.",
   "bundles": [
     {
       "id": "starter",
@@ -210,23 +204,32 @@
     }
   ],
   "priceAnchor": "Pilots CAD $4,800 · Full trails from CAD $18,000 · Single shorts from CAD $200",
-  "proofHeading": "Receipts",
+  "proofHeading": "Highlights",
   "proof": [
     "Korea Tourism Organization tourism-venture program (2025)",
     "WebAR story trail live on Lee Jung-seob Street, Seogwipo",
     "NFC-tag AR content — patent pending",
-    "WOONGDEE: Still Here, Unreflected — AI short, 10+ festivals",
+    "WOONGDEE: Still Here, Unreflected — official selection, The AI in Anime",
     "Local-brand reel, 60K+ organic views (@lilyyoon2026)"
   ],
   "processHeading": "How we work",
   "process": [
-    { "title": "Watch first", "body": "3-min walkthrough, or a 10-min demo at your plaza" },
-    { "title": "Pilot small", "body": "Minimal deposit. We prove it with a working draft." },
-    { "title": "Scale what worked", "body": "Expand stops, video, and seasons from pilot data." }
+    {
+      "title": "Watch first",
+      "body": "Explore the concepts or request a 10-minute on-site demo."
+    },
+    {
+      "title": "Pilot small",
+      "body": "Minimal deposit. We prove it with a working draft."
+    },
+    {
+      "title": "Scale what worked",
+      "body": "Expand stops, video, and seasons from pilot data."
+    }
   ],
   "cta": {
-    "title": "See it before you buy it.",
-    "watch": "Watch the 3-min walkthrough",
+    "title": "Which street is yours?",
+    "watch": "View concepts",
     "demo": "Book a 10-min plaza demo",
     "email": "Email — contact@epispace.kr"
   },
@@ -234,5 +237,62 @@
   "phone": "010-8513-3668",
   "phoneHref": "tel:+821085133668",
   "address": "302-D, 3F, 86 Jungjeong-ro, Seogwipo, Jeju",
-  "legal": "Sooryeon Yoon · Korean business registration 308-16-32557"
+  "legal": "Sooryeon Yoon · Korean business registration 308-16-32557",
+  "showcase": {
+    "url": "/en/campaigns.html",
+    "ar": "/en/virtual-ooh-ar.html",
+    "name": "Virtual OOH",
+    "title": "Virtual outdoor advertising concepts | Epispace",
+    "description": "Explore a whale in Vancouver, a soda launch in Jeju and a fragrance pop-up in Seoul. View each virtual OOH concept in motion and try it in AR.",
+    "concept": "Concept",
+    "pause": "Pause motion",
+    "play": "Play motion",
+    "before": "Street only",
+    "after": "Show ad",
+    "heading": "Three streets. Three stories.",
+    "intro": "These are independent creative concepts, not client commissions. Switch the effect on and off, or bring each idea into your own surroundings with AR.",
+    "try": "Try in AR",
+    "more": "Campaign brief",
+    "idea": "Creative direction",
+    "action": "Audience journey",
+    "metric": "Measurement plan",
+    "request": "Discuss this concept",
+    "note": "An original FOOH concept using AI imagery and motion, not a commissioned campaign. The separate WebAR demo places the artwork in your camera view; results vary by device.",
+    "items": [
+      {
+        "id": "tide",
+        "name": "High Tide",
+        "location": "Vancouver",
+        "category": "Ocean festival",
+        "alt": "A luminous whale swimming through Vancouver",
+        "hook": "An ocean festival above the rush hour.",
+        "idea": "A luminous humpback swims between glass towers after the rain. The spray trailing its tail gives the festival teaser its opening shot.",
+        "action": "Put a QR code on street posters. Let visitors spot the whale in AR, then tap it to find the next screening.",
+        "metric": "QR visits by poster, AR display rate and programme opens"
+      },
+      {
+        "id": "zest",
+        "name": "GYULBIT",
+        "location": "Jeju",
+        "category": "Beverage launch",
+        "alt": "A burst of Jeju citrus around an oversized soda can",
+        "hook": "A first sip big enough to stop traffic.",
+        "idea": "An ice-cold can bursts above the basalt walls of a Jeju street. Tangerines and ice frame the label at the peak of the product reveal.",
+        "action": "Let people summon the can from the teaser at the storefront. A tap could reveal a tasting pass to show at the counter.",
+        "metric": "Starts by store, can taps and staff-confirmed redemptions"
+      },
+      {
+        "id": "bloom",
+        "name": "ÉCLOS",
+        "location": "Seoul",
+        "category": "Fragrance pop-up",
+        "alt": "A crystal perfume bottle framed by giant pink peonies",
+        "hook": "A fragrance you can see from down the street.",
+        "idea": "A crystal flacon rises between storefronts spilling over with peonies. Drifting petals trace the scent long after the bottle appears.",
+        "action": "Invite guests to place the flacon in their space via a printed QR. A tap could reveal fragrance notes and a pop-up booking link.",
+        "metric": "Visits by invitation, scent-note views and confirmed bookings"
+      }
+    ]
+  },
+  "creator": "Sooryun Yoon · Portfolio"
 }

@@ -62,23 +62,76 @@ function media(item, eager, extraClass) {
   return `<img class="${klass}" src="${escapeHtml(src)}" alt="${escapeHtml(item.alt)}" width="1200" height="900" loading="${loading}"${priority}>`;
 }
 
-function prepare(data) {
-  const view = { ...data, metaDescriptionJson: JSON.stringify(data.meta.description) };
-  view.navHtml = data.nav.map((item) => `<a href="${escapeHtml(item.href)}">${escapeHtml(item.label)}</a>`).join('\n');
+function showcase(data, detail) {
+  const s = data.showcase;
+  const fragments = { stageHtml: '', reelHtml: '', galleryHtml: '', briefHtml: '' };
+  if (detail) fragments.briefHtml = '<section class="wrap brief" id="brief">';
+  s.items.forEach((item, index) => {
+    const { id, name, location, category, hook, alt, idea, action, metric } =
+      Object.fromEntries(Object.entries(item).map(([k, v]) => [k, escapeHtml(v)]));
+    const number = String(index + 1).padStart(2, '0');
+    const page = `${s.url}#${id}`;
+    const src = `/assets/campaigns/${id}.webp`;
+    const visibility = `data-scene="${id}"${index ? ' hidden' : ''}`;
+    const destination = detail ? `${s.ar}?campaign=${id}` : page;
+    fragments.stageHtml += `
+      <div ${visibility}>
+        <p class="eyebrow">${escapeHtml(s.name)} / ${escapeHtml(s.concept)} ${number} &nbsp;·&nbsp; ${location}</p>
+        <h1>${detail ? name : escapeHtml(data.hero.headline)}</h1>
+        <p class="stage-lede">${detail ? hook : escapeHtml(data.hero.sub)}</p>
+        <div class="stage-links">
+          <a class="stage-cta" href="${destination}" data-event="${detail ? 'ar' : 'explore'}">${escapeHtml(detail ? s.try : data.hero.primaryCta)} <span>↗</span></a>
+          ${detail ? `<a href="#brief">${escapeHtml(s.more)} ↓</a>` : ''}
+        </div>
+      </div>`;
+    fragments.reelHtml += `
+      <a href="#${id}" data-select="${id}" aria-label="${name} · ${location}" aria-current="${!index}">
+        <img src="${src}" alt="${alt}"><span>${number}</span>
+      </a>`;
+    fragments.galleryHtml += `
+      <a href="${page}" data-gallery="${id}">
+        <img src="${src}" alt="${alt}" loading="lazy">
+        <span>${category} / ${location}</span>
+        <h3>${name} <span aria-hidden="true">↗</span></h3>
+      </a>`;
+    if (detail) {
+      fragments.briefHtml += `
+        <article ${visibility}>
+          <p class="section-label">${category} / ${location}</p>
+          <h2>${hook}</h2>
+          <dl>${[['idea', idea], ['action', action], ['metric', metric]].map(([key, text]) =>
+            `<div><dt>${escapeHtml(s[key])}</dt><dd>${text}</dd></div>`).join('')}</dl>
+          <p class="brief-note">${escapeHtml(s.note)}</p>
+          <a class="cta" data-event="inquiry" href="${data.emailMailto}?subject=${encodeURIComponent(item.name + ' — ' + s.request)}">${escapeHtml(s.request)} ↗</a>
+        </article>`;
+    }
+  });
+  if (detail) fragments.briefHtml += '</section>';
+  return fragments;
+}
+
+function prepare(data, detail) {
+  const meta = { ...data.meta };
+  const view = { ...data, meta, ...showcase(data, detail),
+    pageClass: detail ? 'showcase' : 'home',
+    enUrl: detail ? '/en/campaigns.html' : '/',
+    koUrl: detail ? '/campaigns.html' : '/ko/',
+  };
+  if (detail) {
+    meta.title = data.showcase.title;
+    meta.description = data.showcase.description;
+    view.canonical = 'https://epispace.kr' + data.showcase.url;
+  }
+  view.metaDescriptionJson = JSON.stringify(meta.description);
+  view.navHtml = data.nav.map((item) => {
+    const href = detail && item.href.startsWith('#') ? data.header.logoHref + item.href : item.href;
+    return `<a href="${escapeHtml(href)}">${escapeHtml(item.label)}</a>`;
+  }).join('\n');
   view.menuHtml = view.navHtml;
   view.langHtml = data.langs.map((item) => {
     const current = item.current ? ' aria-current="page"' : '';
-    return `<a href="${escapeHtml(item.href)}" hreflang="${escapeHtml(item.hreflang)}"${current}>${escapeHtml(item.code)}</a>`;
+    return `<a href="${item.hreflang === 'ko' ? view.koUrl : view.enUrl}" hreflang="${escapeHtml(item.hreflang)}"${current}>${escapeHtml(item.code)}</a>`;
   }).join('\n<span aria-hidden="true">|</span>\n');
-  view.heroMedia = media(data.hero, true, 'hero-img');
-  view.painHtml = data.pain.map((item, index) => `
-<li class="pain-item">
-  <span class="pain-num">${String(index + 1).padStart(2, '0')}</span>
-  <div>
-    <h3>${escapeHtml(item.title)}</h3>
-    <p>${escapeHtml(item.body)}</p>
-  </div>
-</li>`).join('\n');
   view.workHtml = data.work.map((item) => `
 <li class="work-tile">
   <a href="${escapeHtml(item.href)}">
@@ -156,10 +209,13 @@ function main() {
   assertSameKeys(en, ko);
   const pages = [
     ['index.html', en],
-    ['ko/index.html', ko]
+    ['ko/index.html', ko],
+    ['campaigns.html', ko, true],
+    ['en/campaigns.html', en, true]
   ];
-  pages.forEach(([file, data]) => {
-    const html = render(template, prepare(data));
+  pages.forEach(([file, data, detail]) => {
+    const layout = detail ? template.replace(/<!-- home:start -->[\s\S]*?<!-- home:end -->/, '') : template;
+    const html = render(layout, prepare(data, detail)).replace(/[ \t]+$/gm, '');
     if (/\{\{/.test(html)) throw new Error(file + ' still has template markers');
     assertCopy(html, file);
     fs.writeFileSync(path.join(root, file), html);
