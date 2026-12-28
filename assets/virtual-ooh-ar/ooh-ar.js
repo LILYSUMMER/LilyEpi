@@ -115,8 +115,8 @@ const CAMPAIGNS = {
   tide: {
     name: 'High Tide',
     ko: { hours: '밴쿠버 · 해양 축제', offer: '해가 지면 랍슨 스트리트가 바다가 됩니다.', about: '불빛을 따라 헤엄치는 거대한 고래가 관객을 축제 거리로 이끄는 AR 초대장입니다.' },
-    en: { hours: 'Vancouver · Ocean festival', offer: 'After dark, Robson Street becomes an ocean.', about: 'A blue whale swims through the city lights, inviting people to follow it to a waterfront festival.' },
-    zh: { hours: '温哥华 · 海洋节', offer: '夜幕降临，罗布森街化作海洋。', about: '巨大的蓝鲸游过城市的灯海，邀请人们前往海滨参加海洋节。' },
+    en: { hours: 'Vancouver · Ocean festival', offer: 'After dark, Robson Street becomes an ocean.', about: 'A luminous humpback swims through the city lights, inviting people to follow it to a waterfront festival.' },
+    zh: { hours: '温哥华 · 海洋节', offer: '夜幕降临，罗布森街化作海洋。', about: '发光的座头鲸游过城市的灯海，邀请人们前往海滨参加海洋节。' },
     ja: { hours: 'バンクーバー · 海の祭典', offer: '日が暮れると、ロブソン通りが海になる。', about: '街の光の中を泳ぐ大きなクジラが、海辺のお祭りへと人々を誘います。' },
   },
   zest: {
@@ -142,10 +142,10 @@ const CAMPAIGNS = {
   },
   woongdee: {
     name: 'WOONGDEE',
-    ko: { hours: '밴쿠버 · 캐릭터 캠페인', offer: '비가 오면 웅디가 찾아와요.', about: '밴쿠버 거리에 빗방울이 떨어지고 물웅덩이에 동그란 파문이 번집니다. 그 속에서 거대한 웅디가 불쑥 고개를 내밉니다.' },
-    en: { hours: 'Vancouver · Character campaign', offer: 'When it rains, Woongdee comes out.', about: 'Raindrops send ripples across a puddle on a Vancouver street. A giant Woongdee pops up through the water to greet passersby.' },
-    zh: { hours: '温哥华 · 角色推广', offer: '下雨啦，Woongdee 来啦！', about: '温哥华街头，雨滴在水洼里激起一圈圈涟漪。巨大的 Woongdee 从水中探出头，向路人打招呼。' },
-    ja: { hours: 'バンクーバー · キャラクター企画', offer: '雨が降ると、Woongdee がやってくる。', about: 'バンクーバーの街角で、雨粒が水たまりに波紋を広げます。水の中から巨大な Woongdee がひょっこり顔を出し、通りがかりの人にごあいさつ。' },
+    ko: { hours: '밴쿠버 · 캐릭터 캠페인', offer: '비가 오면 웅디가 찾아와요.', about: '밴쿠버 거리의 물웅덩이에 동그란 파문이 번집니다. 그 속에서 고개를 내민 작은 웅디가 건물만큼 커지더니 벽에 살며시 기댑니다.' },
+    en: { hours: 'Vancouver · Character campaign', offer: 'When it rains, Woongdee comes out.', about: 'Raindrops send ripples across a puddle on a Vancouver street. A tiny Woongdee peeks out, grows as tall as a building and leans against the wall.' },
+    zh: { hours: '温哥华 · 角色推广', offer: '下雨啦，Woongdee 来啦！', about: '温哥华街头，雨滴在水洼里激起一圈圈涟漪。小小的 Woongdee 从水中探出头，长到和楼房一样高，轻轻靠在墙上。' },
+    ja: { hours: 'バンクーバー · キャラクター企画', offer: '雨が降ると、Woongdee がやってくる。', about: 'バンクーバーの街角で、雨粒が水たまりに波紋を広げます。ひょっこり顔を出した小さな Woongdee がビルほどの大きさになり、そっと壁にもたれかかります。' },
   },
 };
 const CONCEPT = { ko: 'AR 광고 콘셉트', en: 'AR campaign concept', zh: 'AR 广告概念', ja: 'AR 広告コンセプト' };
@@ -566,7 +566,7 @@ function buildAd({ grow, ghost = false, sky = null }) {
     board.visible = rise > 0;
     board.position.y = BOARD.lift * 0.5 + (top - BOARD.lift * 0.5) * easeOut(rise);
     // Keep the face readable even when a tap places the sign below eye level.
-    if (grow) board.rotation.x = Math.atan2(top - eye.y / root.scale.y, Math.hypot(dx, dz) / root.scale.y);
+    if (grow) board.rotation.x = Math.atan2(top * root.scale.y - eye.y, Math.hypot(dx, dz));
     board.scale.setScalar(0.3 + 0.7 * easeBack(rise));
 
     const on = k - 1.15;
