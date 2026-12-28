@@ -1,10 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { register } from 'node:module';
 import { drawQR } from '../assets/virtual-ooh-ar/campaign-qr.js';
 
 const read = file => readFileSync(new URL('../' + file, import.meta.url), 'utf8');
-const ids = ['tide', 'zest', 'bloom'];
+const ids = ['tide', 'zest', 'bloom', 'runway', 'woongdee'];
 
 for (const lang of ['ko', 'en']) {
   const prefix = lang === 'en' ? '/en/' : '/';
@@ -21,6 +22,7 @@ for (const lang of ['ko', 'en']) {
     assert.ok(ar.includes(`href="${home}#contact"`));
     for (const {id, name, metric} of showcase.items) {
       assert.ok(index.includes(`href="${page}#${id}"`));
+      assert.ok(index.includes(`href="${viewer}?campaign=${id}"`));
       assert.ok(brief.includes(`href="${viewer}?campaign=${id}"`));
       assert.ok(brief.includes(encodeURIComponent(name)));
       assert.ok(brief.includes(metric));
@@ -33,7 +35,7 @@ for (const lang of ['ko', 'en']) {
   });
 }
 
-test('all ten campaign/language pairs produce distinct QR matrices with a quiet zone', () => {
+test('all fourteen campaign/language pairs produce distinct QR matrices with a quiet zone', () => {
   const seen = new Set();
   for (const lang of ['ko', 'en']) {
     for (const id of [...ids, 'sign', 'product']) {
@@ -49,5 +51,53 @@ test('all ten campaign/language pairs produce distinct QR matrices with a quiet 
       seen.add(JSON.stringify(pixels));
     }
   }
-  assert.equal(seen.size, 10);
+  assert.equal(seen.size, 14);
 });
+
+register('./three-loader.mjs', import.meta.url);
+const THREE = await import('three');
+const {buildCampaign} = await import('../assets/virtual-ooh-ar/campaign-scene.js');
+
+for (const id of ids) {
+  test(`${id}: the web and camera share repeatable choreography after artwork loads`, t => {
+    const pending = [];
+    t.mock.method(THREE.TextureLoader.prototype, 'load', (src, done) => {
+      assert.equal(readFileSync('.' + src).toString('ascii', 8, 12), 'WEBP');
+      pending.push(done);
+      return new THREE.Texture();
+    });
+    // Only drawing commands are stubbed; evaluate the actual Three.js transforms.
+    const brush = new Proxy({}, {get: () => () => brush});
+    global.document = {createElement: () => ({getContext: () => brush})};
+    t.after(() => { delete global.document; });
+    const poses = [];
+    for (const grow of [false, true]) {
+      const camera = grow ? new THREE.PerspectiveCamera(48, .6) : new THREE.OrthographicCamera(-600, 600, 360, -360);
+      if (!grow) camera.aspect = 1200 / 720;
+      camera.position.set(0, 0, 26);
+      const scene = buildCampaign(id, {camera, grow, height:0, onError:assert.fail});
+      scene.show(0);
+      const pose = time => {
+        scene.update(time, camera.position);
+        const state = [];
+        scene.root.children[0].traverse(obj => {
+          if (obj === scene.root.children[0]) return; // framing is device-dependent
+          state.push(...obj.position, ...obj.scale, ...obj.quaternion, obj.material?.opacity ?? 1);
+        });
+        assert.ok(state.every(Number.isFinite));
+        return state;
+      };
+      pose(3);
+      assert.equal(scene.root.visible, false);
+      pending.splice(0).forEach(done => done());
+      const first = pose(3.5);
+      const last = pose(9);
+      assert.equal(scene.ready(), true);
+      assert.notDeepEqual(first, last);
+      scene.show(12);
+      assert.deepEqual(pose(12.5), first);
+      poses.push([first, last]);
+    }
+    assert.deepEqual(poses[0], poses[1]);
+  });
+}

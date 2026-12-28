@@ -8,12 +8,13 @@
 
 별도 패키지 설치 없이 Node 20+에서 빌드한 뒤 `python3 -m http.server 4392 --bind 127.0.0.1`로 실행합니다.
 `http://127.0.0.1:4392/ko/`에서 썸네일, 좌우 방향키 또는 스와이프로 캠페인을 전환합니다.
-카메라 체험에는 HTTPS 또는 루프백 보안 컨텍스트와 센서가 필요합니다. QR은 배포 도메인으로 연결됩니다.
+카메라 체험에는 HTTPS 또는 루프백 보안 컨텍스트가 필요합니다. QR은 배포 도메인으로 연결됩니다.
 
-- `#tide`, `#zest`, `#bloom`은 독립적으로 기획한 가상 사례입니다. AI로 만든 이미지의 배경과 피사체를 분리하고 `assets/campaigns/stage.js`에서 움직임을 합성합니다.
+- `#tide`, `#zest`, `#bloom`, `#runway`, `#woongdee`는 집행 실적이 아닌 독립 콘셉트입니다. `assets/virtual-ooh-ar/campaign-scene.js`와 `campaign-effects.js`가 공통 연출을 담당합니다. 홈·기획 페이지의 `assets/campaigns/hero.js`는 정사영 카메라와 거리 이미지를, AR은 원근 카메라와 실제 영상 또는 미리보기 배경을 사용합니다. WebGL 미지원 시에는 포스터가 남습니다.
 - `virtual-ooh-ar.html?campaign=zest`와 같이 열면 해당 장면부터 시작합니다. 기존 `sign`, `product`도 유지됩니다. `&view=ar` 또는 `&view=desk`로 레이아웃을 지정할 수 있습니다.
-- `npm test`는 캠페인 링크, 미디어, 언어와 QR 구성을 확인합니다.
-- GA4의 `ooh_concept_view`, `ooh_explore`, `ooh_ar`, `ooh_inquiry`는 각각 콘셉트 표시, 기획 페이지 이동, AR 페이지 이동, 메일 링크 클릭입니다. 메일 클릭은 접수 건수가 아닙니다. `concept_id`로 소재를 구분하고 `ooh_ar_shown`의 `mode`에서 `onsite`와 `ahead`를 분리합니다. `spot`은 현장 모드에서만 기록합니다.
+- 기본 모드는 GPS 없이 탭한 방향에 연출을 띄웁니다. 기기 회전은 반영하지만 이동 거리나 벽·바닥을 측정하지 않습니다. 동작 센서 없이 시작하면 화면 고정 방식입니다. 별도 GPS 버튼만 위치 권한을 요청합니다. 실제 배포 전 iOS Safari와 Android Chrome에서 카메라 허용/거부, 회전·재배치·재생, 종료 시 카메라 해제를 확인합니다.
+- `npm test`는 한·영 링크와 미디어, QR 14개, 웹과 AR의 장면별 변환 및 재생 일치를 확인합니다.
+- GA4의 `ooh_concept_view`, `ooh_replay`, `ooh_explore`, `ooh_ar`, `ooh_inquiry`는 각각 콘셉트 표시, 연출 재생, 기획 페이지 이동, AR 페이지 이동, 메일 링크 클릭입니다. 메일 클릭은 접수 건수가 아닙니다. `concept_id`로 소재를 구분합니다. `ooh_ar_shown`의 `mode`는 `manual`(방향 배치), `fixed`(화면 고정), `onsite`(현장), `ahead`(현장 외)로 나뉩니다. `spot`은 현장 모드에서만 기록합니다. `ooh_ar_reposition`, `ooh_ar_replay`, `ooh_ar_sheet`는 각각 다시 배치, 다시 재생, 상세 열람입니다.
 
 
 앱 설치 없이 브라우저에서 바로 즐기는 Jeju AR 여행, Epispace의 랜딩 페이지입니다.
