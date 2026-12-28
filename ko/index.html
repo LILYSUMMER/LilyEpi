@@ -87,6 +87,13 @@
         <section class="stage" aria-label="가상옥외광고">
             <div class="scene">
                 <img class="poster" src="/assets/campaigns/tide-street.webp" alt="" fetchpriority="high">
+                <script>
+                    // Match deep links before the deferred animation module loads.
+                    const opening = location.hash.slice(1);
+                    if (["tide","zest","bloom","runway","woongdee"].includes(opening)) {
+                        document.currentScript.previousElementSibling.src = `/assets/campaigns/${opening}-street.webp`;
+                    }
+                </script>
                 <noscript><img class="poster" src="/assets/campaigns/tide.webp" alt="도심을 헤엄치는 빛의 고래"></noscript>
                 <canvas aria-hidden="true"></canvas>
             </div>

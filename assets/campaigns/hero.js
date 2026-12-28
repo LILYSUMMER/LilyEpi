@@ -4,7 +4,10 @@ import { buildCampaign } from '../virtual-ooh-ar/campaign-scene.js';
 // Use the same subject, effect layers and clock as WebAR. Only the framing and
 // background are art-directed here: no request for camera or sensor access.
 export function createHero(canvas) {
-  const renderer = new THREE.WebGLRenderer({canvas, alpha: true, antialias: true});
+  const options = {alpha: true, antialias: true};
+  const context = canvas.getContext('webgl2', options) || canvas.getContext('webgl', options);
+  if (!context) return null;
+  const renderer = new THREE.WebGLRenderer({canvas, context, ...options});
   const scene = new THREE.Scene();
   const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, .1, 6000);
   camera.position.z = 3000;

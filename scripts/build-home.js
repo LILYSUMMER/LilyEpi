@@ -114,6 +114,7 @@ function showcase(data, detail) {
 function prepare(data, detail) {
   const meta = { ...data.meta };
   const view = { ...data, meta, ...showcase(data, detail),
+    campaignIds: JSON.stringify(data.showcase.items.map(item => item.id)),
     pageClass: detail ? 'showcase' : 'home',
     enUrl: detail ? '/en/campaigns.html' : '/',
     koUrl: detail ? '/campaigns.html' : '/ko/',
