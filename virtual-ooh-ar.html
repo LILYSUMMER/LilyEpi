@@ -4,13 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>AR 가상 옥외광고 체험 | 에피스페이스</title>
-    <meta name="description" content="거대한 고래부터 감귤 소다, 향수까지. 앱 설치 없이 휴대폰으로 다섯 가지 AR 광고 콘셉트를 체험해 보세요.">
+    <meta name="description" content="거대한 고래부터 패션쇼와 웅디까지. 앱 설치 없이 휴대폰 카메라로 일곱 가지 AR 광고 콘셉트를 원하는 곳에 띄워 보세요.">
     <link rel="canonical" href="https://epispace.kr/virtual-ooh-ar.html">
     <link rel="alternate" hreflang="ko" href="https://epispace.kr/virtual-ooh-ar.html">
     <link rel="alternate" hreflang="en" href="https://epispace.kr/en/virtual-ooh-ar.html">
     <link rel="alternate" hreflang="x-default" href="https://epispace.kr/virtual-ooh-ar.html">
     <meta property="og:title" content="AR 가상 옥외광고 체험 | 에피스페이스">
-    <meta property="og:description" content="지금 있는 거리에서 다섯 가지 AR 광고 콘셉트를 체험해 보세요.">
+    <meta property="og:description" content="지금 있는 거리에 일곱 가지 AR 광고 콘셉트를 직접 띄워 보세요.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://epispace.kr/virtual-ooh-ar.html">
     <meta property="og:image" content="https://epispace.kr/assets/og-image.jpg">
@@ -18,7 +18,7 @@
     <meta property="og:image:height" content="630">
     <meta property="og:locale" content="ko_KR">
     <meta property="og:locale:alternate" content="en_US">
-    <meta name="theme-color" content="#FF6B00">
+    <meta name="theme-color" content="#081420">
 
     <link rel="icon" type="image/x-icon" href="/favicon.ico">
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
@@ -57,12 +57,15 @@
                 <div class="frame">
                     <button type="button" class="preview" id="stage" aria-label="캠페인 상세 보기"></button>
                     <button type="button" class="details">콘셉트 보기 <span aria-hidden="true">↗</span></button>
+                    <button type="button" class="replay" aria-label="처음부터 다시 재생" title="처음부터 다시 재생"></button>
                     <button type="button" class="motion" data-pause="애니메이션 일시 정지" data-play="애니메이션 재생"></button>
                 </div>
                 <div class="kinds" role="group" aria-label="캠페인">
                     <button type="button" data-ad-kind="tide">고래</button>
                     <button type="button" data-ad-kind="zest">소다</button>
                     <button type="button" data-ad-kind="bloom">향수</button>
+                    <button type="button" data-ad-kind="runway" aria-label="FOLD 가방과 런웨이">가방</button>
+                    <button type="button" data-ad-kind="woongdee">웅디</button>
                     <button type="button" data-ad-kind="sign">광고판</button>
                     <button type="button" data-ad-kind="product">컵</button>
                 </div>
@@ -73,9 +76,9 @@
                 <p class="lead">마음에 드는 콘셉트를 고르고 휴대폰으로 QR 코드를 찍어 보세요. 앱 설치 없이 카메라로 바로 볼 수 있어요.</p>
                 <div class="qr">
                     <canvas id="qr-code" role="img" aria-label="선택한 콘셉트를 휴대폰으로 여는 QR 코드"></canvas>
-                    <p><strong id="qr-name" aria-live="polite"></strong><b>AR 체험 시작</b>을 누르고 카메라와 위치 접근을 허용한 뒤 화살표를 따라 휴대폰을 돌려 보세요.</p>
+                    <p><strong id="qr-name" aria-live="polite"></strong><b>원하는 곳에 띄우기</b>를 누른 뒤 건물이나 바닥을 비추고 화면을 톡 눌러 보세요.</p>
                 </div>
-                <p class="fine">밴쿠버 랍슨 스트리트와 서귀포 이중섭거리에서는 지정된 자리에, 다른 곳에서는 내 앞에 나타나요. 다섯 캠페인 모두 가상의 광고 콘셉트입니다.</p>
+                <p class="fine">위치 정보 없이도 체험할 수 있어요. 밴쿠버 랍슨 스트리트와 서귀포 이중섭거리에서는 GPS로 지정된 자리를 찾을 수도 있어요. 모두 가상의 광고 콘셉트입니다.</p>
                 <div class="cta">
                     <div class="row">
                         <a class="btn btn-primary" href="/ko/#contact">캠페인 문의</a>
@@ -93,12 +96,16 @@
             <div class="frame">
                 <button type="button" class="preview" id="start-stage" aria-label="캠페인 상세 보기"></button>
                 <button type="button" class="details">콘셉트 보기 <span aria-hidden="true">↗</span></button>
+                <button type="button" class="replay" aria-label="처음부터 다시 재생" title="처음부터 다시 재생"></button>
                 <button type="button" class="motion" data-pause="애니메이션 일시 정지" data-play="애니메이션 재생"></button>
             </div>
             <div class="kinds" role="group" aria-label="캠페인"></div>
-            <p class="place-note">두 체험 장소에서는 정해진 자리에, 다른 곳에서는 내 앞에 나타나요.</p>
+            <button class="btn btn-primary" id="btn-start" type="button" data-loading="카메라 준비 중…">원하는 곳에 띄우기</button>
+            <p class="place-note">카메라와 동작 접근을 허용한 뒤 화면을 눌러 방향을 고르세요. 위치 정보는 필요 없어요.</p>
+            <button class="btn btn-line" id="btn-location" type="button" data-loading="체험 준비 중…">GPS로 체험 장소 찾기</button>
             <details class="place-list">
-                <summary>AR 체험 장소 보기</summary>
+                <summary>체험 장소 및 위치 권한 안내</summary>
+                <p class="place-note">GPS로 찾을 때만 위치 접근을 요청해요. 두 장소에서 멀리 떨어져 있다면 내 앞에 띄워 드려요.</p>
                 <div class="place-card">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
                     <div>
@@ -117,21 +124,26 @@
                 </div>
             </details>
         </div>
-        <button class="btn btn-primary" id="btn-start" type="button" data-loading="준비하는 중...">AR 체험 시작</button>
-        <p class="fine">카메라와 위치 접근을 허용해 주세요. 아이폰은 동작 접근도 필요합니다. 모든 캠페인은 가상의 광고 콘셉트입니다.</p>
+        <p class="fine">안전한 곳에 멈춰서 체험해 주세요. 모두 가상의 광고 콘셉트입니다.</p>
     </div>
     <footer class="fine credit">건물 데이터 © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap 기여자</a> · 랍슨 스트리트 가로수: Contains information licensed under the <a href="https://opendata.vancouver.ca/pages/licence/" target="_blank" rel="noopener">Open Government Licence – Vancouver</a>.</footer>
 
-    <div id="ar" class="ar-only"></div>
+    <div id="ar" class="ar-only" aria-hidden="true"></div>
     <div class="ar-ui ar-only">
         <div class="ar-top">
-            <div class="ar-top-left">
-                <span class="chip chip-sample">AR 광고 콘셉트</span>
+            <button class="chip" id="btn-concept" type="button" aria-label="캠페인 상세 보기"><span></span> ↗</button>
+            <div class="ar-actions" id="ar-actions" hidden>
+                <button class="chip" id="btn-reposition" type="button">다시 배치</button>
+                <button class="chip replay" id="btn-replay" type="button" aria-label="처음부터 다시 재생" title="처음부터 다시 재생"></button>
             </div>
             <button class="chip" id="btn-close" type="button">닫기</button>
         </div>
-        <div class="ad-kinds" id="ad-kinds" role="group" aria-label="캠페인"></div>
         <p class="status is-off" id="status" role="status"
+           data-waiting="휴대폰 방향을 확인하는 중…"
+           data-aim="건물이나 바닥을 비추고 원하는 곳을 눌러 보세요."
+           data-pinned="누른 방향에 띄웠어요. 제자리에서 휴대폰을 돌려 보세요."
+           data-fixed="동작 센서를 쓸 수 없어 화면에 고정돼요. 원하는 곳을 눌러 보세요."
+           data-overlay="동작 센서를 쓸 수 없어 화면에 고정돼요."
            data-locating="위치를 확인하는 중..."
            data-far="{place}까지 {d}. 대신 지금 계신 곳 앞쪽에 띄웠어요."
            data-searching="아직 위치를 찾는 중이라 우선 앞쪽에 띄웠어요."
@@ -142,15 +154,19 @@
             <span class="arrow"></span>
             <span id="pointer-label"></span>
         </div>
-        <p class="hint" id="hint">광고를 눌러 자세히 보기</p>
-        <div class="ad-langs" id="ad-langs" role="group" aria-label="광고 언어">
-            <button class="chip" type="button" data-ad-lang="ko" lang="ko">한국어</button>
-            <button class="chip" type="button" data-ad-lang="en" lang="en">English</button>
-            <button class="chip" type="button" data-ad-lang="zh" lang="zh">中文</button>
-            <button class="chip" type="button" data-ad-lang="ja" lang="ja">日本語</button>
+        <button type="button" class="reticle" id="reticle" aria-label="화면 가운데에 띄우기" hidden></button>
+        <div class="ar-dock" id="ar-dock" hidden>
+            <p class="hint" id="hint">광고를 눌러 자세히 보기</p>
+            <div class="ad-kinds" id="ad-kinds" role="group" aria-label="캠페인"></div>
+            <div class="ad-langs" id="ad-langs" role="group" aria-label="광고 언어">
+                <button class="chip" type="button" data-ad-lang="ko" lang="ko">한국어</button>
+                <button class="chip" type="button" data-ad-lang="en" lang="en">English</button>
+                <button class="chip" type="button" data-ad-lang="zh" lang="zh">中文</button>
+                <button class="chip" type="button" data-ad-lang="ja" lang="ja">日本語</button>
+            </div>
         </div>
         <div class="loc-help" id="loc-help" aria-live="polite" hidden>
-            <strong>위치 접근이 꺼져 있어 앞쪽에 띄웠어요.</strong>
+            <strong>위치 접근이 꺼져 있어요. 이 안내를 닫으면 내 앞에 띄워 드려요.</strong>
             <p data-how="chrome">아래 버튼으로 위치를 허용하면 제자리로 옮겨 가요.</p>
             <p data-how="inapp">앱 안에서 열린 화면이라 위치를 쓸 수 없어요. 메뉴에서 Safari나 Chrome으로 열어 주세요.</p>
             <ol data-how="ios">
@@ -181,11 +197,10 @@
         </div>
     </dialog>
 
-    <div class="err" id="err" hidden
+    <div class="err" id="err" role="alert" hidden
          data-artwork="이미지를 불러오지 못했습니다. 네트워크 연결을 확인한 뒤 다시 열어 주세요."
          data-camera="카메라를 켜지 못했습니다.<br>브라우저 설정에서 카메라를 허용한 뒤 다시 열어 주세요."
-         data-motion="휴대폰 방향을 읽지 못했습니다.<br>Safari를 완전히 닫았다가 이 페이지를 다시 열고, 동작 및 방향 접근을 허용해 주세요."
-         data-sensor="이 기기에서는 방향 센서를 쓸 수 없습니다.<br>휴대폰으로 열어 주세요."
+         data-renderer="이 브라우저에서 3D 화면을 열 수 없어요.<br>Safari나 Chrome에서 다시 시도해 주세요."
          data-file="이 페이지는 파일로 직접 열면 동작하지 않습니다.<br>https 주소나 localhost에서 열어 주세요.">
         <div><p></p><button type="button" class="btn btn-line" id="btn-error-close">미리 보기로 돌아가기</button></div>
     </div>

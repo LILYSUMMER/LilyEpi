@@ -4,13 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Virtual out-of-home AR | Epispace</title>
-    <meta name="description" content="Bring a whale, a burst of tangerine soda or a floating perfume bottle to your street. Try five AR advertising concepts in your phone browser.">
+    <meta name="description" content="Bring a whale, a fashion runway or a giant Woongdee to your street. Place seven AR advertising concepts with your phone’s camera.">
     <link rel="canonical" href="https://epispace.kr/en/virtual-ooh-ar.html">
     <link rel="alternate" hreflang="ko" href="https://epispace.kr/virtual-ooh-ar.html">
     <link rel="alternate" hreflang="en" href="https://epispace.kr/en/virtual-ooh-ar.html">
     <link rel="alternate" hreflang="x-default" href="https://epispace.kr/virtual-ooh-ar.html">
     <meta property="og:title" content="Virtual out-of-home AR | Epispace">
-    <meta property="og:description" content="Five AR campaign concepts to try on your own street, right in your browser.">
+    <meta property="og:description" content="Place seven AR campaign concepts on your street, right in your browser.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://epispace.kr/en/virtual-ooh-ar.html">
     <meta property="og:image" content="https://epispace.kr/assets/og-image-en.jpg">
@@ -18,7 +18,7 @@
     <meta property="og:image:height" content="630">
     <meta property="og:locale" content="en_US">
     <meta property="og:locale:alternate" content="ko_KR">
-    <meta name="theme-color" content="#FF6B00">
+    <meta name="theme-color" content="#081420">
 
     <link rel="icon" type="image/x-icon" href="/favicon.ico">
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
@@ -57,12 +57,15 @@
                 <div class="frame">
                     <button type="button" class="preview" id="stage" aria-label="Open campaign details"></button>
                     <button type="button" class="details">View concept <span aria-hidden="true">↗</span></button>
+                    <button type="button" class="replay" aria-label="Replay from the start" title="Replay from the start"></button>
                     <button type="button" class="motion" data-pause="Pause animation" data-play="Play animation"></button>
                 </div>
                 <div class="kinds" role="group" aria-label="Campaign">
                     <button type="button" data-ad-kind="tide">Whale</button>
                     <button type="button" data-ad-kind="zest">Soda</button>
-                    <button type="button" data-ad-kind="bloom">Perfume</button>
+                    <button type="button" data-ad-kind="bloom">Scent</button>
+                    <button type="button" data-ad-kind="runway" aria-label="FOLD bag and runway">Bag</button>
+                    <button type="button" data-ad-kind="woongdee" aria-label="Woongdee in the rain">Rain</button>
                     <button type="button" data-ad-kind="sign">Sign</button>
                     <button type="button" data-ad-kind="product">Cup</button>
                 </div>
@@ -73,9 +76,9 @@
                 <p class="lead">Choose a concept, then scan the code to see it through your phone’s camera. No app needed.</p>
                 <div class="qr">
                     <canvas id="qr-code" role="img" aria-label="Scan to open the selected concept on your phone"></canvas>
-                    <p><strong id="qr-name" aria-live="polite"></strong>Tap <b>Start AR</b>, allow camera and location access, then follow the arrow.</p>
+                    <p><strong id="qr-name" aria-live="polite"></strong>Tap <b>Place anywhere</b>, point at a building or the ground, then tap a spot on the screen.</p>
                 </div>
-                <p class="fine">On Robson Street in Vancouver or Lee Jung-seop Street in Seogwipo, look for the artwork at its fixed location. Elsewhere, it appears in front of you. All five campaigns are fictional.</p>
+                <p class="fine">No location access needed. On Robson Street in Vancouver or Lee Jung-seop Street in Seogwipo, you can also find the artwork by GPS. All campaigns are fictional.</p>
                 <div class="cta">
                     <div class="row">
                         <a class="btn btn-primary" href="/#contact">Discuss a campaign</a>
@@ -93,12 +96,16 @@
             <div class="frame">
                 <button type="button" class="preview" id="start-stage" aria-label="Open campaign details"></button>
                 <button type="button" class="details">View concept <span aria-hidden="true">↗</span></button>
+                <button type="button" class="replay" aria-label="Replay from the start" title="Replay from the start"></button>
                 <button type="button" class="motion" data-pause="Pause animation" data-play="Play animation"></button>
             </div>
             <div class="kinds" role="group" aria-label="Campaign"></div>
-            <p class="place-note">The artwork appears in front of you unless you’re near one of two fixed locations.</p>
+            <button class="btn btn-primary" id="btn-start" type="button" data-loading="Getting camera ready…">Place anywhere</button>
+            <p class="place-note">Allow camera and motion access, then tap to choose a direction. No location access needed.</p>
+            <button class="btn btn-line" id="btn-location" type="button" data-loading="Getting ready…">Find with GPS</button>
             <details class="place-list">
-                <summary>View AR locations</summary>
+                <summary>Locations and permissions</summary>
+                <p class="place-note">Only GPS mode asks for location access. If you’re far from both sites, the artwork appears in front of you.</p>
                 <div class="place-card">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
                     <div>
@@ -117,21 +124,26 @@
                 </div>
             </details>
         </div>
-        <button class="btn btn-primary" id="btn-start" type="button" data-loading="Getting ready...">Start AR</button>
-        <p class="fine">Allow camera and location access, plus motion on iPhone. All campaigns are fictional.</p>
+        <p class="fine">Stand somewhere safe before you start. All campaigns are fictional.</p>
     </div>
     <footer class="fine credit">Building data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> · Robson Street trees: Contains information licensed under the <a href="https://opendata.vancouver.ca/pages/licence/" target="_blank" rel="noopener">Open Government Licence – Vancouver</a>.</footer>
 
-    <div id="ar" class="ar-only"></div>
+    <div id="ar" class="ar-only" aria-hidden="true"></div>
     <div class="ar-ui ar-only">
         <div class="ar-top">
-            <div class="ar-top-left">
-                <span class="chip chip-sample">AR concept</span>
+            <button class="chip" id="btn-concept" type="button" aria-label="Open campaign details"><span></span> ↗</button>
+            <div class="ar-actions" id="ar-actions" hidden>
+                <button class="chip" id="btn-reposition" type="button">Reposition</button>
+                <button class="chip replay" id="btn-replay" type="button" aria-label="Replay from the start" title="Replay from the start"></button>
             </div>
             <button class="chip" id="btn-close" type="button">Close</button>
         </div>
-        <div class="ad-kinds" id="ad-kinds" role="group" aria-label="Campaign"></div>
         <p class="status is-off" id="status" role="status"
+           data-waiting="Checking phone motion…"
+           data-aim="Aim at a building or the ground. Tap where you want the scene."
+           data-pinned="Pinned in that direction. Turn your phone to look around."
+           data-fixed="Motion unavailable. Tap to place a fixed overlay on your screen."
+           data-overlay="Motion unavailable. The scene stays on your screen."
            data-locating="Finding your location..."
            data-far="You’re {d} from {place}, so it’s right in front of you."
            data-searching="Still finding your location, so it’s in front of you for now."
@@ -142,15 +154,19 @@
             <span class="arrow"></span>
             <span id="pointer-label"></span>
         </div>
-        <p class="hint" id="hint">Tap the artwork for details</p>
-        <div class="ad-langs" id="ad-langs" role="group" aria-label="Language on the ad">
-            <button class="chip" type="button" data-ad-lang="ko" lang="ko">한국어</button>
-            <button class="chip" type="button" data-ad-lang="en" lang="en">English</button>
-            <button class="chip" type="button" data-ad-lang="zh" lang="zh">中文</button>
-            <button class="chip" type="button" data-ad-lang="ja" lang="ja">日本語</button>
+        <button type="button" class="reticle" id="reticle" aria-label="Place at screen center" hidden></button>
+        <div class="ar-dock" id="ar-dock" hidden>
+            <p class="hint" id="hint">Tap the artwork for details</p>
+            <div class="ad-kinds" id="ad-kinds" role="group" aria-label="Campaign"></div>
+            <div class="ad-langs" id="ad-langs" role="group" aria-label="Campaign language">
+                <button class="chip" type="button" data-ad-lang="ko" lang="ko">한국어</button>
+                <button class="chip" type="button" data-ad-lang="en" lang="en">English</button>
+                <button class="chip" type="button" data-ad-lang="zh" lang="zh">中文</button>
+                <button class="chip" type="button" data-ad-lang="ja" lang="ja">日本語</button>
+            </div>
         </div>
         <div class="loc-help" id="loc-help" aria-live="polite" hidden>
-            <strong>Location access is off, so it’s in front of you.</strong>
+            <strong>Location access is off. Close this message to see the scene in front of you.</strong>
             <p data-how="chrome">Allow location with the button below and it will move to its real spot.</p>
             <p data-how="inapp">This page is open inside another app, which can’t share your location. Open it in Safari or Chrome from the app’s menu.</p>
             <ol data-how="ios">
@@ -181,11 +197,10 @@
         </div>
     </dialog>
 
-    <div class="err" id="err" hidden
+    <div class="err" id="err" role="alert" hidden
          data-artwork="The artwork couldn’t load. Check your connection and try again."
          data-camera="We couldn’t start the camera.<br>Allow camera access in your browser settings and open this page again."
-         data-motion="We couldn’t read your phone’s motion.<br>Close Safari fully, open this page again and allow Motion &amp; Orientation Access."
-         data-sensor="This device has no motion sensor.<br>Please open this page on a phone."
+         data-renderer="This browser couldn’t display the 3D scene.<br>Try opening this page in Safari or Chrome."
          data-file="This page doesn’t work when opened as a file.<br>Open it from an https address or localhost.">
         <div><p></p><button type="button" class="btn btn-line" id="btn-error-close">Back to preview</button></div>
     </div>

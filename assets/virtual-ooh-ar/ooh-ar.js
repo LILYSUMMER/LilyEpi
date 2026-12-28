@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { buildCampaign } from './campaign-scene.js';
+import { buildCampaign, glowTexture, seeded } from './campaign-scene.js';
 import { drawQR } from './campaign-qr.js';
 
 // 광고판이 떠 있을 자리입니다. declination은 그 지역의 자편각(나침반의 북쪽이 진북에서 동쪽으로 틀어진 각도)이라,
@@ -133,6 +133,20 @@ const CAMPAIGNS = {
     zh: { hours: '首尔 · 香水', offer: '让香气在眼前绽放。', about: '以首尔街道为舞台的香水发布构想。芍药花瓣环绕玻璃瓶飘落，瓶身映着落日余晖。' },
     ja: { hours: 'ソウル · フレグランス', offer: '香りが、目の前で花ひらく。', about: 'ソウルの大通りを舞台にした香水の発表イメージです。夕映えのガラス瓶を囲むように、シャクヤクの花びらが舞います。' },
   },
+  runway: {
+    name: 'FOLD',
+    ko: { hours: '밀라노 · 패션쇼', offer: '지퍼를 열면 거리가 런웨이가 됩니다.', about: '밀라노 한복판에 나타난 거대한 붉은 가죽 가방. 지퍼가 열리면 가방 속에서 새빨간 런웨이가 관객 앞까지 펼쳐집니다.' },
+    en: { hours: 'Milan · Fashion show', offer: 'Unzip the runway.', about: 'A giant scarlet leather handbag appears in the heart of Milan. As the zipper opens, a red runway unfurls from the bag to the feet of the audience.' },
+    zh: { hours: '米兰 · 时装秀', offer: '拉开拉链，街道变身秀场。', about: '米兰街头出现一只巨大的猩红色皮包。拉链缓缓打开，一条红色T台从包里铺展到观众脚下。' },
+    ja: { hours: 'ミラノ · ファッションショー', offer: 'ファスナーを開ければ、街がランウェイに。', about: 'ミラノの中心に現れた巨大な緋色のレザーバッグ。ファスナーが開くと、中から真っ赤なランウェイが観客の足元まで伸びてきます。' },
+  },
+  woongdee: {
+    name: 'WOONGDEE',
+    ko: { hours: '밴쿠버 · 캐릭터 캠페인', offer: '비가 오면 웅디가 찾아와요.', about: '밴쿠버 거리에 빗방울이 떨어지고 물웅덩이에 동그란 파문이 번집니다. 그 속에서 거대한 웅디가 불쑥 고개를 내밉니다.' },
+    en: { hours: 'Vancouver · Character campaign', offer: 'When it rains, Woongdee comes out.', about: 'Raindrops send ripples across a puddle on a Vancouver street. A giant Woongdee pops up through the water to greet passersby.' },
+    zh: { hours: '温哥华 · 角色推广', offer: '下雨啦，Woongdee 来啦！', about: '温哥华街头，雨滴在水洼里激起一圈圈涟漪。巨大的 Woongdee 从水中探出头，向路人打招呼。' },
+    ja: { hours: 'バンクーバー · キャラクター企画', offer: '雨が降ると、Woongdee がやってくる。', about: 'バンクーバーの街角で、雨粒が水たまりに波紋を広げます。水の中から巨大な Woongdee がひょっこり顔を出し、通りがかりの人にごあいさつ。' },
+  },
 };
 const CONCEPT = { ko: 'AR 광고 콘셉트', en: 'AR campaign concept', zh: 'AR 广告概念', ja: 'AR 広告コンセプト' };
 const FONT = 'Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "PingFang SC", "Hiragino Sans", "Noto Sans KR", "Noto Sans CJK SC", sans-serif';
@@ -196,6 +210,7 @@ function setAdKind(kind, updateURL = true) {
   const campaign = CAMPAIGNS[kind];
   const name = campaign?.name || document.querySelector(`[data-ad-kind="${kind}"]`).textContent;
   $('pointer').dataset.label = name;
+  $('btn-concept').querySelector('span').textContent = name;
   $('qr-name').textContent = name;
   if (document.documentElement.classList.contains('is-desk')) drawQR($('qr-code'), PAGE_LANG, kind);
   if (updateURL) {
@@ -246,19 +261,6 @@ function canvasTexture(canvas) {
   const texture = new THREE.CanvasTexture(canvas);
   texture.colorSpace = THREE.SRGBColorSpace;
   return texture;
-}
-
-function glowTexture(rgb) {
-  const c = document.createElement('canvas');
-  c.width = c.height = 128;
-  const g = c.getContext('2d');
-  const grd = g.createRadialGradient(64, 64, 0, 64, 64, 64);
-  grd.addColorStop(0, `rgba(${rgb},1)`);
-  grd.addColorStop(0.4, `rgba(${rgb},0.45)`);
-  grd.addColorStop(1, `rgba(${rgb},0)`);
-  g.fillStyle = grd;
-  g.fillRect(0, 0, 128, 128);
-  return canvasTexture(c);
 }
 
 // 땅에서 광고판까지 이어지는 빛기둥입니다. 가운데가 밝고, 땅 쪽으로 갈수록 진해집니다.
@@ -563,6 +565,8 @@ function buildAd({ grow, ghost = false, sky = null }) {
     const rise = clamp01((k - 0.35) / 0.8);
     board.visible = rise > 0;
     board.position.y = BOARD.lift * 0.5 + (top - BOARD.lift * 0.5) * easeOut(rise);
+    // Keep the face readable even when a tap places the sign below eye level.
+    if (grow) board.rotation.x = Math.atan2(top - eye.y / root.scale.y, Math.hypot(dx, dz) / root.scale.y);
     board.scale.setScalar(0.3 + 0.7 * easeBack(rise));
 
     const on = k - 1.15;
@@ -912,21 +916,21 @@ function buildProduct({ grow, ghost = false, sky = null }) {
   };
 }
 
-// Load each scene on first selection; all five share a single world anchor.
+// Load each scene on first selection; all seven share a single world anchor.
 function buildShowcase(options) {
   const root = new THREE.Group();
   const items = {};
   function getItem(kind) {
     if (items[kind]) return items[kind];
     const item = kind === 'sign' ? buildAd(options) : kind === 'product' ? buildProduct(options)
-      : buildCampaign(kind, { ...options, height: CUP.center, skyPatch, glowTexture, seeded });
+      : buildCampaign(kind, { ...options, height: CUP.center, skyPatch });
     item.root.visible = false;
     root.add(item.root);
     items[kind] = item;
     return item;
   }
   let active = getItem(adKind);
-  let shownAt = null;
+  root.visible = false;
   let lastT = 0;
   const local = new THREE.Vector3();
 
@@ -935,10 +939,9 @@ function buildShowcase(options) {
     get hit() { return active.hit; },
     center: (target) => active.center(target),
     ready: () => active.ready(),
-    show(t) {
-      if (shownAt !== null) return;
-      shownAt = t;
-      active.show(t);
+    replay(t = lastT) {
+      root.visible = true;
+      active.show(t, true);
     },
     update(t, eye) {
       lastT = t;
@@ -954,7 +957,7 @@ function buildShowcase(options) {
       active.root.visible = false;
       active = getItem(kind);
       active.setLang?.(adLang);
-      if (shownAt !== null) active.show(lastT, true);
+      if (root.visible) active.show(lastT, true);
     },
   };
 }
@@ -964,15 +967,6 @@ function addLights(scene) {
   const sun = new THREE.DirectionalLight(0xffffff, 1.4);
   sun.position.set(0.4, 1, 0.8);
   scene.add(sun);
-}
-
-const ray = new THREE.Raycaster();
-function hitAd(event, canvas, camera, ad) {
-  if (!ad.ready()) return false;
-  const r = canvas.getBoundingClientRect();
-  const ndc = new THREE.Vector2(((event.clientX - r.left) / r.width) * 2 - 1, -((event.clientY - r.top) / r.height) * 2 + 1);
-  ray.setFromCamera(ndc, camera);
-  return ray.intersectObjects(ad.hit, false).length > 0;
 }
 
 /* ---------- 가게 안내 ---------- */
@@ -1000,14 +994,20 @@ function closeSheet() {
 }
 $('btn-sheet-close').addEventListener('click', closeSheet);
 sheet.addEventListener('click', (event) => { if (event.target === sheet) closeSheet(); });
-document.querySelectorAll('.preview, .details').forEach((button) => button.addEventListener('click', openSheet));
-$('btn-error-close').addEventListener('click', () => location.reload());
+document.querySelectorAll('.preview, .details, #btn-concept').forEach((button) => button.addEventListener('click', openSheet));
+$('btn-error-close').addEventListener('click', () => {
+  $('err').hidden = true;
+  $('btn-start').focus();
+});
 
 function showError(kind, error) {
   if (error) console.error(error);
+  track('ooh_ar_error', { reason: kind });
+  stopAR();
   const box = $('err');
   box.querySelector('p').innerHTML = box.dataset[kind];
   box.hidden = false;
+  $('btn-error-close').focus();
 }
 
 /* ---------- 위치 접근이 막혔을 때 ---------- */
@@ -1017,12 +1017,19 @@ const IN_APP = /KAKAOTALK|NAVER\(inapp|Instagram|FBAN|FBAV|Line\/|DaumApps|every
 const IOS = /iP(hone|ad|od)/.test(UA) || (/Macintosh/.test(UA) && navigator.maxTouchPoints > 1);
 
 const locHelp = $('loc-help');
-locHelp.querySelector('[data-action="restart"]').addEventListener('click', () => location.reload());
-locHelp.querySelector('[data-action="close"]').addEventListener('click', () => { locHelp.hidden = true; });
+locHelp.querySelector('[data-action="restart"]').addEventListener('click', () => {
+  stopAR();
+  $('btn-location').click();
+});
+function hideLocationHelp() {
+  locHelp.hidden = true;
+  locHelp.querySelector('[data-slot="geolocation"]').replaceChildren();
+}
+locHelp.querySelector('[data-action="close"]').addEventListener('click', hideLocationHelp);
 
 // 웹페이지는 브라우저 설정을 바꿀 수 없습니다. Chrome은 페이지 안의 <geolocation> 버튼을 누르면 막아 둔 위치도
 // 다시 허용할 수 있고, 아이폰에는 그런 방법이 없어 설정 경로를 안내합니다.
-function showLocationHelp(onFix) {
+function showLocationHelp(onFix, signal) {
   let how = 'other';
   if (IN_APP) how = 'inapp';
   else if ('HTMLGeolocationElement' in window) how = 'chrome';
@@ -1043,12 +1050,11 @@ function showLocationHelp(onFix) {
     button.addEventListener('location', () => {
       if (!button.position) return;
       const { coords } = button.position;
-      locHelp.hidden = true;
-      button.remove();
+      hideLocationHelp();
       onFix(coords);
-      watchPlace(onFix, () => {});
-    });
-    locHelp.querySelector('[data-slot="geolocation"]').replaceWith(button);
+      watchPlace(onFix, () => {}, signal);
+    }, { signal });
+    locHelp.querySelector('[data-slot="geolocation"]').replaceChildren(button);
   }
   locHelp.hidden = false;
   track('ooh_ar_location_help', { how });
@@ -1081,8 +1087,8 @@ const forwardOf = (q) => tmpForward.set(0, 0, -1).applyQuaternion(q);
 
 // 자이로로 읽은 방향은 부드럽지만 북쪽을 모르고, 나침반은 북쪽을 알지만 흔들립니다.
 // 그래서 화면은 자이로로 돌리고, 둘 사이의 어긋남(offset)만 나침반으로 천천히 맞춥니다.
-function watchMotion() {
-  const state = { rel: null, offset: 0, compass: false, frozen: false };
+function watchMotion(signal, useCompass) {
+  const state = { rel: null, offset: 0, compass: false, frozen: !useCompass };
   const q = new THREE.Quaternion();
   let relSeen = false;
   let absSeen = false;
@@ -1111,34 +1117,35 @@ function watchMotion() {
   }
 
   window.addEventListener('deviceorientation', (e) => {
-    if (e.alpha === null && e.beta === null) return;
+    if (!Number.isFinite(e.alpha) || !Number.isFinite(e.beta)) return;
     relSeen = true;
     state.rel = { alpha: e.alpha || 0, beta: e.beta || 0, gamma: e.gamma || 0 };
     // 아이폰은 alpha가 시작할 때 방향을 0으로 잡고, 나침반 값은 webkitCompassHeading(자북 기준)으로 따로 줍니다.
     if (typeof e.webkitCompassHeading === 'number' && e.webkitCompassAccuracy >= 0) sample(e.webkitCompassHeading);
     else if (e.absolute === true && !absSeen) sample(headingOf(state.rel));
-  });
+  }, { signal });
   window.addEventListener('deviceorientationabsolute', (e) => {
-    if (e.alpha === null) return;
+    if (!Number.isFinite(e.alpha) || !Number.isFinite(e.beta)) return;
     absSeen = true;
     const orientation = { alpha: e.alpha, beta: e.beta || 0, gamma: e.gamma || 0 };
     if (!relSeen) state.rel = orientation;
     sample(headingOf(orientation));
-  });
+  }, { signal });
 
   return state;
 }
 
-function watchPlace(onFix, onFail) {
-  if (!('geolocation' in navigator)) {
+function watchPlace(onFix, onFail, signal) {
+  try {
+    const id = navigator.geolocation.watchPosition(
+      (position) => { if (!signal.aborted) onFix(position.coords); },
+      (error) => { if (!signal.aborted) onFail(error); },
+      { enableHighAccuracy: true, maximumAge: 2000, timeout: 20000 },
+    );
+    signal.addEventListener('abort', () => navigator.geolocation.clearWatch(id));
+  } catch {
     onFail();
-    return;
   }
-  navigator.geolocation.watchPosition((position) => onFix(position.coords), onFail, {
-    enableHighAccuracy: true,
-    maximumAge: 2000,
-    timeout: 20000,
-  });
 }
 
 const EARTH = 6371008.8;
@@ -1300,8 +1307,8 @@ function insideRing(x, z, b) {
   return hit;
 }
 
-async function loadOccluders(at) {
-  const response = await fetch(new URL(at.file, import.meta.url));
+async function loadOccluders(at, signal) {
+  const response = await fetch(new URL(at.file, import.meta.url), { signal });
   if (!response.ok) throw new Error(`${at.file} ${response.status}`);
   const data = await response.json();
   // 광고판 자리를 옮기고 데이터를 다시 만들지 않았다면, 엉뚱한 건물이 광고판을 가리게 되므로 쓰지 않습니다.
@@ -1564,47 +1571,56 @@ void main() {
 
 /* ---------- 휴대폰: AR ---------- */
 
-async function startAR() {
+async function startAR(useGPS, signal) {
+  let motionAllowed = typeof DeviceOrientationEvent !== 'undefined';
   // 아이폰은 방향 센서 권한을 버튼을 누른 그 순간에 물어야 해서, 다른 기다림보다 먼저 묻습니다.
-  if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') {
-    let answer = 'denied';
+  if (motionAllowed && typeof DeviceOrientationEvent.requestPermission === 'function') {
     try {
-      answer = await DeviceOrientationEvent.requestPermission();
-    } catch (error) {
-      console.error(error);
-    }
-    if (answer !== 'granted') {
-      showError('motion');
-      return false;
+      motionAllowed = await DeviceOrientationEvent.requestPermission() === 'granted';
+    } catch {
+      motionAllowed = false;
     }
   }
-  const motion = watchMotion();
-
-  let stream;
-  try {
-    stream = await navigator.mediaDevices.getUserMedia({
-      audio: false,
-      video: { facingMode: { ideal: 'environment' }, width: { ideal: 1280 }, height: { ideal: 720 } },
-    });
-  } catch (error) {
-    showError('camera', error);
-    return false;
-  }
+  if (signal.aborted) return;
+  const motion = motionAllowed ? watchMotion(signal, useGPS) : { rel: null };
 
   const ar = $('ar');
   const video = document.createElement('video');
   video.muted = true;
   video.playsInline = true;
-  video.setAttribute('playsinline', '');
-  video.srcObject = stream;
-  ar.appendChild(video);
   try {
+    const stream = await navigator.mediaDevices.getUserMedia({
+      audio: false,
+      video: { facingMode: { ideal: 'environment' }, width: { ideal: 1280 }, height: { ideal: 720 } },
+    });
+    const release = () => {
+      stream.getTracks().forEach((track) => track.stop());
+      video.srcObject = null;
+    };
+    // The permission prompt can outlive the page or this session.
+    if (signal.aborted) return release();
+    signal.addEventListener('abort', release);
+    const cameraLost = () => { if (!signal.aborted) showError('camera'); };
+    stream.getTracks().forEach((track) => track.addEventListener?.('ended', cameraLost, { signal }));
+    video.addEventListener('error', cameraLost, { signal });
+    video.srcObject = stream;
+    ar.appendChild(video);
     await video.play();
   } catch (error) {
-    console.error(error);
+    if (!signal.aborted) showError('camera', error);
+    return;
   }
+  if (signal.aborted) return;
 
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+  signal.addEventListener('abort', () => {
+    renderer.setAnimationLoop(null);
+    renderer.dispose();
+    renderer.forceContextLoss();
+  });
+  renderer.domElement.addEventListener('webglcontextlost', () => {
+    if (!signal.aborted) showError('renderer');
+  }, { signal });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
   // 모형, 광고판, 하늘 표시를 한 화면에 차례로 겹쳐 그리므로 화면은 직접 지웁니다.
   renderer.autoClear = false;
@@ -1615,26 +1631,45 @@ async function startAR() {
   camera.position.set(0, EYE, 0);
   const sky = skyUniforms();
   sky.uNearFar.value.set(camera.near, camera.far);
-  const ad = buildShowcase({ grow: true, ghost: true, sky, camera, onError: () => showError('artwork') });
+  const failed = new Set();
+  const ad = buildShowcase({
+    grow: true, ghost: useGPS, sky: useGPS ? sky : null, camera,
+    onError: (kind) => {
+      failed.add(kind);
+      if (!signal.aborted && kind === adKind) showError('artwork');
+    },
+  });
   liveAds.add(ad);
+  signal.addEventListener('abort', () => liveAds.delete(ad));
   scene.add(ad.root);
 
   // 하늘로 가릴 때 모형의 깊이를 담아 두는 화면 밖 버퍼입니다. 모형 테두리는 어차피 위치 오차만큼 어긋나므로 절반 해상도로 그립니다.
   const modelDepth = new THREE.WebGLRenderTarget(1, 1, { depthTexture: new THREE.DepthTexture(1, 1) });
   sky.uModelDepth.value = modelDepth.depthTexture;
-  const videoTexture = new THREE.VideoTexture(video);
-  const skyWatch = watchSky(video, camera);
-  const drawSkyOverlay = SHOW_OCCLUDERS ? skyOverlay(sky) : null;
+  const videoTexture = useGPS ? new THREE.VideoTexture(video) : null;
+  const skyWatch = useGPS ? watchSky(video, camera) : null;
+  const drawSkyOverlay = useGPS && SHOW_OCCLUDERS ? skyOverlay(sky) : null;
+  signal.addEventListener('abort', () => {
+    videoTexture?.dispose();
+    modelDepth.dispose();
+  });
 
-  const occluderSets = {};
+  const locationSession = new AbortController();
+  signal.addEventListener('abort', () => locationSession.abort());
+  let occluders = null;
   let indoors = false;
-  for (const place of Object.values(SPOTS)) {
-    loadOccluders(place).then((found) => {
-      occluderSets[place.id] = found;
-    }).catch((error) => console.error(error));
-  }
-  const occludersOf = () => occluderSets[spot.id] || null;
 
+  const ray = new THREE.Raycaster();
+  const tap = new THREE.Vector2();
+  // A ray pins the *direction* from this viewpoint, not a measured depth or detected surface.
+  function anchorAtTap() {
+    camera.updateMatrixWorld();
+    ray.setFromCamera(tap, camera);
+    ad.root.position.copy(camera.position).addScaledVector(ray.ray.direction, 26);
+    ad.root.position.y -= CUP.center;
+  }
+
+  let mode = 'waiting';
   const resize = () => {
     const w = window.innerWidth;
     const h = window.innerHeight;
@@ -1642,6 +1677,8 @@ async function startAR() {
     camera.aspect = w / h;
     camera.fov = visibleFov(video, w, h);
     camera.updateProjectionMatrix();
+    if (mode === 'fixed') anchorAtTap();
+    if (!useGPS) return;
     const vw = video.videoWidth || 720;
     const vh = video.videoHeight || 1280;
     const cover = Math.max(w / vw, h / vh);
@@ -1650,13 +1687,13 @@ async function startAR() {
     renderer.getDrawingBufferSize(sky.uScreen.value);
     modelDepth.setSize(Math.ceil(sky.uScreen.value.x / 2), Math.ceil(sky.uScreen.value.y / 2));
   };
-  window.addEventListener('resize', resize);
-  video.addEventListener('loadedmetadata', resize);
-  video.addEventListener('resize', resize);
+  window.addEventListener('resize', resize, { signal });
+  video.addEventListener('resize', resize, { signal });
   resize();
 
   const status = $('status');
   let statusTimer = 0;
+  signal.addEventListener('abort', () => clearTimeout(statusTimer));
   function say(key, values = {}, sticky = false) {
     clearTimeout(statusTimer);
     if (!key) {
@@ -1668,8 +1705,7 @@ async function startAR() {
     if (!sticky) statusTimer = setTimeout(() => status.classList.add('is-off'), 6000);
   }
 
-  // locating: 위치를 기다리는 중, onsite: 실제 자리에 띄움, ahead: 보는 사람 앞쪽에 띄움
-  let mode = 'locating';
+  say('waiting', {}, true);
   let wanted = null;
   let nearSince = 0;
   let accuracy = 0;
@@ -1677,13 +1713,21 @@ async function startAR() {
   let aheadWhy = null;
   const eyeTarget = new THREE.Vector3(0, EYE, 0);
   const clock = new THREE.Clock();
-  say('locating', {}, true);
 
   const request = (next, why, values) => {
     if (mode === 'locating' && !wanted) wanted = { next, why, values };
   };
   // 위치가 늦게 잡혀도 앞쪽에 띄운 채로 계속 기다렸다가, 반경 안으로 잡히면 제자리로 옮깁니다.
-  const giveUp = setTimeout(() => { if (!nearSince) request('ahead', 'searching'); }, 12000);
+  let giveUp;
+  function locate() {
+    mode = placement = 'locating';
+    say('locating', {}, true);
+    giveUp = setTimeout(() => { if (!nearSince) request('ahead', 'searching'); }, 12000);
+    locationSession.signal.addEventListener('abort', () => clearTimeout(giveUp));
+    watchPlace(onFix, (error) => {
+      if (!nearSince && (!error || error.code === 1)) request('ahead', 'denied');
+    }, locationSession.signal);
+  }
 
   let spotLocked = false;
   const onFix = (coords) => {
@@ -1708,22 +1752,24 @@ async function startAR() {
       if (mode === 'ahead' && coords.accuracy > 60) return;
       nearSince = performance.now();
       motion.frozen = false;
+      loadOccluders(spot, locationSession.signal).then((found) => {
+        occluders = found;
+        indoors = found?.indoors(eyeTarget.x, eyeTarget.z) ?? false;
+      }).catch((error) => { if (!locationSession.signal.aborted) console.error(error); });
     }
     // 오차가 너무 큰 위치는 광고판을 크게 흔들기만 하므로 버립니다.
     if (coords.accuracy > 60 && mode === 'onsite') return;
     accuracy = coords.accuracy;
     const p = metersFromSpot(coords.latitude, coords.longitude);
     eyeTarget.set(p.x, EYE, p.z);
-    const occluders = occludersOf();
     if (occluders) indoors = occluders.indoors(p.x, p.z);
     if (mode === 'onsite' && performance.now() > quietUntil) say(accuracy > 25 ? 'weak' : null, { a: Math.round(accuracy) }, true);
   };
-  watchPlace(onFix, (error) => {
-    if (!nearSince && (!error || error.code === error.PERMISSION_DENIED)) request('ahead', 'denied');
-  });
 
-  function place(next, why, values) {
-    mode = next;
+  let waitingForView = false;
+  let reason;
+  function placeGPS(next, why, values) {
+    mode = placement = next;
     clearTimeout(giveUp);
     if (next === 'onsite') {
       camera.position.copy(eyeTarget);
@@ -1742,14 +1788,13 @@ async function startAR() {
       aheadWhy = why;
       if (why === 'denied') {
         say(null);
-        showLocationHelp(onFix);
+        showLocationHelp(onFix, locationSession.signal);
       } else say(why, values);
     }
-    ad.show(clock.getElapsedTime());
-    $('ad-langs').classList.add('is-on');
-    $('ad-kinds').classList.add('is-on');
-    placement = next;
-    track('ooh_ar_shown', { reason: why });
+    $('ar-actions').hidden = $('ar-dock').hidden = false;
+    $('btn-replay').disabled = waitingForView = true;
+    ad.root.visible = false;
+    reason = why;
   }
 
   const pointer = $('pointer');
@@ -1759,13 +1804,22 @@ async function startAR() {
   const ndc = new THREE.Vector3();
   // 광고판이 화면 밖에 있으면 화면 가장자리에 그쪽을 가리키는 화살표를 둡니다.
   function updatePointer(distance) {
-    const p = ad.center(center).applyMatrix4(camera.matrixWorldInverse);
+    // The animated parts (including the rising sign) may not exist yet on the first GPS frame.
+    const p = center.copy(ad.root.position);
+    p.y += CUP.center;
+    if (!CAMPAIGNS[adKind] && ad.root.visible && ad.ready()) ad.center(p);
+    p.applyMatrix4(camera.matrixWorldInverse);
     if (p.z < 0) {
       ndc.copy(p).applyMatrix4(camera.projectionMatrix);
-      if (Math.abs(ndc.x) < 0.85 && Math.abs(ndc.y) < 0.85) {
+      const margin = waitingForView ? 0.68 : 1;
+      if (Math.abs(ndc.x) < margin && Math.abs(ndc.y) < margin) {
         pointer.hidden = true;
         return true;
       }
+    }
+    if (sheet.open || !locHelp.hidden) {
+      pointer.hidden = true;
+      return false;
     }
     let dx = p.z > 0 ? (p.x >= 0 ? 1 : -1) : p.x;
     let dy = p.z > 0 ? 0 : p.y;
@@ -1774,25 +1828,86 @@ async function startAR() {
     dy /= len;
     const halfW = window.innerWidth / 2;
     const halfH = window.innerHeight / 2;
-    const reach = Math.min((halfW - 56) / Math.max(Math.abs(dx), 1e-3), (halfH - 130) / Math.max(Math.abs(dy), 1e-3));
+    pointer.hidden = false;
+    const label = [pointer.dataset.label, formatDistance(distance, PAGE_LANG)].filter(Boolean).join(' · ');
+    if (pointerLabel.textContent !== label) pointerLabel.textContent = label;
+    const horizontal = halfW - pointer.offsetWidth / 2 - 12;
+    const vertical = halfH - Math.max($('ar-dock').offsetHeight + 32, status.offsetHeight + 72) - pointer.offsetHeight / 2;
+    const reach = Math.min(horizontal / Math.max(Math.abs(dx), 1e-3), Math.max(20, vertical) / Math.max(Math.abs(dy), 1e-3));
     pointer.style.left = `${halfW + dx * reach}px`;
     pointer.style.top = `${halfH - dy * reach}px`;
     arrow.style.transform = `rotate(${Math.atan2(-dy, dx)}rad)`;
-    const label = pointer.dataset.label;
-    pointerLabel.textContent = [label, formatDistance(distance, PAGE_LANG)].filter(Boolean).join(' · ');
-    pointer.hidden = sheet.open;
     return false;
   }
 
-  ar.addEventListener('click', (event) => {
-    if (mode !== 'locating' && hitAd(event, renderer.domElement, camera, ad)) openSheet();
-  });
+  const reticle = $('reticle');
+  const hint = $('hint');
+  let hintStart = null;
+  let fixed = false;
+  function aim() {
+    // Repositioning explicitly leaves GPS mode, even if a location fix arrives later.
+    locationSession.abort();
+    hideLocationHelp();
+    if (useGPS) {
+      sky.uSkyMode.value = 0;
+      sky.uVideo.value = null;
+    }
+    motion.frozen = true;
+    camera.position.set(0, EYE, 0);
+    mode = placement = 'aiming';
+    waitingForView = false;
+    ad.root.visible = false;
+    pointer.hidden = $('ar-actions').hidden = true;
+    $('ar-dock').hidden = reticle.hidden = false;
+    hint.classList.remove('is-on');
+    say(fixed ? 'fixed' : 'aim', {}, true);
+  }
+
+  function reveal(t, reason) {
+    waitingForView = false;
+    $('ar-actions').hidden = $('btn-replay').disabled = false;
+    ad.replay(t);
+    track('ooh_ar_shown', { reason });
+  }
+
+  function tapView(event) {
+    if (sheet.open || !locHelp.hidden) return;
+    const r = renderer.domElement.getBoundingClientRect();
+    const point = new THREE.Vector2((event.clientX - r.left) / r.width * 2 - 1, 1 - (event.clientY - r.top) / r.height * 2);
+    if (mode === 'aiming') {
+      if (event.currentTarget === reticle && !event.detail) point.set(0, 0);
+      tap.copy(point);
+      anchorAtTap();
+      reticle.hidden = true;
+      mode = placement = fixed ? 'fixed' : 'manual';
+      say(fixed ? 'overlay' : 'pinned', {}, fixed);
+      reveal(clock.getElapsedTime(), 'tap');
+    } else if (ad.root.visible && ad.ready()) {
+      ray.setFromCamera(point, camera);
+      if (ray.intersectObjects(ad.hit, false).length) openSheet();
+    }
+  }
+  ar.addEventListener('click', tapView, { signal });
+  reticle.addEventListener('click', tapView, { signal });
+  $('btn-reposition').addEventListener('click', () => {
+    track('ooh_ar_reposition');
+    aim();
+  }, { signal });
+  $('btn-replay').addEventListener('click', () => {
+    ad.replay(clock.getElapsedTime());
+    track('ooh_ar_replay');
+  }, { signal });
 
   // 다른 곳에서 앞쪽에 띄울 때는 주변에 무엇이 있는지 모르므로 가리지 않습니다.
   function draw() {
+    if (locationSession.signal.aborted) {
+      if (useGPS) ad.setSky(false);
+      renderer.clear();
+      if (ad.root.visible) renderer.render(scene, camera);
+      return;
+    }
     const onsite = mode === 'onsite';
     const skyMode = onsite && skyWatch.state.on ? (indoors ? 2 : 1) : 0;
-    const occluders = occludersOf();
     const models = Boolean(occluders) && onsite && !indoors;
     sky.uSkyMode.value = skyMode;
     sky.uCloudMin.value = skyWatch.state.cloudMin;
@@ -1822,10 +1937,11 @@ async function startAR() {
   }
 
   // ?occluders=show에서 하늘 인식과 위치 상태를 한 줄로 보여 줍니다. 현장에서 찍은 화면만 보고도 원인을 알 수 있게 합니다.
-  const debugLine = SHOW_OCCLUDERS ? document.createElement('p') : null;
+  const debugLine = drawSkyOverlay ? document.createElement('p') : null;
   if (debugLine) {
     debugLine.className = 'ar-debug';
     document.querySelector('.ar-ui').appendChild(debugLine);
+    locationSession.signal.addEventListener('abort', () => debugLine.remove());
   }
   let debugAt = -1;
   function showDebug(t, distance) {
@@ -1842,60 +1958,70 @@ async function startAR() {
   }
 
   const deviceQ = new THREE.Quaternion();
-  let hinted = false;
   let last = 0;
-  setTimeout(() => { if (!motion.rel) showError('sensor'); }, 2500);
-
   document.documentElement.classList.add('is-running');
-  renderer.setAnimationLoop(() => {
+  function render() {
+    if (failed.has(adKind)) {
+      queueMicrotask(() => { if (!signal.aborted) showError('artwork'); });
+      return;
+    }
     const t = clock.getElapsedTime();
     const dt = Math.min(0.1, t - last);
     last = t;
 
-    if (motion.rel) camera.quaternion.setFromAxisAngle(Y_AXIS, motion.offset).multiply(deviceQuat(deviceQ, motion.rel));
+    if (mode === 'waiting') {
+      if (motionAllowed && !motion.rel && t < 2) return;
+      // Do not let a late first orientation reading move an already placed screen overlay.
+      fixed = !motion.rel;
+      if (useGPS && !fixed) locate();
+      else aim();
+    }
+    if (!fixed) camera.quaternion.setFromAxisAngle(Y_AXIS, motion.offset).multiply(deviceQuat(deviceQ, motion.rel));
 
-    if (mode === 'locating' && motion.rel) {
-      if (wanted) place(wanted.next, wanted.why, wanted.values);
-      else if (nearSince && motion.compass) place('onsite');
-      else if (nearSince && performance.now() - nearSince > 3000) place('ahead', 'nocompass');
+    if (mode === 'locating') {
+      if (wanted) placeGPS(wanted.next, wanted.why, wanted.values);
+      else if (nearSince && motion.compass) placeGPS('onsite');
+      else if (nearSince && performance.now() - nearSince > 3000) placeGPS('ahead', 'nocompass');
     } else if (mode === 'ahead' && nearSince && motion.compass) {
-      place('onsite', 'found');
+      placeGPS('onsite', 'found');
     }
 
+    if (mode === 'aiming' || mode === 'locating') {
+      renderer.clear();
+      return;
+    }
     let distance = null;
     if (mode === 'onsite') {
       camera.position.lerp(eyeTarget, 1 - Math.exp(-dt / 1.5));
       distance = Math.hypot(camera.position.x - ad.root.position.x, camera.position.z - ad.root.position.z);
     }
-    ad.setDistance(distance);
-    ad.update(t, camera.position);
-    skyWatch.update(t);
+    camera.updateMatrixWorld();
+    const onScreen = fixed || updatePointer(distance);
+    if (waitingForView && onScreen && !sheet.open && locHelp.hidden) reveal(t, reason);
+    if (ad.root.visible) {
+      ad.setDistance(distance);
+      ad.update(t, camera.position);
+      if (onScreen && hintStart === null && ad.ready()) hintStart = t;
+    }
+    hint.classList.toggle('is-on', onScreen && hintStart !== null && t - hintStart > 1.2 &&
+      t - hintStart < 7 && !sheet.open && locHelp.hidden);
+    if (!locationSession.signal.aborted) {
+      if (mode === 'onsite' || drawSkyOverlay) skyWatch.update(t);
+      showDebug(t, distance);
+    }
     draw();
-    showDebug(t, distance);
-
-    if (mode !== 'locating') {
-      const onScreen = updatePointer(distance);
-      if (onScreen && !hinted && ad.ready()) {
-        hinted = true;
-        setTimeout(() => { if (!sheet.open) $('hint').classList.add('is-on'); }, 1200);
-        setTimeout(() => $('hint').classList.remove('is-on'), 7000);
-      }
+  }
+  renderer.setAnimationLoop(() => {
+    try {
+      render();
+    } catch (error) {
+      // Let Three finish scheduling this frame before stopping the loop.
+      queueMicrotask(() => { if (!signal.aborted) showError('renderer', error); });
     }
   });
-  return true;
 }
 
 /* ---------- 거리 미리 보기 (PC와 휴대폰 시작 화면) ---------- */
-
-function seeded(seed) {
-  let s = seed;
-  return () => {
-    s = (s + 0x6d2b79f5) | 0;
-    let t = Math.imul(s ^ (s >>> 15), 1 | s);
-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
 
 function windowTexture() {
   const c = document.createElement('canvas');
@@ -1983,7 +2109,7 @@ function startPreview(stage) {
   } catch {
     // Keep the artwork, language cards and QR handoff usable without WebGL.
     stage.classList.add('poster');
-    document.querySelectorAll('[data-ad-kind="sign"], [data-ad-kind="product"], .motion').forEach((el) => { el.hidden = true; });
+    document.querySelectorAll('[data-ad-kind="sign"], [data-ad-kind="product"], .motion, .frame .replay').forEach((el) => { el.hidden = true; });
     if (!CAMPAIGNS[adKind]) setAdKind('tide');
     return null;
   }
@@ -2002,6 +2128,7 @@ function startPreview(stage) {
 
   const look = new THREE.Vector3();
   const resize = () => {
+    if (!stage.clientWidth || !stage.clientHeight) return;
     renderer.setSize(stage.clientWidth, stage.clientHeight, false);
     camera.aspect = stage.clientWidth / stage.clientHeight;
     camera.updateProjectionMatrix();
@@ -2011,6 +2138,7 @@ function startPreview(stage) {
   resize();
 
   const motion = stage.parentElement.querySelector('.motion');
+  const replay = stage.parentElement.querySelector('.replay');
   let paused = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const syncMotion = () => {
     motion.setAttribute('aria-label', paused ? motion.dataset.play : motion.dataset.pause);
@@ -2029,14 +2157,20 @@ function startPreview(stage) {
     gaze.set((event.clientX - box.left) / box.width - 0.5, (event.clientY - box.top) / box.height - 0.5);
   });
   stage.addEventListener('pointerleave', () => { gaze.set(0, 0); });
-  ad.show(0);
-  renderer.setAnimationLoop(() => {
+  replay.addEventListener('click', () => {
+    paused = false;
+    syncMotion();
+    ad.replay(t);
+    track('ooh_ar_replay');
+  });
+  ad.replay(0);
+  function render() {
     const now = performance.now();
     const step = Math.min(0.1, (now - last) / 1000);
     last = now;
     if (previous !== adKind) {
       previous = adKind;
-      if (paused) t += 2;
+      if (paused) t += 6;
       if (!CAMPAIGNS[adKind] && !street) {
         street = buildStreet();
         scene.add(street);
@@ -2045,7 +2179,7 @@ function startPreview(stage) {
     }
     const poster = failed.has(adKind);
     stage.classList.toggle('poster', poster);
-    motion.hidden = poster;
+    replay.hidden = motion.hidden = poster;
     if (poster) return;
     if (!paused) t += step;
     if (CAMPAIGNS[adKind]) {
@@ -2060,44 +2194,70 @@ function startPreview(stage) {
     ad.setDistance(Math.hypot(camera.position.x, camera.position.z));
     ad.update(t, camera.position);
     renderer.render(scene, camera);
-  });
-
-  return () => {
-    renderer.setAnimationLoop(null);
-    observer.disconnect();
-    liveAds.delete(ad);
-    renderer.dispose();
-    renderer.domElement.remove();
+  }
+  renderer.setAnimationLoop(render);
+  return (suspend) => {
+    if (suspend) {
+      renderer.setAnimationLoop(null);
+      liveAds.delete(ad);
+    } else {
+      liveAds.add(ad);
+      ad.setKind(adKind);
+      ad.setLang(adLang);
+      renderer.setAnimationLoop(render);
+    }
   };
 }
 
 const previewStage = document.documentElement.classList.contains('is-desk') ? $('stage') : $('start-stage');
-let stopPreview = previewStage ? startPreview(previewStage) : null;
+const suspendPreview = startPreview(previewStage);
 
 /* ---------- 시작과 닫기 ---------- */
 
-const startButton = $('btn-start');
-startButton.addEventListener('click', async () => {
-  if (location.protocol === 'file:') {
-    showError('file');
-    return;
-  }
-  const label = startButton.textContent;
-  startButton.disabled = true;
-  startButton.textContent = startButton.dataset.loading;
-  document.documentElement.classList.add('is-booting');
-  track('ooh_ar_start');
-  const started = startAR();
-  if (stopPreview) {
-    stopPreview();
-    stopPreview = null;
-  }
-  const ok = await started.catch((error) => { showError('sensor', error); return false; });
-  if (!ok) {
-    document.documentElement.classList.remove('is-booting');
-    startButton.disabled = false;
-    startButton.textContent = label;
-  }
-});
+let session = null;
+function stopAR() {
+  if (!session) return;
+  session.abort();
+  session = null;
+  placement = 'preview';
+  if (sheet.open) closeSheet();
+  hideLocationHelp();
+  $('ar').replaceChildren();
+  $('ar-actions').hidden = $('ar-dock').hidden = $('reticle').hidden = $('pointer').hidden = true;
+  $('hint').classList.remove('is-on');
+  document.documentElement.classList.remove('is-booting', 'is-running');
+  suspendPreview?.(false);
+}
 
-$('btn-close').addEventListener('click', () => location.reload());
+const starts = [$('btn-start'), $('btn-location')];
+for (const button of starts) {
+  const useGPS = button.id === 'btn-location';
+  const label = button.textContent;
+  button.addEventListener('click', async () => {
+    if (session) return;
+    if (location.protocol === 'file:') return showError('file');
+    session = new AbortController();
+    const { signal } = session;
+    starts.forEach((btn) => { btn.disabled = true; });
+    button.textContent = button.dataset.loading;
+    signal.addEventListener('abort', () => {
+      starts.forEach((btn) => { btn.disabled = false; });
+      button.textContent = label;
+    });
+    document.documentElement.classList.add('is-booting');
+    suspendPreview?.(true);
+    track('ooh_ar_start', { source: useGPS ? 'gps' : 'manual' });
+    try {
+      await startAR(useGPS, signal);
+    } catch (error) {
+      if (!signal.aborted) showError('renderer', error);
+    }
+  });
+}
+
+$('btn-close').addEventListener('click', () => {
+  track('ooh_ar_close');
+  stopAR();
+  $('btn-start').focus();
+});
+window.addEventListener('pagehide', stopAR);
