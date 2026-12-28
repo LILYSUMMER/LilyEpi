@@ -47,6 +47,9 @@ html.is-phone .station-only { display: none !important; }
 .frame { position: relative; aspect-ratio: 1.49; isolation: isolate; }
 .preview { position: absolute; inset: 0; width: 100%; height: 100%; overflow: hidden; border: 0; border-radius: 22px; background: var(--sky) center / cover #0b1622; }
 .preview canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.preview { touch-action: pan-y; cursor: grab; }
+.preview:active { cursor: grabbing; }
+.preview:not(.poster) canvas { user-select: none; }
 .preview.poster::before { content: ""; position: absolute; inset: 0; z-index: 1; background: var(--poster) center / cover; }
 .details, .motion, .frame .replay { position: absolute; bottom: 16px; display: inline-flex; align-items: center; justify-content: center; height: 40px; border: 1px solid #ffffff54; border-radius: 24px; background: #0a111f91; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); color: white; }
 .details { left: 16px; gap: 12px; padding: 0 15px; font-size: 14px; font-weight: 600; }
@@ -128,6 +131,7 @@ html.is-phone .station-only { display: none !important; }
 .place-card p { margin-top: 2px; color: var(--muted); font-size: 14px; }
 .place-card a { display: inline-block; margin-top: 6px; color: var(--green); font-size: 14px; font-weight: 600; text-decoration: none; }
 #btn-start { font-size: 17px; }
+#btn-surface { font-size: 15px; background: var(--ink); color: white; }
 #btn-location { padding: 11px; font-size: 15px; }
 .start-body > .place-note { text-align: center; text-wrap: balance; }
 @media (max-height: 700px) {
@@ -140,7 +144,7 @@ html.is-phone .credit { max-width: 556px; padding: 8px 18px calc(22px + env(safe
 html.is-running .start, html.is-running .topbar, html.is-running .credit { display: none; }
 
 /* AR 화면 */
-#ar { position: fixed; inset: 0; z-index: 10; display: none; overflow: hidden; background: var(--ink); touch-action: manipulation; }
+#ar { position: fixed; inset: 0; z-index: 10; display: none; overflow: hidden; background: var(--ink); touch-action: none; }
 #ar video,
 #ar canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
 #ar video { object-fit: cover; }
@@ -185,7 +189,7 @@ html.is-running { overflow: hidden; }
 .pointer .arrow { position: relative; width: 48px; height: 48px; border-radius: 50%; background: var(--primary); box-shadow: 0 6px 18px rgba(0, 0, 0, .3); }
 .pointer .arrow::after { content: ""; position: absolute; top: 50%; left: 50%; width: 14px; height: 14px; border-top: 3px solid var(--ink); border-right: 3px solid var(--ink); transform: translate(-70%, -50%) rotate(45deg); }
 .pointer span:last-child { padding: 4px 10px; border-radius: 999px; background: rgba(17, 24, 39, .6); font-size: 12px; font-weight: 700; white-space: nowrap; }
-.hint { display: none; border: 0; }
+.hint { display: none; border: 0; text-align: center; font-size: 12px; }
 .hint.is-on { display: block; }
 @media (max-width: 370px) {
   .ar-top .chip:not(.replay) { padding-inline: 8px; font-size: 12px; }

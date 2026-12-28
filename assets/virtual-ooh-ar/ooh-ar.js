@@ -1,5 +1,7 @@
 import * as THREE from 'three';
-import { buildCampaign, glowTexture, seeded } from './campaign-scene.js';
+import { buildCampaign, glowTexture, lightStudio, seeded } from './campaign-scene.js';
+import { turnControls } from './turn.js';
+import { startSurface } from './surface-ar.js';
 import { drawQR } from './campaign-qr.js';
 
 // 광고판이 떠 있을 자리입니다. declination은 그 지역의 자편각(나침반의 북쪽이 진북에서 동쪽으로 틀어진 각도)이라,
@@ -142,10 +144,10 @@ const CAMPAIGNS = {
   },
   woongdee: {
     name: 'WOONGDEE',
-    ko: { hours: '밴쿠버 · 캐릭터 캠페인', offer: '비가 오면 웅디가 찾아와요.', about: '밴쿠버 거리의 물웅덩이에 동그란 파문이 번집니다. 그 속에서 고개를 내민 작은 웅디가 건물만큼 커지더니 벽에 살며시 기댑니다.' },
-    en: { hours: 'Vancouver · Character campaign', offer: 'When it rains, Woongdee comes out.', about: 'Raindrops send ripples across a puddle on a Vancouver street. A tiny Woongdee peeks out, grows as tall as a building and leans against the wall.' },
-    zh: { hours: '温哥华 · 角色推广', offer: '下雨啦，Woongdee 来啦！', about: '温哥华街头，雨滴在水洼里激起一圈圈涟漪。小小的 Woongdee 从水中探出头，长到和楼房一样高，轻轻靠在墙上。' },
-    ja: { hours: 'バンクーバー · キャラクター企画', offer: '雨が降ると、Woongdee がやってくる。', about: 'バンクーバーの街角で、雨粒が水たまりに波紋を広げます。ひょっこり顔を出した小さな Woongdee がビルほどの大きさになり、そっと壁にもたれかかります。' },
+    ko: { hours: '밴쿠버 · 캐릭터 캠페인', offer: '비가 오면 웅디가 찾아와요.', about: '물웅덩이에서 올라온 웅디가 눈을 찡긋하면 함께 손을 흔들어 보세요. 비 오는 날의 골목을 포토존으로 바꾸는 캠페인입니다.' },
+    en: { hours: 'Vancouver · Character campaign', offer: 'When it rains, Woongdee comes out.', about: 'Wave back when Woongdee pops out of a puddle and winks. Each puddle becomes a rainy-day photo stop.' },
+    zh: { hours: '温哥华 · 角色推广', offer: '下雨啦，Woongdee 来啦！', about: 'Woongdee 从水洼里冒出来，朝你眨眼。一起挥挥手，拍下雨天的专属合照吧。' },
+    ja: { hours: 'バンクーバー · キャラクター企画', offer: '雨が降ると、Woongdee がやってくる。', about: '水たまりから顔を出した Woongdee がウインクしたら、手を振り返して一緒に記念撮影を。' },
   },
 };
 const CONCEPT = { ko: 'AR 광고 콘셉트', en: 'AR campaign concept', zh: 'AR 广告概念', ja: 'AR 広告コンセプト' };
@@ -158,6 +160,14 @@ const track = (name, params) => window.gtag?.('event', name, {
   ...(placement === 'onsite' ? { spot: spot.id } : {}), ...params,
 });
 const sheet = $('sheet');
+const surfaceButton = $('btn-surface');
+let surfaceSupported = false;
+if (navigator.xr?.isSessionSupported && document.documentElement.classList.contains('is-phone')) {
+  navigator.xr.isSessionSupported('immersive-ar').then(ok => {
+    surfaceSupported = ok;
+    surfaceButton.hidden = !ok || !CAMPAIGNS[adKind];
+  }).catch(() => {}); // Camera + orientation remains available without WebXR.
+}
 
 for (const place of Object.values(SPOTS)) {
   const link = $(`map-${place.id}`);
@@ -208,6 +218,7 @@ function setAdKind(kind, updateURL = true) {
   adKind = kind;
   document.documentElement.dataset.campaign = kind;
   const campaign = CAMPAIGNS[kind];
+  surfaceButton.hidden = !surfaceSupported || !campaign;
   const name = campaign?.name || document.querySelector(`[data-ad-kind="${kind}"]`).textContent;
   $('pointer').dataset.label = name;
   $('btn-concept').querySelector('span').textContent = name;
@@ -931,6 +942,7 @@ function buildShowcase(options) {
     return item;
   }
   let active = getItem(adKind);
+  let current = adKind;
   root.visible = false;
   let lastT = 0;
   const local = new THREE.Vector3();
@@ -952,10 +964,19 @@ function buildShowcase(options) {
     },
     setLang(next) { active.setLang?.(next); },
     setDistance(d) { active.setDistance?.(d); },
-    setSky(on) { active.setSky(on); },
+    setSky(on) { active.setSky?.(on); },
+    view(yaw, zoom) { active.view?.(yaw, zoom); },
+    dispose() {
+      if (active.dispose) {
+        active.dispose();
+        delete items[current];
+      }
+    },
     setKind(kind) {
       if (items[kind] === active) return;
       active.root.visible = false;
+      if (items[current]) this.dispose();
+      current = kind;
       active = getItem(kind);
       active.setLang?.(adLang);
       if (root.visible) active.show(lastT, true);
@@ -963,11 +984,8 @@ function buildShowcase(options) {
   };
 }
 
-function addLights(scene) {
-  scene.add(new THREE.HemisphereLight(0xffffff, 0x404040, 1.6));
-  const sun = new THREE.DirectionalLight(0xffffff, 1.4);
-  sun.position.set(0.4, 1, 0.8);
-  scene.add(sun);
+function renderDensity(width, height) {
+  return Math.min(devicePixelRatio, 2, Math.sqrt(1_650_000 / Math.max(1, width * height)));
 }
 
 /* ---------- 가게 안내 ---------- */
@@ -1434,7 +1452,10 @@ const SKY_APPLY = {
 
 // three.js의 Basic·Standard·Sprite 재질은 모두 opaque_fragment에서 색과 투명도가 정해지므로, 그 바로 뒤에 판단을 넣습니다.
 function skyPatch(material, uniforms, kind) {
-  material.onBeforeCompile = (shader) => {
+  const decorate = material.onBeforeCompile;
+  const originalKey = material.customProgramCacheKey();
+  material.onBeforeCompile = (shader, renderer) => {
+    decorate.call(material, shader, renderer);
     Object.assign(shader.uniforms, uniforms);
     shader.vertexShader = `varying vec3 vSkyView;\n${shader.vertexShader}`
       .replace('#include <fog_vertex>', '#include <fog_vertex>\n\tvSkyView = mvPosition.xyz;');
@@ -1442,7 +1463,7 @@ function skyPatch(material, uniforms, kind) {
       .replace('void main() {', `${SKY_GLSL}\n${SKY_DECIDE}\nvoid main() {`)
       .replace('#include <opaque_fragment>', `#include <opaque_fragment>\n\t${SKY_APPLY[kind]}`);
   };
-  material.customProgramCacheKey = () => `sky-${kind}`;
+  material.customProgramCacheKey = () => `sky-${kind}-${originalKey}`;
 }
 
 function skyUniforms() {
@@ -1633,12 +1654,13 @@ async function startAR(useGPS, signal) {
   renderer.domElement.addEventListener('webglcontextlost', () => {
     if (!signal.aborted) showError('renderer');
   }, { signal });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.setPixelRatio(renderDensity(innerWidth, innerHeight));
   // 모형, 광고판, 하늘 표시를 한 화면에 차례로 겹쳐 그리므로 화면은 직접 지웁니다.
   renderer.autoClear = false;
   ar.appendChild(renderer.domElement);
   const scene = new THREE.Scene();
-  addLights(scene);
+  const releaseStudio = lightStudio(scene);
+  signal.addEventListener('abort', releaseStudio);
   const camera = new THREE.PerspectiveCamera(60, 1, 0.1, 5000);
   camera.position.set(0, EYE, 0);
   const sky = skyUniforms();
@@ -1652,7 +1674,10 @@ async function startAR(useGPS, signal) {
     },
   });
   liveAds.add(ad);
-  signal.addEventListener('abort', () => liveAds.delete(ad));
+  signal.addEventListener('abort', () => {
+    liveAds.delete(ad);
+    ad.dispose();
+  });
   scene.add(ad.root);
 
   // 하늘로 가릴 때 모형의 깊이를 담아 두는 화면 밖 버퍼입니다. 모형 테두리는 어차피 위치 오차만큼 어긋나므로 절반 해상도로 그립니다.
@@ -1853,10 +1878,13 @@ async function startAR(useGPS, signal) {
   }
 
   const reticle = $('reticle');
+  const resetView = turnControls(ar, ad, () => CAMPAIGNS[adKind] && ad.root.visible, signal);
+  $('ad-kinds').addEventListener('click', resetView, {signal, capture:true});
   const hint = $('hint');
   let hintStart = null;
   let fixed = false;
   function aim() {
+    resetView();
     // Repositioning explicitly leaves GPS mode, even if a location fix arrives later.
     locationSession.abort();
     hideLocationHelp();
@@ -1906,6 +1934,7 @@ async function startAR(useGPS, signal) {
     aim();
   }, { signal });
   $('btn-replay').addEventListener('click', () => {
+    resetView();
     ad.replay(clock.getElapsedTime());
     track('ooh_ar_replay');
   }, { signal });
@@ -2125,16 +2154,20 @@ function startPreview(stage) {
     if (!CAMPAIGNS[adKind]) setAdKind('tide');
     return null;
   }
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.setPixelRatio(renderDensity(stage.clientWidth, stage.clientHeight));
   stage.appendChild(renderer.domElement);
 
   const scene = new THREE.Scene();
   scene.fog = new THREE.Fog(0xdce9f5, 70, 260);
-  addLights(scene);
+  lightStudio(scene);
   let street;
   const camera = new THREE.PerspectiveCamera(48, 1, 0.1, 600);
   const failed = new Set();
-  const ad = buildShowcase({ grow: false, camera, onError: (kind) => failed.add(kind) });
+  let dirty = true;
+  const invalidate = () => { dirty = true; };
+  const ad = buildShowcase({ grow: false, camera, onLoad: invalidate,
+    onError: (kind) => { failed.add(kind); invalidate(); } });
+  const resetView = turnControls(stage, ad, () => CAMPAIGNS[adKind], undefined, invalidate);
   liveAds.add(ad);
   scene.add(ad.root);
 
@@ -2144,6 +2177,7 @@ function startPreview(stage) {
     renderer.setSize(stage.clientWidth, stage.clientHeight, false);
     camera.aspect = stage.clientWidth / stage.clientHeight;
     camera.updateProjectionMatrix();
+    invalidate();
   };
   const observer = new ResizeObserver(resize);
   observer.observe(stage);
@@ -2170,6 +2204,7 @@ function startPreview(stage) {
   });
   stage.addEventListener('pointerleave', () => { gaze.set(0, 0); });
   replay.addEventListener('click', () => {
+    resetView();
     paused = false;
     syncMotion();
     ad.replay(t);
@@ -2181,6 +2216,8 @@ function startPreview(stage) {
     const step = Math.min(0.1, (now - last) / 1000);
     last = now;
     if (previous !== adKind) {
+      invalidate();
+      resetView();
       previous = adKind;
       if (paused) t += 6;
       if (!CAMPAIGNS[adKind] && !street) {
@@ -2189,6 +2226,8 @@ function startPreview(stage) {
       }
       if (street) street.visible = !CAMPAIGNS[adKind];
     }
+    if (paused && !dirty) return;
+    dirty = false;
     const poster = failed.has(adKind);
     stage.classList.toggle('poster', poster);
     replay.hidden = motion.hidden = poster;
@@ -2197,7 +2236,7 @@ function startPreview(stage) {
     if (CAMPAIGNS[adKind]) {
       offset.lerp(gaze, paused ? 0 : 1 - Math.exp(-step * 5));
       camera.position.set(0, 1.7, 26);
-      look.set(-offset.x * 1.4, CUP.center + 0.55 + offset.y * 1.2, 0);
+      look.set(-offset.x * .45, CUP.center + .22 + offset.y * .42, 0);
     } else {
       camera.position.set(-1.8 + Math.sin(t * 0.37) * 0.8, 1.7, 21 + Math.cos(t * 0.3) * 3);
       look.set(0, CUP.center - 1.5, 0);
@@ -2212,10 +2251,12 @@ function startPreview(stage) {
     if (suspend) {
       renderer.setAnimationLoop(null);
       liveAds.delete(ad);
+      ad.dispose();
     } else {
       liveAds.add(ad);
       ad.setKind(adKind);
       ad.setLang(adLang);
+      previous = null;
       renderer.setAnimationLoop(render);
     }
   };
@@ -2241,7 +2282,7 @@ function stopAR() {
   suspendPreview?.(false);
 }
 
-const starts = [$('btn-start'), $('btn-location')];
+const starts = [$('btn-start'), $('btn-location'), surfaceButton];
 for (const button of starts) {
   const useGPS = button.id === 'btn-location';
   const label = button.textContent;
@@ -2256,8 +2297,18 @@ for (const button of starts) {
       starts.forEach((btn) => { btn.disabled = false; });
       button.textContent = label;
     });
-    document.documentElement.classList.add('is-booting');
     suspendPreview?.(true);
+    if (button === surfaceButton) {
+      placement = 'surface';
+      track('ooh_ar_start', {source:'surface'});
+      await startSurface({
+        signal, kind: adKind, lang: PAGE_LANG, onExit: stopAR,
+        onPlaced: () => track('ooh_ar_shown', {reason:'hit_test'}),
+        onError: error => showError('surface', error),
+      });
+      return;
+    }
+    document.documentElement.classList.add('is-booting');
     track('ooh_ar_start', { source: useGPS ? 'gps' : 'manual' });
     try {
       await startAR(useGPS, signal);

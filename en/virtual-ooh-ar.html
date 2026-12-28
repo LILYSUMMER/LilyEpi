@@ -73,7 +73,7 @@
             <section class="info">
                 <span class="badge">Virtual out-of-home · AR preview</span>
                 <h1>See it on your street</h1>
-                <p class="lead">Choose a concept, then scan the code to see it through your phone’s camera. No app needed.</p>
+                <p class="lead">Drag across the preview to turn the 3D scene. Scan the code to bring the same sequence into your camera view.</p>
                 <div class="qr">
                     <canvas id="qr-code" role="img" aria-label="Scan to open the selected concept on your phone"></canvas>
                     <p><strong id="qr-name" aria-live="polite"></strong>Tap <b>Place anywhere</b>, point at a building or the ground, then tap a spot on the screen.</p>
@@ -92,7 +92,7 @@
     <div class="start ar-only" id="start">
         <div class="start-body">
             <h1>See it on your street</h1>
-            <p class="lead">Choose a concept to see it in AR. No app needed.</p>
+            <p class="lead">Drag to turn the 3D scene, then try it through your camera. No app needed.</p>
             <div class="frame">
                 <button type="button" class="preview" id="start-stage" aria-label="Open campaign details"></button>
                 <button type="button" class="details">View concept <span aria-hidden="true">↗</span></button>
@@ -100,6 +100,7 @@
                 <button type="button" class="motion" data-pause="Pause animation" data-play="Play animation"></button>
             </div>
             <div class="kinds" role="group" aria-label="Campaign"></div>
+            <button class="btn btn-primary" id="btn-surface" type="button" data-loading="Starting surface detection…" hidden>Place on the floor and walk around · WebXR</button>
             <button class="btn btn-primary" id="btn-start" type="button" data-loading="Getting camera ready…">Place anywhere</button>
             <p class="place-note">Allow camera and motion access, then tap to choose a direction. No location access needed.</p>
             <button class="btn btn-line" id="btn-location" type="button" data-loading="Getting ready…">Find with GPS</button>
@@ -156,7 +157,7 @@
         </div>
         <button type="button" class="reticle" id="reticle" aria-label="Place at screen center" hidden></button>
         <div class="ar-dock" id="ar-dock" hidden>
-            <p class="hint" id="hint">Tap the artwork for details</p>
+        <p class="hint" id="hint">Drag to turn · Pinch to resize · Tap for details</p>
             <div class="ad-kinds" id="ad-kinds" role="group" aria-label="Campaign"></div>
             <div class="ad-langs" id="ad-langs" role="group" aria-label="Campaign language">
                 <button class="chip" type="button" data-ad-lang="ko" lang="ko">한국어</button>
@@ -198,7 +199,8 @@
     </dialog>
 
     <div class="err" id="err" role="alert" hidden
-         data-artwork="The artwork couldn’t load. Check your connection and try again."
+         data-surface="Floor detection couldn’t start. Try “Place anywhere” instead."
+         data-artwork="The 3D scene couldn’t load. Check your connection and try again."
          data-camera="We couldn’t start the camera.<br>Allow camera access in your browser settings and open this page again."
          data-renderer="This browser couldn’t display the 3D scene.<br>Try opening this page in Safari or Chrome."
          data-file="This page doesn’t work when opened as a file.<br>Open it from an https address or localhost.">
