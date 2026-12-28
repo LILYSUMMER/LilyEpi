@@ -17,7 +17,7 @@ let streetOnly = false;
 let active, layers, frame, last, time;
 let visible = true;
 let aimX = 0, aimY = 0, shiftX = 0, shiftY = 0;
-const cache = new Map();
+let selection = 0;
 
 function track(action, concept = active) {
   window.gtag?.('event', `ooh_${action}`, {
@@ -32,7 +32,7 @@ function render() {
 
 function tick(now) {
   frame = null;
-  time += Math.min(.05, (now - (last ?? now)) / 1000);
+  time += Math.min(.16, (now - (last ?? now)) / 1000);
   last = now;
   shiftX += (aimX - shiftX) * .06;
   shiftY += (aimY - shiftY) * .06;
@@ -64,6 +64,8 @@ function select(id) {
   time = paused ? 6 : 0;
   streetOnly = false;
   layers = null;
+  schedule();
+  const request = ++selection;
   stage.classList.remove('ready');
   canvas.hidden = true;
   document.querySelectorAll('[data-scene]').forEach(el => el.hidden = el.dataset.scene !== id);
@@ -80,9 +82,8 @@ function select(id) {
   }
   document.querySelectorAll('.lang a').forEach(a => a.hash = id);
   track('concept_view');
-  if (!cache.has(id)) cache.set(id, hero.then(view => view?.load(id)));
-  cache.get(id).then(draw => {
-    if (active !== id) return;
+  hero.then(view => selection === request && view?.load(id)).then(draw => {
+    if (selection !== request) return;
     if (!draw) {
       poster.src = `/assets/campaigns/${id}.webp`;
       return;
@@ -92,8 +93,7 @@ function select(id) {
     canvas.hidden = false;
     stage.classList.add('ready');
   }).catch(() => {
-    cache.delete(id);
-    if (active === id) poster.src = `/assets/campaigns/${id}.webp`;
+    if (selection === request) poster.src = `/assets/campaigns/${id}.webp`;
   });
 }
 
@@ -174,7 +174,7 @@ new IntersectionObserver(([entry]) => {
 }).observe(stage);
 new ResizeObserver(([entry]) => {
   const {width, height} = entry.contentRect;
-  const density = Math.min(devicePixelRatio, 1920 / Math.max(1, width, height));
+  const density = Math.min(devicePixelRatio, 2, Math.sqrt(2_100_000 / Math.max(1, width * height)));
   canvas.width = Math.round(width * density);
   canvas.height = Math.round(height * density);
   render();

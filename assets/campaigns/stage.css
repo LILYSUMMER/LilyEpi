@@ -54,8 +54,8 @@
 .scene canvas { background-size: cover; }
 .scene::after {
   content: '';
-  background: linear-gradient(180deg, #010914b8, transparent 25%, transparent 51%, #030b18be 100%),
-    radial-gradient(ellipse 75% 60% at 10% 96%, #030813da, transparent);
+  background: linear-gradient(180deg, #010914c4, transparent 24%, transparent 59%, #030b18b8 100%),
+    radial-gradient(ellipse 66% 62% at 9% 85%, #030813ed, transparent);
 }
 .stage-tools {
   position: absolute;
@@ -207,7 +207,7 @@
   .reel a { flex: 1; min-width: 0; aspect-ratio: 1.3; }
   .reel span { font-size: .6rem; padding: .45rem .3rem .08rem; }
   .stage-links { gap: .9rem; flex-wrap: wrap; }
-  .scene::after { background: linear-gradient(#031020b0, transparent 28%, transparent 42%, #04101dbd 66%, #04101df0 96%); }
+  .scene::after { background: linear-gradient(#031020bf, transparent 25%, transparent 42%, #04101de3 66%, #04101df0 96%); }
   .campaign-list, .brief dl { grid-template-columns: 1fr; }
   .gallery, .brief { padding-inline: .5rem; }
   .campaign-list img { aspect-ratio: 16 / 9; }

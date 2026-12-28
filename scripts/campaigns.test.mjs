@@ -27,7 +27,8 @@ for (const lang of ['ko', 'en']) {
       assert.ok(brief.includes(encodeURIComponent(name)));
       assert.ok(brief.includes(metric));
       assert.ok(ar.includes(`data-ad-kind="${id}"`));
-      for (const layer of ['', '-street', '-subject']) {
+      assert.ok(ar.includes('id="btn-surface"'));
+      for (const layer of ['', '-street']) {
         const bytes = readFileSync(`assets/campaigns/${id}${layer}.webp`);
         assert.equal(bytes.toString('ascii', 8, 12), 'WEBP');
       }
@@ -59,45 +60,80 @@ const THREE = await import('three');
 const {buildCampaign} = await import('../assets/virtual-ooh-ar/campaign-scene.js');
 
 for (const id of ids) {
-  test(`${id}: the web and camera share repeatable choreography after artwork loads`, t => {
-    const pending = [];
+  test(`${id}: replay, volumetric geometry, mobile budget and physical placement`, async t => {
     t.mock.method(THREE.TextureLoader.prototype, 'load', (src, done) => {
       assert.equal(readFileSync('.' + src).toString('ascii', 8, 12), 'WEBP');
-      pending.push(done);
+      queueMicrotask(done);
       return new THREE.Texture();
     });
     // Only drawing commands are stubbed; evaluate the actual Three.js transforms.
     const brush = new Proxy({}, {get: () => () => brush});
     global.document = {createElement: () => ({getContext: () => brush})};
-    t.after(() => { delete global.document; });
+    global.Path2D = class {};
+    t.after(() => { delete global.document; delete global.Path2D; });
     const poses = [];
-    for (const grow of [false, true]) {
-      const camera = grow ? new THREE.PerspectiveCamera(48, .6) : new THREE.OrthographicCamera(-600, 600, 360, -360);
-      if (!grow) camera.aspect = 1200 / 720;
+    let triangles = 0, calls = 0;
+    for (const mode of ['web','manual','physical']) {
+      const camera = new THREE.PerspectiveCamera(48, mode === 'web' ? 1.6 : .6);
       camera.position.set(0, 0, 26);
-      const scene = buildCampaign(id, {camera, grow, height:0, onError:assert.fail});
+      let scene;
+      const load = new Promise((resolve, reject) => {
+        scene = buildCampaign(id, {camera, grow:mode === 'manual', physical:mode === 'physical',
+          onError:(_,e) => reject(e), onLoad:resolve});
+      });
       scene.show(0);
       const pose = time => {
         scene.update(time, camera.position);
         const state = [];
-        scene.root.children[0].traverse(obj => {
-          if (obj === scene.root.children[0]) return; // framing is device-dependent
+        const frame = scene.root.children[0];
+        frame.traverseVisible(obj => {
+          if (obj === frame) return;
           state.push(...obj.position, ...obj.scale, ...obj.quaternion, obj.material?.opacity ?? 1);
+          if (obj.morphTargetInfluences) state.push(...obj.morphTargetInfluences);
         });
         assert.ok(state.every(Number.isFinite));
         return state;
       };
-      pose(3);
+      pose(0);
       assert.equal(scene.root.visible, false);
-      pending.splice(0).forEach(done => done());
-      const first = pose(3.5);
-      const last = pose(9);
+      await load;
+      const first = pose(.5);
+      for (const time of [1, 1.7, 2.5, 3.2, 4.5, 6]) {
+        pose(time);
+        let faces = 0, draws = 0;
+        scene.root.traverseVisible(obj => {
+          if (!obj.geometry) return;
+          if (obj.isMesh) {
+            faces += (obj.geometry.index?.count ?? obj.geometry.attributes.position.count)
+              * (obj.isInstancedMesh ? obj.count : 1) / 3;
+          }
+          draws++;
+        });
+        calls = Math.max(calls, draws);
+        triangles = Math.max(triangles, faces);
+      }
+      const last = pose(6);
       assert.equal(scene.ready(), true);
+      assert.ok(scene.hit.some(obj => {
+        obj.geometry.computeBoundingBox();
+        return Math.min(...obj.geometry.boundingBox.getSize(new THREE.Vector3())) > .1;
+      }), 'hit target must have depth on all three axes');
+      if (mode === 'physical') {
+        const before = scene.root.children[0].matrixWorld.clone();
+        camera.position.set(1,1,-3);
+        pose(6);
+        scene.root.updateMatrixWorld();
+        assert.ok(before.equals(scene.root.children[0].matrixWorld), 'WebXR object must not turn to face the viewer');
+      }
       assert.notDeepEqual(first, last);
       scene.show(12);
       assert.deepEqual(pose(12.5), first);
       poses.push([first, last]);
+      scene.dispose();
     }
     assert.deepEqual(poses[0], poses[1]);
+    assert.deepEqual(poses[0], poses[2]);
+    t.diagnostic(`${id}: peak ${triangles} triangles, ${calls} visible render objects`);
+    assert.ok(triangles < 55000 && calls < 48);
   });
 }
