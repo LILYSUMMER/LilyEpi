@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Virtual outdoor advertising concepts | Epispace</title>
-    <meta name="description" content="Explore a whale in Vancouver, a soda launch in Jeju and a fragrance pop-up in Seoul. View each virtual OOH concept in motion and try it in AR.">
+    <meta name="description" content="Explore five virtual outdoor campaigns, from a whale in Vancouver to a runway in Milan. Try the same scenes in WebAR on your street.">
     <meta name="robots" content="index, follow">
     <meta name="theme-color" content="#08111a">
     <link rel="canonical" href="https://epispace.kr/en/campaigns.html">
@@ -16,14 +16,14 @@
     <meta property="og:site_name" content="Epispace">
     <meta property="og:url" content="https://epispace.kr/en/campaigns.html">
     <meta property="og:title" content="Virtual outdoor advertising concepts | Epispace">
-    <meta property="og:description" content="Explore a whale in Vancouver, a soda launch in Jeju and a fragrance pop-up in Seoul. View each virtual OOH concept in motion and try it in AR.">
+    <meta property="og:description" content="Explore five virtual outdoor campaigns, from a whale in Vancouver to a runway in Milan. Try the same scenes in WebAR on your street.">
     <meta property="og:image" content="https://epispace.kr/assets/campaigns/tide.webp">
     <meta property="og:image:width" content="1280">
     <meta property="og:image:height" content="720">
     <meta property="og:image:alt" content="A luminous whale swimming through Vancouver">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Virtual outdoor advertising concepts | Epispace">
-    <meta name="twitter:description" content="Explore a whale in Vancouver, a soda launch in Jeju and a fragrance pop-up in Seoul. View each virtual OOH concept in motion and try it in AR.">
+    <meta name="twitter:description" content="Explore five virtual outdoor campaigns, from a whale in Vancouver to a runway in Milan. Try the same scenes in WebAR on your street.">
     <meta name="twitter:image" content="https://epispace.kr/assets/campaigns/tide.webp">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
@@ -31,6 +31,7 @@
     <link rel="preload" href="https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-4Regular.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/assets/site.css">
     <link rel="stylesheet" href="/assets/campaigns/stage.css">
+    <script type="importmap">{"imports":{"three":"/assets/vendor/three-0.160.0/three.module.js"}}</script>
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-DXQEGVBYP8"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
@@ -45,7 +46,7 @@
         "name": "Epispace",
         "url": "https://epispace.kr/en/campaigns.html",
         "email": "contact@epispace.kr",
-        "description": "Explore a whale in Vancouver, a soda launch in Jeju and a fragrance pop-up in Seoul. View each virtual OOH concept in motion and try it in AR."
+        "description": "Explore five virtual outdoor campaigns, from a whale in Vancouver to a runway in Milan. Try the same scenes in WebAR on your street."
     }
     </script>
 </head>
@@ -90,6 +91,11 @@
             </div>
             <div class="stage-tools">
                 <button type="button" data-compare data-before="Street only" data-after="Show ad" aria-pressed="false">Street only</button>
+                <button type="button" data-replay aria-label="Replay from the start" title="Replay from the start">
+                    <svg width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true">
+                        <path d="M4 10a8 8 0 1 1 1 7M4 4v6h6" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </button>
                 <button type="button" data-motion data-play="Play motion" data-pause="Pause motion" aria-label="Pause motion">
                     <svg width="18" height="18" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
                         <path class="pause-icon" d="M5 4h3v12H5zM12 4h3v12h-3z"/>
@@ -127,6 +133,24 @@
           <a href="#brief">Campaign brief ↓</a>
         </div>
       </div>
+      <div data-scene="runway" hidden>
+        <p class="eyebrow">Virtual OOH / Concept 04 &nbsp;·&nbsp; Milan</p>
+        <h1>FOLD</h1>
+        <p class="stage-lede">Unzip a runway at your feet.</p>
+        <div class="stage-links">
+          <a class="stage-cta" href="/en/virtual-ooh-ar.html?campaign=runway" data-event="ar">Try in AR <span>↗</span></a>
+          <a href="#brief">Campaign brief ↓</a>
+        </div>
+      </div>
+      <div data-scene="woongdee" hidden>
+        <p class="eyebrow">Virtual OOH / Concept 05 &nbsp;·&nbsp; Vancouver</p>
+        <h1>WOONGDEE</h1>
+        <p class="stage-lede">A friend who only comes out in the rain.</p>
+        <div class="stage-links">
+          <a class="stage-cta" href="/en/virtual-ooh-ar.html?campaign=woongdee" data-event="ar">Try in AR <span>↗</span></a>
+          <a href="#brief">Campaign brief ↓</a>
+        </div>
+      </div>
                 </div>
                 <nav class="reel" aria-label="Virtual OOH">
       <a href="#tide" data-select="tide" aria-label="High Tide · Vancouver" aria-current="true">
@@ -137,6 +161,12 @@
       </a>
       <a href="#bloom" data-select="bloom" aria-label="ÉCLOS · Seoul" aria-current="false">
         <img src="/assets/campaigns/bloom.webp" alt="A crystal perfume bottle framed by giant pink peonies"><span>03</span>
+      </a>
+      <a href="#runway" data-select="runway" aria-label="FOLD · Milan" aria-current="false">
+        <img src="/assets/campaigns/runway.webp" alt="A red leather bag with a gold zipper above a Milan avenue"><span>04</span>
+      </a>
+      <a href="#woongdee" data-select="woongdee" aria-label="WOONGDEE · Vancouver" aria-current="false">
+        <img src="/assets/campaigns/woongdee.webp" alt="Woongdee peeks out of a rain puddle and leans against a brick wall"><span>05</span>
       </a></nav>
             </div>
         </section>
@@ -145,28 +175,42 @@
         <article data-scene="tide">
           <p class="section-label">Ocean festival / Vancouver</p>
           <h2>An ocean festival above the rush hour.</h2>
-          <dl><div><dt>Creative direction</dt><dd>A luminous humpback swims between glass towers after the rain. The spray trailing its tail gives the festival teaser its opening shot.</dd></div><div><dt>Audience journey</dt><dd>Put a QR code on street posters. Let visitors spot the whale in AR, then tap it to find the next screening.</dd></div><div><dt>Measurement plan</dt><dd>QR visits by poster, AR display rate and programme opens</dd></div></dl>
-          <p class="brief-note">An original FOOH concept using AI imagery and motion, not a commissioned campaign. The separate WebAR demo places the artwork in your camera view; results vary by device.</p>
+          <dl><div><dt>Creative direction</dt><dd>A hairline crack spreads between Vancouver’s towers. A luminous humpback breaks through the glass and swims overhead, trailing sheets of water.</dd></div><div><dt>Audience journey</dt><dd>Put a QR code on street posters. Let visitors spot the whale in AR, then tap it to find the next screening.</dd></div><div><dt>Measurement plan</dt><dd>QR visits by poster, AR display rate and programme opens</dd></div></dl>
+          <p class="brief-note">An independent concept using AI imagery. The audience journey and metrics are proposals, not results. WebAR layers the same sequence over your camera view without detecting walls or pavement.</p>
           <a class="cta" data-event="inquiry" href="mailto:contact@epispace.kr?subject=High%20Tide%20%E2%80%94%20Discuss%20this%20concept">Discuss this concept ↗</a>
         </article>
         <article data-scene="zest" hidden>
           <p class="section-label">Beverage launch / Jeju</p>
           <h2>A first sip big enough to stop traffic.</h2>
-          <dl><div><dt>Creative direction</dt><dd>An ice-cold can bursts above the basalt walls of a Jeju street. Tangerines and ice frame the label at the peak of the product reveal.</dd></div><div><dt>Audience journey</dt><dd>Let people summon the can from the teaser at the storefront. A tap could reveal a tasting pass to show at the counter.</dd></div><div><dt>Measurement plan</dt><dd>Starts by store, can taps and staff-confirmed redemptions</dd></div></dl>
-          <p class="brief-note">An original FOOH concept using AI imagery and motion, not a commissioned campaign. The separate WebAR demo places the artwork in your camera view; results vary by device.</p>
+          <dl><div><dt>Creative direction</dt><dd>An ice-cold can trembles above Jeju’s basalt walls. As it pops open, citrus and ice rush past the lens, leaving the label framed in a splash of juice.</dd></div><div><dt>Audience journey</dt><dd>Let people summon the can from the teaser at the storefront. A tap could reveal a tasting pass to show at the counter.</dd></div><div><dt>Measurement plan</dt><dd>Starts by store, can taps and staff-confirmed redemptions</dd></div></dl>
+          <p class="brief-note">An independent concept using AI imagery. The audience journey and metrics are proposals, not results. WebAR layers the same sequence over your camera view without detecting walls or pavement.</p>
           <a class="cta" data-event="inquiry" href="mailto:contact@epispace.kr?subject=GYULBIT%20%E2%80%94%20Discuss%20this%20concept">Discuss this concept ↗</a>
         </article>
         <article data-scene="bloom" hidden>
           <p class="section-label">Fragrance pop-up / Seoul</p>
           <h2>A fragrance you can see from down the street.</h2>
-          <dl><div><dt>Creative direction</dt><dd>A crystal flacon rises between storefronts spilling over with peonies. Drifting petals trace the scent long after the bottle appears.</dd></div><div><dt>Audience journey</dt><dd>Invite guests to place the flacon in their space via a printed QR. A tap could reveal fragrance notes and a pop-up booking link.</dd></div><div><dt>Measurement plan</dt><dd>Visits by invitation, scent-note views and confirmed bookings</dd></div></dl>
-          <p class="brief-note">An original FOOH concept using AI imagery and motion, not a commissioned campaign. The separate WebAR demo places the artwork in your camera view; results vary by device.</p>
+          <dl><div><dt>Creative direction</dt><dd>A fine mist escapes a crystal flacon. Peonies open one by one along its path, leaving the street full of drifting petals.</dd></div><div><dt>Audience journey</dt><dd>Invite guests to place the flacon in their space via a printed QR. A tap could reveal fragrance notes and a pop-up booking link.</dd></div><div><dt>Measurement plan</dt><dd>Visits by invitation, scent-note views and confirmed bookings</dd></div></dl>
+          <p class="brief-note">An independent concept using AI imagery. The audience journey and metrics are proposals, not results. WebAR layers the same sequence over your camera view without detecting walls or pavement.</p>
           <a class="cta" data-event="inquiry" href="mailto:contact@epispace.kr?subject=%C3%89CLOS%20%E2%80%94%20Discuss%20this%20concept">Discuss this concept ↗</a>
+        </article>
+        <article data-scene="runway" hidden>
+          <p class="section-label">Fashion collection / Milan</p>
+          <h2>Unzip a runway at your feet.</h2>
+          <dl><div><dt>Creative direction</dt><dd>A glint of gold travels down the zipper of an immense red bag. As it reaches the last tooth, a carpet unrolls toward the viewer and the runway lights switch on.</dd></div><div><dt>Audience journey</dt><dd>A shop-window QR invites passersby to film their own runway walk. Tapping the bag could show local stock in that colour and offer an in-store fitting.</dd></div><div><dt>Measurement plan</dt><dd>Scans by window, scene replays and completed fitting bookings</dd></div></dl>
+          <p class="brief-note">An independent concept using AI imagery. The audience journey and metrics are proposals, not results. WebAR layers the same sequence over your camera view without detecting walls or pavement.</p>
+          <a class="cta" data-event="inquiry" href="mailto:contact@epispace.kr?subject=FOLD%20%E2%80%94%20Discuss%20this%20concept">Discuss this concept ↗</a>
+        </article>
+        <article data-scene="woongdee" hidden>
+          <p class="section-label">Character IP / Vancouver</p>
+          <h2>A friend who only comes out in the rain.</h2>
+          <dl><div><dt>Creative direction</dt><dd>A ripple breaks the surface of a puddle. A tiny Woongdee peeks out, grows to the size of a building and leans against the wall, mirrored in the water.</dd></div><div><dt>Audience journey</dt><dd>Hide different poses along a rainy-day walk. Scan a QR to meet Woongdee at each stop and collect a limited-edition postcard at the last one.</dd></div><div><dt>Measurement plan</dt><dd>Starts by stop, second-stop visits and postcards redeemed</dd></div></dl>
+          <p class="brief-note">An independent concept using AI imagery. The audience journey and metrics are proposals, not results. WebAR layers the same sequence over your camera view without detecting walls or pavement.</p>
+          <a class="cta" data-event="inquiry" href="mailto:contact@epispace.kr?subject=WOONGDEE%20%E2%80%94%20Discuss%20this%20concept">Discuss this concept ↗</a>
         </article></section>
         <section class="gallery wrap" aria-labelledby="gallery-title">
             <p class="section-label">01 / Virtual OOH</p>
-            <h2 id="gallery-title">Three streets. Three stories.</h2>
-            <p class="lede">These are independent creative concepts, not client commissions. Switch the effect on and off, or bring each idea into your own surroundings with AR.</p>
+            <h2 id="gallery-title">Five ways to transform a street.</h2>
+            <p class="lede">Explore the opening shot and the audience journey behind each concept. On your phone, choose “Try in AR”, aim your camera and tap to play the scene.</p>
             <div class="campaign-list">
       <a href="/en/campaigns.html#tide" data-gallery="tide">
         <img src="/assets/campaigns/tide.webp" alt="A luminous whale swimming through Vancouver" loading="lazy">
@@ -182,6 +226,16 @@
         <img src="/assets/campaigns/bloom.webp" alt="A crystal perfume bottle framed by giant pink peonies" loading="lazy">
         <span>Fragrance pop-up / Seoul</span>
         <h3>ÉCLOS <span aria-hidden="true">↗</span></h3>
+      </a>
+      <a href="/en/campaigns.html#runway" data-gallery="runway">
+        <img src="/assets/campaigns/runway.webp" alt="A red leather bag with a gold zipper above a Milan avenue" loading="lazy">
+        <span>Fashion collection / Milan</span>
+        <h3>FOLD <span aria-hidden="true">↗</span></h3>
+      </a>
+      <a href="/en/campaigns.html#woongdee" data-gallery="woongdee">
+        <img src="/assets/campaigns/woongdee.webp" alt="Woongdee peeks out of a rain puddle and leans against a brick wall" loading="lazy">
+        <span>Character IP / Vancouver</span>
+        <h3>WOONGDEE <span aria-hidden="true">↗</span></h3>
       </a></div>
         </section>
 

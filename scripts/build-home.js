@@ -81,7 +81,8 @@ function showcase(data, detail) {
         <p class="stage-lede">${detail ? hook : escapeHtml(data.hero.sub)}</p>
         <div class="stage-links">
           <a class="stage-cta" href="${destination}" data-event="${detail ? 'ar' : 'explore'}">${escapeHtml(detail ? s.try : data.hero.primaryCta)} <span>↗</span></a>
-          ${detail ? `<a href="#brief">${escapeHtml(s.more)} ↓</a>` : ''}
+          ${detail ? `<a href="#brief">${escapeHtml(s.more)} ↓</a>` :
+            `<a href="${s.ar}?campaign=${id}" data-event="ar">${escapeHtml(s.try)} ↗</a>`}
         </div>
       </div>`;
     fragments.reelHtml += `
