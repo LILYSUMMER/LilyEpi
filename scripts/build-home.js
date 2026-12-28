@@ -76,7 +76,7 @@ function showcase(data, detail) {
     const destination = detail ? `${s.ar}?campaign=${id}` : page;
     fragments.stageHtml += `
       <div ${visibility}>
-        <p class="eyebrow">${escapeHtml(s.name)} / ${escapeHtml(s.concept)} ${number} &nbsp;·&nbsp; ${location}</p>
+        <p class="eyebrow">${escapeHtml(s.name)} / ${escapeHtml(s.concept)} ${number} &nbsp;·&nbsp; ${location}${detail ? '' : ' · ' + name}</p>
         <h1>${detail ? name : escapeHtml(data.hero.headline)}</h1>
         <p class="stage-lede">${detail ? hook : escapeHtml(data.hero.sub)}</p>
         <div class="stage-links">

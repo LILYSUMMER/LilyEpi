@@ -88,7 +88,7 @@
       "tag": "Festival · Photo zone",
       "title": "Cherry blossom tunnel",
       "body": "Browser photo zone. Nothing to install.",
-      "image": "/assets/cherry-blossom-ar/layer1_bg.png",
+      "image": "/assets/home/cherry.webp",
       "alt": "Cherry blossom tunnel artwork",
       "frame": "frame-work",
       "fit": "cover",
@@ -112,12 +112,12 @@
       "tag": "AR · Scene",
       "title": "Beneath the Rain",
       "body": "A rain scene that opens on the camera.",
-      "image": "",
-      "alt": "",
+      "image": "/assets/home/rain.webp",
+      "alt": "Woongdee beneath the surface of a puddle",
       "frame": "frame-work",
       "fit": "cover",
       "ratioNote": "",
-      "swatch": "is-rain"
+      "swatch": ""
     },
     {
       "href": "/lookdown/",

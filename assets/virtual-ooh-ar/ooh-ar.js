@@ -138,7 +138,11 @@ const CONCEPT = { ko: 'AR 광고 콘셉트', en: 'AR campaign concept', zh: 'AR 
 const FONT = 'Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "PingFang SC", "Hiragino Sans", "Noto Sans KR", "Noto Sans CJK SC", sans-serif';
 const PAGE_LANG = document.documentElement.lang === 'en' ? 'en' : 'ko';
 const $ = (id) => document.getElementById(id);
-const track = (name, params) => window.gtag?.('event', name, { kind: adKind, ad_language: adLang, ...params });
+let placement = 'preview';
+const track = (name, params) => window.gtag?.('event', name, {
+  kind: adKind, concept_id: adKind, ad_language: adLang, mode: placement,
+  ...(placement === 'onsite' ? { spot: spot.id } : {}), ...params,
+});
 const sheet = $('sheet');
 
 for (const place of Object.values(SPOTS)) {
@@ -1003,7 +1007,6 @@ function showError(kind, error) {
   if (error) console.error(error);
   const box = $('err');
   box.querySelector('p').innerHTML = box.dataset[kind];
-  box.querySelector('small').textContent = error && error.message ? error.message : '';
   box.hidden = false;
 }
 
@@ -1745,7 +1748,8 @@ async function startAR() {
     ad.show(clock.getElapsedTime());
     $('ad-langs').classList.add('is-on');
     $('ad-kinds').classList.add('is-on');
-    track('ooh_ar_shown', { mode: next, reason: why, spot: spot.id });
+    placement = next;
+    track('ooh_ar_shown', { reason: why });
   }
 
   const pointer = $('pointer');

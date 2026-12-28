@@ -88,7 +88,7 @@
       "tag": "축제 · 포토존",
       "title": "벚꽃 터널",
       "body": "앱 없이 브라우저에서 열리는 축제 포토존.",
-      "image": "/assets/cherry-blossom-ar/layer1_bg.png",
+      "image": "/assets/home/cherry.webp",
       "alt": "벚꽃 터널 그림",
       "frame": "frame-work",
       "fit": "cover",
@@ -112,12 +112,12 @@
       "tag": "AR · 장면",
       "title": "Beneath the Rain",
       "body": "비 오는 장면을 카메라 위에 엽니다.",
-      "image": "",
-      "alt": "",
+      "image": "/assets/home/rain.webp",
+      "alt": "웅덩이 속 빛나는 캐릭터 웅디",
       "frame": "frame-work",
       "fit": "cover",
       "ratioNote": "",
-      "swatch": "is-rain"
+      "swatch": ""
     },
     {
       "href": "/lookdown/",

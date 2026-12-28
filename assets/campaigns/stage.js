@@ -17,7 +17,7 @@ const cache = new Map();
 
 function track(action) {
   window.gtag?.('event', `ooh_${action}`, {
-    campaign_id: active, page_type: details ? 'brief' : 'home',
+    concept_id: active, page_type: details ? 'brief' : 'home',
     language: document.documentElement.lang,
   });
 }
@@ -65,11 +65,11 @@ function render() {
 
   const whale = active === 'tide';
   const soda = active === 'zest';
-  const scale = narrow ? Math.min(w * (whale ? 1.08 : soda ? 1.5 : 1.9), h * (whale ? 1.21 : .97))
-    : Math.min(w * (whale ? .92 : .89), h * (whale ? 1.76 : 1.62));
+  const scale = narrow ? Math.min(w * (whale ? .99 : soda ? 1.4 : 1.8), h * (whale ? 1.11 : .88))
+    : Math.min(w * (whale ? .89 : .83), h * (whale ? 1.6 : 1.39));
   const height = scale * 9 / 16;
-  const cx = w * (narrow ? .5 : .56) + shiftX*w*.026;
-  const cy = h * (narrow ? .365 : .43) + shiftY*h*.02;
+  const cx = w * (narrow ? .5 : whale ? .57 : .64) + shiftX*w*.022;
+  const cy = h * (narrow ? .36 : .425) + shiftY*h*.018;
   const bob = Math.sin(t * (whale ? .94 : 1.6)) * height * .032;
   ctx.save();
   ctx.translate(cx, cy + bob);

@@ -239,6 +239,7 @@ html[lang="ko"] .section-label { letter-spacing: 0.06em; }
 
 .frame {
   width: 100%;
+  height: auto;
   object-fit: cover;
   background: #1a1a1a;
 }
@@ -283,6 +284,7 @@ section[id],
 
 .work-tile a {
   display: grid;
+  grid-template-rows: auto 1fr;
   height: 100%;
   text-decoration: none;
   background: var(--wash);
@@ -311,6 +313,7 @@ section[id],
 
 .work-meta {
   display: grid;
+  align-content: start;
   gap: 0.25rem;
   padding: 0.85rem 0.9rem 1rem;
 }
