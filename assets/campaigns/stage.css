@@ -51,6 +51,7 @@
 }
 .scene { z-index: -1; touch-action: pan-y pinch-zoom; }
 .poster { object-fit: cover; }
+.scene canvas { background-size: cover; }
 .scene::after {
   content: '';
   background: linear-gradient(180deg, #010914b8, transparent 25%, transparent 51%, #030b18be 100%),
@@ -75,7 +76,7 @@
   font: 500 .8rem var(--font);
   color: #fff;
 }
-.stage-tools [data-motion]:not([hidden]) { width: 42px; padding: 0; display: grid; place-items: center; }
+.stage-tools :is([data-motion],[data-replay]):not([hidden]) { width: 42px; padding: 0; display: grid; place-items: center; }
 .stage-tools button:hover, .stage-tools [aria-pressed="true"] { background: #071424d9; }
 .paused .pause-icon, .stage:not(.paused) .play-icon { display: none; }
 .stage-bottom {
@@ -144,7 +145,7 @@
 .reel a {
   position: relative;
   display: block;
-  width: clamp(5.75rem, 8.4vw, 10rem);
+  width: clamp(4.1rem, 7vw, 9rem);
   aspect-ratio: 1.46;
   border-radius: 8px;
   opacity: .75;
@@ -170,6 +171,12 @@
   margin: 2rem 0 0;
 }
 .campaign-list a { text-decoration: none; }
+@media (min-width: 801px) {
+  .campaign-list { grid-template-columns: repeat(6, 1fr); }
+  .campaign-list a { grid-column: span 2; }
+  .campaign-list a:nth-child(-n+2) { grid-column: span 3; }
+  .campaign-list a:nth-child(-n+2) img { aspect-ratio: 16 / 9; }
+}
 .campaign-list a:hover h3 { color: var(--green-ink); }
 .campaign-list a > span { color: var(--mute); }
 .campaign-list h3 { display: flex; justify-content: space-between; margin: .5rem 0; }
@@ -196,7 +203,10 @@
   .stage-lede { font-size: .93rem; max-width: 28rem; }
   .stage-links { margin-top: 1.1rem; font-size: .88rem; }
   .stage-cta { padding: .72rem 1rem; gap: 1rem; }
-  .reel a { width: clamp(5rem, 25vw, 6.5rem); aspect-ratio: 1.65; }
+  .reel { width: min(100%, 31rem); gap: clamp(.48rem, 2vw, .8rem); }
+  .reel a { flex: 1; min-width: 0; aspect-ratio: 1.3; }
+  .reel span { font-size: .6rem; padding: .45rem .3rem .08rem; }
+  .stage-links { gap: .9rem; flex-wrap: wrap; }
   .scene::after { background: linear-gradient(#031020b0, transparent 28%, transparent 42%, #04101dbd 66%, #04101df0 96%); }
   .campaign-list, .brief dl { grid-template-columns: 1fr; }
   .gallery, .brief { padding-inline: .5rem; }

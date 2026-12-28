@@ -1,8 +1,10 @@
 // Static QR artwork for https://epispace.kr/[en/]virtual-ooh-ar.html?campaign=<kind>.
-// Generated with qrcode-terminal: version 4, ECC M, row-major bits, low bit first.
+// Generated with qrcode-terminal and python-qrcode: version 4, ECC M, row-major bits, low bit first.
 // No remote QR generator or runtime dependency.
 const codes = {
   ko: {
+    woongdee: 'f8LO/INGWwl2WTLU7aJhptv14kw3iEiX4F9VVX8AtnsAVbwrkFofLh6SxQgpr/y8k6AnqUNykFGmZNiameaBTPlazwG7BhgnTB7zYcUIF/wf55BmPnvKsnLmeBVggGWVi3kA0aJjHwAuLmP/+YFWDbI1idTVs/ajC1UabtcKyNQg5N9Jf3m7swE=',
+    runway: 'f8rM/INmWwl2QSLU7bLhpts14kw3iEqV4F9VVX8Av3sAVagrkHYGLh7G6RAp52S8k0CXqUNy5NCmpF+dmWaTef1aZ3GzBibkSB4ntdQIh2E951AcWXpK8XjmeJd4hGXBuXGA4d9jnwFCKmP/OYlWDVIFidQ1g/ajS1YablcCyNQgSt9Jf3+7swE=',
     tide: 'f3pm/IMaAgp2VeXV7equqdtl/0s3SJ+g4F9VVX+A4KgAQWdS5njW1eEZpc9YM5X5zreEIukYVYDTebX+hSFNoQql4d7KGis7EcmKU3+itUhLuuckRbz71AUZR1MPmKJcxKp110LJPwECd6L+sU9XCcL5jttFmvGzS4ZvcxenYv4gPgg8f6/KrwA=',
     zest: 'f3hm/IMaAgp2XfXV7eouqdtl/ks3SJ2i4F9VVX+A6KQAQW9S5njS1eGZtc9Yo5T5zheGIujYxIPTebb8hSGPrQKl4dbCGil7EcnOW3+ivVhIukdFRbz7YAQZR1IPmKJezKZ100rBPwECd6L+sU9XCcL6jtsFnvGzS4dvcxelYv4gMgg8f6/KrwA=',
     bloom: 'f+bO/IPoyQl2+WrW7ZJrpttFZUg3aDCF4F9VVX8A4V8AaWe5CjxQKh6WxSVgnbUtt8mt3EOyNVvv9hJyua8Msf1aTp/ylB7nbFdVy80I5ylFdeT8KzKYw1nm+JtUFkHbSThS/URjnwHivGP+adnUCUo0idTFR/OrK7OISpd1yNQgP/sAf9cplwA=',
@@ -10,6 +12,8 @@ const codes = {
     product: 'fyq9/IP8Qwp2xfTV7Voaqtv1qks3aL6m4F9VVX+AZrwAffRafFY4Mtl7f8ZY45HOj0cOoITDw7jXOHuQgaGJmDYraAzCGg+DUNn6mxt5a2VN+xd0Mb07hR6XZNl2mKLKS7IxUf4SHwGyMqL+iUdXCWpkjdNVzPGza7ZrctcK1JMgnxg4f1fKrwA=',
   },
   en: {
+    woongdee: 'f+bM/IOKewl28QXU7aLnptuV9kw3CL234F9VVX8A1j0AVW4/kEJvIh5jQQkgvwW/kwistXKKUi+srFqDnHCG57tafhm6BixoSh5bR0wZH6g91aj2M2sKNGvGeVrQwHlX+flEeSbinwCKYmP/2Q1XDwITi9D1tPOryysSZlcEydwgiddKfwu6twE=',
+    runway: 'f+7M/IOWcwl26RXU7aLvptuVt0w3yL234F9VVX8AUz0AVXg/kGZpJh7jTQEgB1m/k1gEtHLqsD+srP/7nHBCobta3Na6BnwMSh53P00Zv4ke1YhlMmsKwtrGeXuawHlVU/nEfdjiHwCGZmP/6QxXD8Ixi9CVpfOryy0SZtcQydwgXNdKf2e6twE=',
     // Explicit mask 0 for tide and sign: automatic masks can fail on small screens.
     tide: 'f/TM/IOSfwl26RXU7SLvpts19kw3SL634F9VVX8AUT0AVXA/kBRGIh7DBREgF12/kyistHKqVDqsbPPvnPAHirtawr66BiTmTh6/80UZT0Uc1UgcIWvKAVjGeRiewHkbc/lE5W/iHwDyZmP/aQRXD5Izi9D11/OrizESZld5ydwguddKf/m6twE=',
     zest: 'f11k/IMmHgp2ffbU7XIQqdsVz0I3iAqa4F9VVX8AOOYA+ZMH0mu92eGoLY/Dz/jSSJ40H9gAMGEawVHREhOadUSl+jhZPjKPlagewfazJZyIuCMGqogy8yw5RvV/+PcUrE8pT81IvwACC6L95eZXCXrsjN917P2p64R/fZfTY/Yg1Az8fxuCOQA=',

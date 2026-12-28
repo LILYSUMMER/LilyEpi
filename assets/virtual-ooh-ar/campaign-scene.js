@@ -1,10 +1,38 @@
 import * as THREE from 'three';
+import { effects, ramp } from './campaign-effects.js';
+
+export function seeded(seed) {
+  let s = seed;
+  return () => {
+    s = (s + 0x6d2b79f5) | 0;
+    let t = Math.imul(s ^ (s >>> 15), 1 | s);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+export function glowTexture(rgb) {
+  const c = document.createElement('canvas');
+  c.width = c.height = 128;
+  const g = c.getContext('2d');
+  const grd = g.createRadialGradient(64, 64, 0, 64, 64, 64);
+  grd.addColorStop(0, `rgba(${rgb},1)`);
+  grd.addColorStop(.4, `rgba(${rgb},.45)`);
+  grd.addColorStop(1, `rgba(${rgb},0)`);
+  g.fillStyle = grd;
+  g.fillRect(0, 0, 128, 128);
+  const texture = new THREE.CanvasTexture(c);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  return texture;
+}
 
 // Coordinates in the 1024 × 576 art direction grid, independent of texture resolution.
 const artwork = {
   tide:  { cx: 564, cy: 271, w: 878, h: 395, glow: '42,175,255', seed: 7 },
   zest:  { cx: 531, cy: 235, w: 613, h: 470, glow: '255,167,40', seed: 13 },
   bloom: { cx: 520, cy: 286, w: 280, h: 456, glow: '255,197,163', seed: 29 },
+  runway: { cx: 514, cy: 260, w: 414, h: 402, glow: '255,200,105', seed: 41 },
+  woongdee: { cx: 545, cy: 207, w: 398, h: 380, glow: '130,220,255', seed: 51 },
 };
 
 // A curved, subdivided surface lets the fins, tail and spray move independently.
@@ -36,12 +64,11 @@ function animatedSurface(kind, art) {
             y + wave + 14 * fin * sin(phase + 1), 29 * tail * cos(phase) + 44 * fin);
           shine = 0.16 * sin(2 * phase + y * 0.038) ** 8;
         } else if (kind === 'zest') {
-          // Keep the can and its label rigid; pulse only the spray beyond the rim.
-          const spray = smooth(abs(x - y * 0.34 + 20), 101, 236);
-          const wave = t * 2.6 + x * 0.019 - y * 0.017;
-          pos.setXYZ(i, x + x * spray * 0.055 * sin(wave),
-            y + spray * (9 * cos(wave) + 8 * sin(t * 2)), 42 * spray * sin(wave));
           shine = 0.43 * exp(-(((x - y * 0.34 - sweep) / 32) ** 2));
+        } else if (kind === 'woongdee') {
+          const breath = (1 - smooth(abs(y), 48, 180)) * sin(t * 2);
+          pos.setXYZ(i, x * (1 + .014 * breath), y + 4 * breath, 0);
+          shine = 0;
         } else {
           pos.setZ(i, 28 * (1 - Math.min(1, (x / 138) ** 2)));
           shine = 0.7 * exp(-(((x + y * 0.22 - sweep) / 28) ** 2));
@@ -87,7 +114,7 @@ function particleMap(kind) {
   return map;
 }
 
-export function buildCampaign(kind, { grow, ghost, sky, camera, height, skyPatch, glowTexture, seeded, onError }) {
+export function buildCampaign(kind, { grow, ghost, sky, camera, height, skyPatch, onError, onLoad }) {
   const art = artwork[kind];
   const rand = seeded(art.seed);
   const root = new THREE.Group();
@@ -97,8 +124,16 @@ export function buildCampaign(kind, { grow, ghost, sky, camera, height, skyPatch
   anchor.add(subject);
   const surface = animatedSurface(kind, art);
   const shared = { transparent: true, depthWrite: false, toneMapped: false };
-  const map = new THREE.TextureLoader().load(`/assets/campaigns/${kind}-subject.webp`, undefined, undefined, () => onError(kind));
-  map.colorSpace = THREE.SRGBColorSpace;
+  let pending = 0;
+  function load(name) {
+    pending++;
+    const texture = new THREE.TextureLoader().load(`/assets/campaigns/${name}.webp`, () => {
+      if (--pending === 0) onLoad?.();
+    }, undefined, () => onError(kind));
+    texture.colorSpace = THREE.SRGBColorSpace;
+    return texture;
+  }
+  const map = load(kind === 'zest' ? 'can' : `${kind}-subject`);
   const material = new THREE.MeshBasicMaterial({ ...shared, map, vertexColors: true });
   const hero = new THREE.Mesh(surface.geometry, material);
   subject.add(hero);
@@ -111,29 +146,31 @@ export function buildCampaign(kind, { grow, ghost, sky, camera, height, skyPatch
     if (sky) skyPatch(hidden, sky, 'ghost');
   }
 
-  const aura = new THREE.Sprite(new THREE.SpriteMaterial({
-    ...shared, map: glowTexture(art.glow), blending: THREE.AdditiveBlending,
-  }));
+  // Layers fixed to the product must rotate with it; loose debris faces the lens.
+  function sprite(texture, order, blending = THREE.NormalBlending, parent = anchor) {
+    const options = { ...shared, map: texture, blending };
+    const plane = parent === subject
+      ? new THREE.Mesh(new THREE.PlaneGeometry(), new THREE.MeshBasicMaterial(options))
+      : new THREE.Sprite(new THREE.SpriteMaterial(options));
+    plane.renderOrder = order;
+    parent.add(plane);
+    if (sky) skyPatch(plane.material, sky, 'fade');
+    return plane;
+  }
+  const glow = glowTexture(art.glow);
+  const effect = effects[kind]({ sprite, load, subject, map, glow, rand });
+  const aura = sprite(glow, -2, THREE.AdditiveBlending, subject);
   aura.position.z = -50;
   aura.scale.set(art.w * 1.6, art.h * 1.45, 1);
-  aura.renderOrder = -2;
-  subject.add(aura);
-  if (sky) skyPatch(aura.material, sky, 'fade');
 
   const texture = particleMap(kind);
   const petals = kind === 'bloom';
   const ocean = kind === 'tide';
-  const particles = Array.from({ length: petals ? 30 : 58 }, (_, i) => {
-    const sprite = new THREE.Sprite(new THREE.SpriteMaterial({
-      ...shared, map: texture, blending: ocean ? THREE.AdditiveBlending : THREE.NormalBlending,
-    }));
-    if (sky) skyPatch(sprite.material, sky, 'fade');
-    anchor.add(sprite);
-    return {
-      sprite, phase: rand(), side: i % 2 ? 1 : -1, speed: rand(), depth: rand(), radius: rand(),
+  const particles = Array.from({ length: petals ? 30 : ocean ? 46 : kind === 'zest' ? 52 : 0 }, (_, i) => ({
+      sprite: sprite(texture, 1, ocean ? THREE.AdditiveBlending : THREE.NormalBlending),
+      phase: rand(), side: i % 2 ? 1 : -1, speed: rand(), depth: rand(), radius: rand(),
       size: petals ? 18 + rand() * 36 : 3 + rand() ** 2 * 13,
-    };
-  });
+  }));
 
   function scatter(t, fade) {
     for (const { sprite, side, phase, speed, depth, radius, size } of particles) {
@@ -168,32 +205,36 @@ export function buildCampaign(kind, { grow, ghost, sky, camera, height, skyPatch
   let start = null;
   let ready = false;
   function update(t, eye) {
-    root.visible = start !== null && !!map.image;
+    // Delay the clock for slow image decodes, except for a deliberate seek to
+    // the still frame in the reduced-motion preview.
+    if (pending && start !== null && t - start < 5) start = t;
+    root.visible = start !== null && pending === 0;
     if (!root.visible) return;
     const age = Math.max(0, t - start);
-    const enter = 1 - Math.max(0, 1 - age / 0.74) ** 3;
-    ready = enter > 0.85;
     const horizontal = Math.hypot(eye.x, eye.z);
     const elevation = height - eye.y;
     const distance = Math.hypot(horizontal, elevation);
-    const visibleHeight = 2 * distance * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
+    const visibleHeight = camera.isOrthographicCamera ? camera.top - camera.bottom
+      : 2 * distance * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
     // Fit the visible pixels, not the transparent artboard. In AR, cap growth
     // so the subject still recedes naturally at the far end of the street.
-    const fit = visibleHeight * Math.min(camera.aspect * 0.85 / art.w, 0.77 / art.h);
+    const fit = visibleHeight * Math.min(camera.aspect * 0.85 / (petals ? 480 : art.w), 0.7 / art.h);
     const scale = grow ? Math.min(fit, (ocean ? 16 : petals ? 9 : 13) / art.w * THREE.MathUtils.clamp(horizontal / 30, 1, 4)) : fit;
     anchor.position.y = height;
     anchor.rotation.set(Math.atan2(elevation, horizontal), Math.atan2(eye.x, eye.z), 0, 'YXZ');
-    anchor.scale.setScalar(scale * (0.79 + enter * 0.21));
-    subject.position.set(ocean ? -20 * Math.sin(t * 0.7) : 4 * Math.cos(t),
-      (ocean ? 15 : 10) * Math.sin(t * 1.5) - 40 * (1 - enter), 0);
-    subject.rotation.z = (ocean ? 0.036 : petals ? 0.018 : 0.079) * Math.sin(t * 1.4);
-    subject.rotation.y = (ocean ? 0.08 : 0.15) * Math.cos(t * 0.8);
-    subject.scale.setScalar(1 + 0.022 * Math.sin(t * 1.1));
+    anchor.scale.setScalar(scale);
+    subject.position.set(ocean ? -20 * Math.sin(age * 0.7) : 4 * Math.cos(age),
+      (ocean ? 15 : 10) * Math.sin(age * 1.5), 0);
+    subject.rotation.z = (ocean ? 0.036 : kind === 'zest' ? 0.079 : 0.018) * Math.sin(age * 1.4);
+    subject.rotation.y = (ocean ? 0.08 : 0.15) * Math.cos(age * 0.8);
+    subject.scale.setScalar(1 + 0.022 * Math.sin(age * 1.1));
+    const enter = effect(age, subject);
+    ready = enter > 0.85;
     material.opacity = enter;
     if (hidden) hidden.opacity = enter * 0.24;
-    aura.material.opacity = enter * (0.39 + 0.08 * Math.sin(t * 2));
-    surface.animate(t);
-    scatter(t, enter);
+    aura.material.opacity = enter * (0.33 + 0.08 * Math.sin(age * 2));
+    surface.animate(age);
+    scatter(age, ramp(age, ocean ? .55 : .97, .52));
   }
 
   return {

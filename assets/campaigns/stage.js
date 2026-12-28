@@ -1,6 +1,8 @@
 const stage = document.querySelector('.stage');
 const canvas = stage.querySelector('canvas');
-const ctx = canvas.getContext('2d');
+const replay = stage.querySelector('[data-replay]');
+// Navigation and full posters remain usable without WebGL or import maps.
+const hero = import('./hero.js').then(module => module.createHero(canvas)).catch(() => null);
 const poster = stage.querySelector('.poster');
 const tabs = [...stage.querySelectorAll('[data-select]')];
 const ids = tabs.map(tab => tab.dataset.select);
@@ -22,77 +24,8 @@ function track(action) {
   });
 }
 
-function plate(id, part) {
-  const img = new Image();
-  img.src = `/assets/campaigns/${id}-${part}.webp`;
-  return img.decode().then(() => img);
-}
-
-const particles = Array.from({length: 115}, () => ({
-  x: Math.random(), y: Math.random(), speed: .4 + Math.random(), phase: Math.random() * Math.PI * 2,
-}));
-
-function scatter(t, w, h) {
-  const bloom = active === 'bloom';
-  const tide = active === 'tide';
-  ctx.save();
-  ctx.globalCompositeOperation = tide ? 'lighter' : 'source-over';
-  for (const p of bloom ? particles.slice(0, 34) : particles) {
-    const phase = t * p.speed + p.phase;
-    const progress = (p.y + t * p.speed * (bloom ? .1 : .23)) % 1;
-    const x = w * (p.x + .06 * Math.sin(phase));
-    const y = h * (active === 'zest' ? 1 - progress : progress);
-    const size = w * (bloom ? .015 : .002) * p.speed;
-    ctx.globalAlpha = Math.sin(progress * Math.PI) * (.58 + .36 * Math.cos(phase * 4));
-    ctx.fillStyle = bloom ? (p.x > .5 ? '#ffbac4' : '#ee807c') : tide ? '#8addff' : '#ffedb7';
-    ctx.beginPath();
-    ctx.ellipse(x, y, size, size * (bloom ? .5 + .32 * Math.cos(phase) : 1.35), phase, 0, 2 * Math.PI);
-    ctx.fill();
-  }
-  ctx.restore();
-}
-
 function render() {
-  if (!layers) return;
-  const [street, subject] = layers;
-  const {width:w, height:h} = canvas;
-  const narrow = w < h * 1.1;
-  const t = time;
-  const bgWidth = Math.max(w, h * 16 / 9) * 1.04;
-  const bgHeight = bgWidth * 9 / 16;
-  ctx.drawImage(street, (w-bgWidth)/2 - shiftX*w*.014, (h-bgHeight)/2 - shiftY*h*.014, bgWidth, bgHeight);
-  if (streetOnly) return;
-
-  const whale = active === 'tide';
-  const soda = active === 'zest';
-  const scale = narrow ? Math.min(w * (whale ? .99 : soda ? 1.4 : 1.8), h * (whale ? 1.11 : .88))
-    : Math.min(w * (whale ? .89 : .83), h * (whale ? 1.6 : 1.39));
-  const height = scale * 9 / 16;
-  const cx = w * (narrow ? .5 : whale ? .57 : .64) + shiftX*w*.022;
-  const cy = h * (narrow ? .36 : .425) + shiftY*h*.018;
-  const bob = Math.sin(t * (whale ? .94 : 1.6)) * height * .032;
-  ctx.save();
-  ctx.translate(cx, cy + bob);
-  if (whale) {
-    // A travelling wave along the silhouette gives the flukes more lift than the head.
-    ctx.translate(-scale * (.555 + .034 * Math.sin(t * .7)), -height * .46);
-    const n = 128;
-    for (let i = 0; i < n; i++) {
-      const u = i/n;
-      const lift = height * (.012 + u ** 4 * .079) * Math.sin(t * 1.85 - 5.4 * u);
-      const left = Math.round(u * scale);
-      const right = Math.round((i+1) * scale / n);
-      ctx.drawImage(subject, u * subject.width, 0, subject.width / n, subject.height,
-        left, lift, right - left + .55, height);
-    }
-  } else {
-    ctx.rotate((soda ? .094 : .022) * Math.sin(t * 1.12));
-    const pulse = 1 + Math.sin(t * 1.35) * .035;
-    ctx.scale(pulse, pulse);
-    ctx.drawImage(subject, -scale * .51, -height * (soda ? .386 : .49), scale, height);
-  }
-  ctx.restore();
-  scatter(t, w, h);
+  layers?.(time, streetOnly, shiftX, shiftY);
 }
 
 function tick(now) {
@@ -115,7 +48,7 @@ function schedule() {
 function controls() {
   stage.classList.toggle('paused', paused);
   motion.setAttribute('aria-label', paused ? motion.dataset.play : motion.dataset.pause);
-  motion.hidden = streetOnly;
+  motion.hidden = replay.hidden = streetOnly;
   compare.textContent = streetOnly ? compare.dataset.after : compare.dataset.before;
   compare.setAttribute('aria-pressed', String(streetOnly));
   render();
@@ -125,7 +58,7 @@ function controls() {
 function select(id) {
   if (!ids.includes(id) || id === active) return;
   active = id;
-  time = 0;
+  time = paused ? 6 : 0;
   streetOnly = false;
   layers = null;
   stage.classList.remove('ready');
@@ -142,11 +75,10 @@ function select(id) {
   }
   document.querySelectorAll('.lang a').forEach(a => a.hash = id);
   track('concept_view');
-  if (!ctx) return;
-  if (!cache.has(id)) cache.set(id, Promise.all([plate(id, 'street'), plate(id, 'subject')]));
-  cache.get(id).then(images => {
-    if (active !== id) return;
-    layers = images;
+  if (!cache.has(id)) cache.set(id, hero.then(view => view?.load(id)));
+  cache.get(id).then(draw => {
+    if (!draw || active !== id) return;
+    layers = draw;
     controls();
     canvas.hidden = false;
     stage.classList.add('ready');
@@ -191,13 +123,19 @@ stage.addEventListener('touchend', e => {
   if (Math.abs(dx) > Math.max(55, Math.abs(end.clientY - touch.clientY) * 2)) step(dx > 0 ? -1 : 1);
   touch = null;
 });
+replay.addEventListener('click', () => {
+  time = 0;
+  paused = false;
+  controls();
+  track('replay');
+});
 motion.addEventListener('click', () => { paused = !paused; controls(); });
 compare.addEventListener('click', () => {
   streetOnly = !streetOnly;
   controls();
   track(streetOnly ? 'street_only' : 'show_ad');
 });
-reduced.addEventListener('change', () => { paused = reduced.matches; controls(); });
+reduced.addEventListener('change', () => { paused = reduced.matches; if (paused) time = 6; controls(); });
 document.addEventListener('click', e => {
   const link = e.target.closest('a');
   if (!link) return;
