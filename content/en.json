@@ -52,8 +52,7 @@
     }
   ],
   "hero": {
-    "headline": "Make them look up.",
-    "sub": "See it in a short film. Bring it to your street. We turn virtual outdoor campaigns into WebAR experiences you can place with a tap.",
+    "sub": "See it in a short film. Bring it to your street. We turn virtual outdoor campaigns into 3D WebAR experiences you can place with a tap.",
     "primaryCta": "Explore campaigns"
   },
   "workHeading": "In the field",
@@ -99,7 +98,7 @@
       "href": "/en/virtual-ooh-ar.html",
       "tag": "WebAR · Virtual OOH",
       "title": "Outdoor ads in your camera",
-      "body": "Choose a whale, a soda or a fragrance and place it in your surroundings.",
+      "body": "Turn five 3D campaigns around and place them in your surroundings.",
       "image": "/assets/campaigns/zest.webp",
       "alt": "A burst of Jeju citrus around an oversized soda can",
       "frame": "frame-work",
@@ -258,7 +257,7 @@
     "action": "Audience journey",
     "metric": "Measurement plan",
     "request": "Discuss this concept",
-    "note": "An independent concept using AI imagery. The audience journey and metrics are proposals, not results. WebAR layers the same sequence over your camera view without detecting walls or pavement.",
+    "note": "Real-time 3D models on AI-generated streets. The audience journey and metrics are proposals, not results. Camera mode places the scene in a chosen direction. WebXR can place it on the floor on supported devices.",
     "items": [
       {
         "id": "tide",
@@ -266,8 +265,8 @@
         "location": "Vancouver",
         "category": "Ocean festival",
         "alt": "A luminous whale swimming through Vancouver",
-        "hook": "An ocean festival above the rush hour.",
-        "idea": "A hairline crack spreads between Vancouver’s towers. A luminous humpback breaks through the glass and swims overhead, trailing sheets of water.",
+        "hook": "An ocean overhead.",
+        "idea": "A distant light between Vancouver’s towers grows into a humpback. It banks just above the audience, a current of light racing along its flank and a trail of spray announcing the opening of the ocean festival.",
         "action": "Put a QR code on street posters. Let visitors spot the whale in AR, then tap it to find the next screening.",
         "metric": "QR visits by poster, AR display rate and programme opens"
       },
@@ -277,8 +276,8 @@
         "location": "Jeju",
         "category": "Beverage launch",
         "alt": "A burst of Jeju citrus around an oversized soda can",
-        "hook": "A first sip big enough to stop traffic.",
-        "idea": "An ice-cold can trembles above Jeju’s basalt walls. As it pops open, citrus and ice rush past the lens, leaving the label framed in a splash of juice.",
+        "hook": "Jeju, uncanned.",
+        "idea": "Light catches the pull tab. The can kicks back as it opens and sliced citrus spins past the lens. A curling wave of juice frames the label for the last shot.",
         "action": "Let people summon the can from the teaser at the storefront. A tap could reveal a tasting pass to show at the counter.",
         "metric": "Starts by store, can taps and staff-confirmed redemptions"
       },
@@ -288,7 +287,7 @@
         "location": "Seoul",
         "category": "Fragrance pop-up",
         "alt": "A crystal perfume bottle framed by giant pink peonies",
-        "hook": "A fragrance you can see from down the street.",
+        "hook": "A scent in bloom.",
         "idea": "A fine mist escapes a crystal flacon. Peonies open one by one along its path, leaving the street full of drifting petals.",
         "action": "Invite guests to place the flacon in their space via a printed QR. A tap could reveal fragrance notes and a pop-up booking link.",
         "metric": "Visits by invitation, scent-note views and confirmed bookings"
@@ -299,7 +298,7 @@
         "location": "Milan",
         "category": "Fashion collection",
         "alt": "A red leather bag with a gold zipper above a Milan avenue",
-        "hook": "Unzip a runway at your feet.",
+        "hook": "Unzip the runway.",
         "idea": "A glint of gold travels down the zipper of an immense red bag. As it reaches the last tooth, a carpet unrolls toward the viewer and the runway lights switch on.",
         "action": "A shop-window QR invites passersby to film their own runway walk. Tapping the bag could show local stock in that colour and offer an in-store fitting.",
         "metric": "Scans by window, scene replays and completed fitting bookings"
@@ -309,9 +308,9 @@
         "name": "WOONGDEE",
         "location": "Vancouver",
         "category": "Character IP",
-        "alt": "Woongdee peeks out of a rain puddle and leans against a brick wall",
-        "hook": "A friend who only comes out in the rain.",
-        "idea": "A ripple breaks the surface of a puddle. A tiny Woongdee peeks out, grows to the size of a building and leans against the wall, mirrored in the water.",
+        "alt": "Woongdee peeks out of a rain puddle",
+        "hook": "A rainy-day hello.",
+        "idea": "A ripple breaks the surface of a puddle. Woongdee springs up, tips its head in curiosity and greets the viewer with a wink and a wave. That’s the cue to wave back for a photo.",
         "action": "Hide different poses along a rainy-day walk. Scan a QR to meet Woongdee at each stop and collect a limited-edition postcard at the last one.",
         "metric": "Starts by stop, second-stop visits and postcards redeemed"
       }

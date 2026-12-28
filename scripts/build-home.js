@@ -77,7 +77,7 @@ function showcase(data, detail) {
     fragments.stageHtml += `
       <div ${visibility}>
         <p class="eyebrow">${escapeHtml(s.name)} / ${escapeHtml(s.concept)} ${number} &nbsp;·&nbsp; ${location}${detail ? '' : ' · ' + name}</p>
-        <h1>${detail ? name : escapeHtml(data.hero.headline)}</h1>
+        <h1>${detail ? name : hook}</h1>
         <p class="stage-lede">${detail ? hook : escapeHtml(data.hero.sub)}</p>
         <div class="stage-links">
           <a class="stage-cta" href="${destination}" data-event="${detail ? 'ar' : 'explore'}">${escapeHtml(detail ? s.try : data.hero.primaryCta)} <span>↗</span></a>
@@ -99,7 +99,7 @@ function showcase(data, detail) {
       fragments.briefHtml += `
         <article ${visibility}>
           <p class="section-label">${category} / ${location}</p>
-          <h2>${hook}</h2>
+          <h2>${name} · ${category}</h2>
           <dl>${[['idea', idea], ['action', action], ['metric', metric]].map(([key, text]) =>
             `<div><dt>${escapeHtml(s[key])}</dt><dd>${text}</dd></div>`).join('')}</dl>
           <p class="brief-note">${escapeHtml(s.note)}</p>
