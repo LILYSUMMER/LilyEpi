@@ -212,6 +212,7 @@ function setAdKind(kind, updateURL = true) {
   $('pointer').dataset.label = name;
   $('btn-concept').querySelector('span').textContent = name;
   $('qr-name').textContent = name;
+  document.querySelector('.station .cta .btn-primary').href = contactURL(PAGE_LANG);
   if (document.documentElement.classList.contains('is-desk')) drawQR($('qr-code'), PAGE_LANG, kind);
   if (updateURL) {
     const url = new URL(location.href);
@@ -971,6 +972,17 @@ function addLights(scene) {
 
 /* ---------- 가게 안내 ---------- */
 
+function contactURL(lang) {
+  const home = lang === 'ko' ? '/ko/' : '/';
+  return `${home}?campaign=${adKind}#contact`;
+}
+
+document.querySelectorAll('.station .cta .btn-primary, [data-card="cta"]').forEach(link => {
+  link.addEventListener('click', () => track('ooh_ar_contact', {
+    source: link.closest('#sheet') ? 'sheet' : 'station',
+  }));
+});
+
 function fillCard(lang) {
   const copy = { name: AD[lang].name, ...AD[lang].card };
   const campaign = CAMPAIGNS[adKind];
@@ -980,7 +992,7 @@ function fillCard(lang) {
     el.textContent = copy[el.dataset.card];
   });
   // 중국어·일본어 홈페이지는 없어서, 한국어가 아니면 영어 홈페이지의 문의로 보냅니다.
-  sheet.querySelector('[data-card="cta"]').href = lang === 'ko' ? '/ko/#contact' : '/#contact';
+  sheet.querySelector('[data-card="cta"]').href = contactURL(lang);
 }
 
 function openSheet() {

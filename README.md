@@ -15,6 +15,7 @@
 - 기본 모드는 GPS 없이 탭한 방향에 연출을 띄웁니다. 기기 회전은 반영하지만 이동 거리나 벽·바닥을 측정하지 않습니다. 동작 센서 없이 시작하면 화면 고정 방식입니다. 별도 GPS 버튼만 위치 권한을 요청합니다. 실제 배포 전 iOS Safari와 Android Chrome에서 카메라 허용/거부, 회전·재배치·재생, 종료 시 카메라 해제를 확인합니다.
 - `npm test`는 한·영 링크와 미디어, QR 14개, 웹과 AR의 장면별 변환 및 재생 일치를 확인합니다.
 - GA4의 `ooh_concept_view`, `ooh_replay`, `ooh_explore`, `ooh_ar`, `ooh_inquiry`는 각각 콘셉트 표시, 연출 재생, 기획 페이지 이동, AR 페이지 이동, 메일 링크 클릭입니다. 메일 클릭은 접수 건수가 아닙니다. `concept_id`로 소재를 구분합니다. `ooh_ar_shown`의 `mode`는 `manual`(방향 배치), `fixed`(화면 고정), `onsite`(현장), `ahead`(현장 외)로 나뉩니다. `spot`은 현장 모드에서만 기록합니다. `ooh_ar_reposition`, `ooh_ar_replay`, `ooh_ar_sheet`는 각각 다시 배치, 다시 재생, 상세 열람입니다.
+- AR 문의 링크는 `?campaign=woongdee#contact`처럼 선택한 소재를 전달합니다. `ooh_ar_contact`(상세 카드 `sheet` 또는 PC `station`에서 이동) → `ooh_email_click` / `ooh_phone_click`(문의 수단 선택)을 `concept_id`로 비교합니다. 좌표나 카메라 프레임은 이벤트에 넣지 않습니다.
 
 
 앱 설치 없이 브라우저에서 바로 즐기는 Jeju AR 여행, Epispace의 랜딩 페이지입니다.

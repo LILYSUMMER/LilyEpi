@@ -10,6 +10,8 @@ const compare = stage.querySelector('[data-compare]');
 const motion = stage.querySelector('[data-motion]');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const details = document.body.classList.contains('showcase');
+const handoff = new URLSearchParams(location.search).get('campaign');
+let contactSource = ['sign', 'product'].includes(handoff) ? handoff : null;
 let paused = reduced.matches;
 let streetOnly = false;
 let active, layers, frame, last, time;
@@ -17,9 +19,9 @@ let visible = true;
 let aimX = 0, aimY = 0, shiftX = 0, shiftY = 0;
 const cache = new Map();
 
-function track(action) {
+function track(action, concept = active) {
   window.gtag?.('event', `ooh_${action}`, {
-    concept_id: active, page_type: details ? 'brief' : 'home',
+    concept_id: concept, page_type: details ? 'brief' : 'home',
     language: document.documentElement.lang,
   });
 }
@@ -57,6 +59,7 @@ function controls() {
 
 function select(id) {
   if (!ids.includes(id) || id === active) return;
+  if (active || ids.includes(location.hash.slice(1))) contactSource = null;
   active = id;
   time = paused ? 6 : 0;
   streetOnly = false;
@@ -105,7 +108,8 @@ function step(direction) {
 
 function route() {
   const id = location.hash.slice(1);
-  if (!active || ids.includes(id)) select(ids.includes(id) ? id : ids[0]);
+  if (ids.includes(id)) select(id);
+  else if (!active) select(ids.includes(handoff) ? handoff : ids[0]);
 }
 
 window.addEventListener('hashchange', route);
@@ -149,6 +153,11 @@ document.addEventListener('click', e => {
   const link = e.target.closest('a');
   if (!link) return;
   if (link.dataset.event) track(link.dataset.event);
+  if (link.closest('#contact')) {
+    const source = contactSource || active;
+    if (link.protocol === 'mailto:') track('email_click', source);
+    if (link.protocol === 'tel:') track('phone_click', source);
+  }
   if (!link.dataset.select && !(details && link.dataset.gallery)) return;
   if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
   e.preventDefault();
