@@ -1,4 +1,6 @@
 import * as THREE from 'three';
+import { buildCampaign } from './campaign-scene.js';
+import { drawQR } from './campaign-qr.js';
 
 // 광고판이 떠 있을 자리입니다. declination은 그 지역의 자편각(나침반의 북쪽이 진북에서 동쪽으로 틀어진 각도)이라,
 // 자리를 다른 도시로 옮기면 함께 바꿔야 광고판이 엉뚱한 방향에 뜨지 않습니다.
@@ -109,10 +111,34 @@ const AD = {
   },
 };
 
+const CAMPAIGNS = {
+  tide: {
+    name: 'High Tide',
+    ko: { hours: '밴쿠버 · 해양 축제', offer: '해가 지면 랍슨 스트리트가 바다가 됩니다.', about: '불빛을 따라 헤엄치는 거대한 고래가 관객을 축제 거리로 이끄는 AR 초대장입니다.' },
+    en: { hours: 'Vancouver · Ocean festival', offer: 'After dark, Robson Street becomes an ocean.', about: 'A blue whale swims through the city lights, inviting people to follow it to a waterfront festival.' },
+    zh: { hours: '温哥华 · 海洋节', offer: '夜幕降临，罗布森街化作海洋。', about: '巨大的蓝鲸游过城市的灯海，邀请人们前往海滨参加海洋节。' },
+    ja: { hours: 'バンクーバー · 海の祭典', offer: '日が暮れると、ロブソン通りが海になる。', about: '街の光の中を泳ぐ大きなクジラが、海辺のお祭りへと人々を誘います。' },
+  },
+  zest: {
+    name: 'GYULBIT',
+    ko: { hours: '제주 · 감귤 소다', offer: '제주의 햇살을 한 모금에.', about: '귤빛 소다 한 캔을 열면 감귤과 탄산 방울이 서귀포 골목 가득 터져 나오는 신제품 공개 장면입니다.' },
+    en: { hours: 'Jeju · Tangerine soda', offer: 'A sip of Jeju sunshine.', about: 'A giant can of GYULBIT opens above a Seogwipo street, sending fresh tangerines and sparkling droplets into the air.' },
+    zh: { hours: '济州 · 柑橘汽水', offer: '一口喝下济州的阳光。', about: '巨大的汽水罐在西归浦街头上空开启，鲜橘与气泡在空中飞溅，揭开新品的面纱。' },
+    ja: { hours: '済州 · みかんソーダ', offer: '済州の陽ざしをひとくち。', about: '西帰浦の街に浮かぶ大きな缶から、みかんと炭酸のしずくが弾ける新商品のお披露目です。' },
+  },
+  bloom: {
+    name: 'ÉCLOS',
+    ko: { hours: '서울 · 향수', offer: '향기가 눈앞에 피어납니다.', about: '서울 거리를 무대로 한 향수 출시 콘셉트입니다. 석양을 머금은 유리병 주위로 작약 꽃잎이 흩날립니다.' },
+    en: { hours: 'Seoul · Fragrance', offer: 'A scent you can see.', about: 'In this imagined fragrance launch on a Seoul boulevard, peony petals circle a glass bottle that catches the last light of day.' },
+    zh: { hours: '首尔 · 香水', offer: '让香气在眼前绽放。', about: '以首尔街道为舞台的香水发布构想。芍药花瓣环绕玻璃瓶飘落，瓶身映着落日余晖。' },
+    ja: { hours: 'ソウル · フレグランス', offer: '香りが、目の前で花ひらく。', about: 'ソウルの大通りを舞台にした香水の発表イメージです。夕映えのガラス瓶を囲むように、シャクヤクの花びらが舞います。' },
+  },
+};
+const CONCEPT = { ko: 'AR 광고 콘셉트', en: 'AR campaign concept', zh: 'AR 广告概念', ja: 'AR 広告コンセプト' };
 const FONT = 'Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "PingFang SC", "Hiragino Sans", "Noto Sans KR", "Noto Sans CJK SC", sans-serif';
 const PAGE_LANG = document.documentElement.lang === 'en' ? 'en' : 'ko';
 const $ = (id) => document.getElementById(id);
-const track = (name, params) => window.gtag && window.gtag('event', name, params);
+const track = (name, params) => window.gtag?.('event', name, { kind: adKind, ad_language: adLang, ...params });
 const sheet = $('sheet');
 
 for (const place of Object.values(SPOTS)) {
@@ -124,6 +150,22 @@ for (const place of Object.values(SPOTS)) {
 
 let adLang = PAGE_LANG;
 const liveAds = new Set();
+const kinds = [...Object.keys(CAMPAIGNS), 'sign', 'product'];
+const requested = new URLSearchParams(location.search).get('campaign');
+let adKind = kinds.includes(requested) ? requested : 'tide';
+
+// The same controls appear in the desktop preview, phone preview and live view.
+for (const button of document.querySelectorAll('.stage [data-ad-kind]')) {
+  document.querySelector('.start .kinds').append(button.cloneNode(true));
+  const chip = button.cloneNode(true);
+  chip.className = 'chip';
+  $('ad-kinds').append(chip);
+}
+for (const button of document.querySelectorAll('#ad-langs button')) {
+  const language = button.cloneNode(true);
+  language.className = '';
+  sheet.querySelector('.stage-langs').append(language);
+}
 
 function setAdLang(lang) {
   adLang = lang;
@@ -138,24 +180,41 @@ document.querySelectorAll('[data-ad-lang]').forEach((button) => {
   button.addEventListener('click', (event) => {
     event.stopPropagation();
     setAdLang(button.dataset.adLang);
+    track('ooh_ar_language');
   });
 });
-setAdLang(adLang);
 
-/* ---------- 광고판이냐 제품이냐 ---------- */
+/* ---------- 캠페인 선택 ---------- */
 
-// sign은 광고판, product는 광고판 대신 떠 있는 제품(예시 가게의 귤차 컵)입니다.
-let adKind = 'sign';
-
-function setAdKind(kind) {
+function setAdKind(kind, updateURL = true) {
   adKind = kind;
+  document.documentElement.dataset.campaign = kind;
+  const campaign = CAMPAIGNS[kind];
+  const name = campaign?.name || document.querySelector(`[data-ad-kind="${kind}"]`).textContent;
+  $('pointer').dataset.label = name;
+  $('qr-name').textContent = name;
+  if (document.documentElement.classList.contains('is-desk')) drawQR($('qr-code'), PAGE_LANG, kind);
+  if (updateURL) {
+    const url = new URL(location.href);
+    url.searchParams.set('campaign', kind);
+    history.replaceState(null, '', url);
+  }
+  document.querySelectorAll('.langs a').forEach((link) => {
+    const url = new URL(link.href);
+    url.searchParams.set('campaign', kind);
+    const view = new URLSearchParams(location.search).get('view');
+    if (view === 'ar' || view === 'desk') url.searchParams.set('view', view);
+    link.href = url.href;
+  });
+  document.querySelectorAll('.back').forEach((link) => { link.hash = campaign ? kind : ''; });
   document.querySelectorAll('[data-ad-kind]').forEach((button) => {
     button.setAttribute('aria-pressed', String(button.dataset.adKind === kind));
   });
-  document.querySelectorAll('[data-text-product]').forEach((el) => {
-    if (!el.dataset.textSign) el.dataset.textSign = el.textContent;
-    el.textContent = kind === 'product' ? el.dataset.textProduct : el.dataset.textSign;
+  document.querySelectorAll('.preview').forEach((frame) => {
+    frame.style.backgroundImage = campaign ? `url('/assets/campaigns/${kind}-street.webp')` : '';
+    frame.style.setProperty('--poster', `url('/assets/campaigns/${campaign ? kind : 'zest'}.webp')`);
   });
+  fillCard(adLang);
   liveAds.forEach((ad) => ad.setKind(kind));
 }
 
@@ -167,7 +226,8 @@ document.querySelectorAll('[data-ad-kind]').forEach((button) => {
     track('ooh_ar_kind', { kind: adKind });
   });
 });
-setAdKind(adKind);
+setAdKind(adKind, false);
+setAdLang(adLang);
 
 /* ---------- 그리기 도구 ---------- */
 
@@ -848,15 +908,20 @@ function buildProduct({ grow, ghost = false, sky = null }) {
   };
 }
 
-// 광고판과 제품을 같은 자리에 함께 두고, 고른 쪽만 보여 줍니다. 바꾸면 새로 보이는 쪽이 처음처럼 나타납니다.
+// Load each scene on first selection; all five share a single world anchor.
 function buildShowcase(options) {
   const root = new THREE.Group();
-  const items = { sign: buildAd(options), product: buildProduct(options) };
-  for (const item of Object.values(items)) {
+  const items = {};
+  function getItem(kind) {
+    if (items[kind]) return items[kind];
+    const item = kind === 'sign' ? buildAd(options) : kind === 'product' ? buildProduct(options)
+      : buildCampaign(kind, { ...options, height: CUP.center, skyPatch, glowTexture, seeded });
     item.root.visible = false;
     root.add(item.root);
+    items[kind] = item;
+    return item;
   }
-  let active = items[adKind];
+  let active = getItem(adKind);
   let shownAt = null;
   let lastT = 0;
   const local = new THREE.Vector3();
@@ -877,13 +942,14 @@ function buildShowcase(options) {
       local.copy(eye).sub(root.position);
       active.update(t, local);
     },
-    setLang(next) { for (const item of Object.values(items)) item.setLang(next); },
-    setDistance(d) { for (const item of Object.values(items)) item.setDistance(d); },
-    setSky(on) { for (const item of Object.values(items)) item.setSky(on); },
+    setLang(next) { active.setLang?.(next); },
+    setDistance(d) { active.setDistance?.(d); },
+    setSky(on) { active.setSky(on); },
     setKind(kind) {
       if (items[kind] === active) return;
       active.root.visible = false;
-      active = items[kind];
+      active = getItem(kind);
+      active.setLang?.(adLang);
       if (shownAt !== null) active.show(lastT, true);
     },
   };
@@ -909,26 +975,29 @@ function hitAd(event, canvas, camera, ad) {
 
 function fillCard(lang) {
   const copy = { name: AD[lang].name, ...AD[lang].card };
+  const campaign = CAMPAIGNS[adKind];
+  if (campaign) Object.assign(copy, { name: campaign.name, badge: CONCEPT[lang] }, campaign[lang]);
   sheet.lang = lang;
   sheet.querySelectorAll('[data-card]').forEach((el) => {
     el.textContent = copy[el.dataset.card];
   });
   // 중국어·일본어 홈페이지는 없어서, 한국어가 아니면 영어 홈페이지의 문의로 보냅니다.
-  sheet.querySelector('[data-card="cta"]').href = lang === 'ko' ? '/index.html#contact' : '/en/index.html#contact';
+  sheet.querySelector('[data-card="cta"]').href = lang === 'ko' ? '/ko/#contact' : '/#contact';
 }
 
 function openSheet() {
-  sheet.hidden = false;
+  sheet.showModal();
   $('hint')?.classList.remove('is-on');
   $('btn-sheet-close').focus();
   track('ooh_ar_sheet');
 }
 function closeSheet() {
-  sheet.hidden = true;
+  sheet.close();
 }
 $('btn-sheet-close').addEventListener('click', closeSheet);
 sheet.addEventListener('click', (event) => { if (event.target === sheet) closeSheet(); });
-document.addEventListener('keydown', (event) => { if (event.key === 'Escape') closeSheet(); });
+document.querySelectorAll('.preview, .details').forEach((button) => button.addEventListener('click', openSheet));
+$('btn-error-close').addEventListener('click', () => location.reload());
 
 function showError(kind, error) {
   if (error) console.error(error);
@@ -1543,7 +1612,7 @@ async function startAR() {
   camera.position.set(0, EYE, 0);
   const sky = skyUniforms();
   sky.uNearFar.value.set(camera.near, camera.far);
-  const ad = buildShowcase({ grow: true, ghost: true, sky });
+  const ad = buildShowcase({ grow: true, ghost: true, sky, camera, onError: () => showError('artwork') });
   liveAds.add(ad);
   scene.add(ad.root);
 
@@ -1705,9 +1774,9 @@ async function startAR() {
     pointer.style.left = `${halfW + dx * reach}px`;
     pointer.style.top = `${halfH - dy * reach}px`;
     arrow.style.transform = `rotate(${Math.atan2(-dy, dx)}rad)`;
-    const label = adKind === 'product' ? pointer.dataset.labelProduct : pointer.dataset.label;
+    const label = pointer.dataset.label;
     pointerLabel.textContent = [label, formatDistance(distance, PAGE_LANG)].filter(Boolean).join(' · ');
-    pointer.hidden = !sheet.hidden;
+    pointer.hidden = sheet.open;
     return false;
   }
 
@@ -1804,7 +1873,7 @@ async function startAR() {
       const onScreen = updatePointer(distance);
       if (onScreen && !hinted && ad.ready()) {
         hinted = true;
-        setTimeout(() => { if (sheet.hidden) $('hint').classList.add('is-on'); }, 1200);
+        setTimeout(() => { if (!sheet.open) $('hint').classList.add('is-on'); }, 1200);
         setTimeout(() => $('hint').classList.remove('is-on'), 7000);
       }
     }
@@ -1904,20 +1973,30 @@ function buildStreet() {
 }
 
 function startPreview(stage) {
-  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+  let renderer;
+  try {
+    renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+  } catch {
+    // Keep the artwork, language cards and QR handoff usable without WebGL.
+    stage.classList.add('poster');
+    document.querySelectorAll('[data-ad-kind="sign"], [data-ad-kind="product"], .motion').forEach((el) => { el.hidden = true; });
+    if (!CAMPAIGNS[adKind]) setAdKind('tide');
+    return null;
+  }
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
   stage.appendChild(renderer.domElement);
 
   const scene = new THREE.Scene();
   scene.fog = new THREE.Fog(0xdce9f5, 70, 260);
   addLights(scene);
-  scene.add(buildStreet());
-  const ad = buildShowcase({ grow: false });
+  let street;
+  const camera = new THREE.PerspectiveCamera(48, 1, 0.1, 600);
+  const failed = new Set();
+  const ad = buildShowcase({ grow: false, camera, onError: (kind) => failed.add(kind) });
   liveAds.add(ad);
   scene.add(ad.root);
 
-  const camera = new THREE.PerspectiveCamera(48, 1, 0.1, 600);
-  const look = new THREE.Vector3(0, BOARD.lift + BOARD.height / 2 - 1.5, 0);
+  const look = new THREE.Vector3();
   const resize = () => {
     renderer.setSize(stage.clientWidth, stage.clientHeight, false);
     camera.aspect = stage.clientWidth / stage.clientHeight;
@@ -1927,16 +2006,52 @@ function startPreview(stage) {
   observer.observe(stage);
   resize();
 
-  const onClick = (event) => { if (hitAd(event, renderer.domElement, camera, ad)) openSheet(); };
-  stage.addEventListener('click', onClick);
+  const motion = stage.parentElement.querySelector('.motion');
+  let paused = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const syncMotion = () => {
+    motion.setAttribute('aria-label', paused ? motion.dataset.play : motion.dataset.pause);
+    motion.classList.toggle('paused', paused);
+  };
+  motion.addEventListener('click', () => { paused = !paused; syncMotion(); });
+  syncMotion();
 
-  const clock = new THREE.Clock();
-  ad.show(0.4);
+  let t = 0;
+  let last = performance.now();
+  let previous;
+  const gaze = new THREE.Vector2();
+  const offset = new THREE.Vector2();
+  stage.addEventListener('pointermove', (event) => {
+    const box = stage.getBoundingClientRect();
+    gaze.set((event.clientX - box.left) / box.width - 0.5, (event.clientY - box.top) / box.height - 0.5);
+  });
+  stage.addEventListener('pointerleave', () => { gaze.set(0, 0); });
+  ad.show(0);
   renderer.setAnimationLoop(() => {
-    const t = clock.getElapsedTime();
-    // 광고판 쪽으로 천천히 걸어갔다가 물러나기를 되풀이합니다.
-    const walk = (1 - Math.cos(t * 0.2 + 2)) / 2;
-    camera.position.set(-1.8 + Math.sin(t * 0.37) * 0.8, 1.7 + Math.abs(Math.sin(t * 2.6)) * 0.03, 44 - 22 * walk);
+    const now = performance.now();
+    const step = Math.min(0.1, (now - last) / 1000);
+    last = now;
+    if (previous !== adKind) {
+      previous = adKind;
+      if (paused) t += 2;
+      if (!CAMPAIGNS[adKind] && !street) {
+        street = buildStreet();
+        scene.add(street);
+      }
+      if (street) street.visible = !CAMPAIGNS[adKind];
+    }
+    const poster = failed.has(adKind);
+    stage.classList.toggle('poster', poster);
+    motion.hidden = poster;
+    if (poster) return;
+    if (!paused) t += step;
+    if (CAMPAIGNS[adKind]) {
+      offset.lerp(gaze, paused ? 0 : 1 - Math.exp(-step * 5));
+      camera.position.set(0, 1.7, 26);
+      look.set(-offset.x * 1.4, CUP.center + 0.55 + offset.y * 1.2, 0);
+    } else {
+      camera.position.set(-1.8 + Math.sin(t * 0.37) * 0.8, 1.7, 21 + Math.cos(t * 0.3) * 3);
+      look.set(0, CUP.center - 1.5, 0);
+    }
     camera.lookAt(look);
     ad.setDistance(Math.hypot(camera.position.x, camera.position.z));
     ad.update(t, camera.position);
@@ -1946,7 +2061,6 @@ function startPreview(stage) {
   return () => {
     renderer.setAnimationLoop(null);
     observer.disconnect();
-    stage.removeEventListener('click', onClick);
     liveAds.delete(ad);
     renderer.dispose();
     renderer.domElement.remove();
@@ -1974,7 +2088,7 @@ startButton.addEventListener('click', async () => {
     stopPreview();
     stopPreview = null;
   }
-  const ok = await started;
+  const ok = await started.catch((error) => { showError('sensor', error); return false; });
   if (!ok) {
     document.documentElement.classList.remove('is-booting');
     startButton.disabled = false;
