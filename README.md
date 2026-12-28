@@ -1,9 +1,19 @@
 # Epispace - 제주 Web-AR 관광 솔루션
 
 홈 문구는 `content/en.json`과 `content/ko.json`만 고칩니다. 두 파일의 키는 같아야 합니다.
-로컬에서는 `node scripts/build-home.js`를 실행하면 `index.html`과 `ko/index.html`이 다시 만들어집니다.
+로컬에서는 `npm run build`로 한·영 홈과 광고 페이지(`campaigns.html`, `en/campaigns.html`)를 함께 만듭니다.
 `main`에 push하면 GitHub Action이 같은 빌드를 돌려 결과를 커밋합니다.
 
+## 가상옥외광고 미리보기
+
+별도 패키지 설치 없이 Node 20+에서 빌드한 뒤 `python3 -m http.server 4392 --bind 127.0.0.1`로 실행합니다.
+`http://127.0.0.1:4392/ko/`에서 썸네일, 좌우 방향키 또는 스와이프로 캠페인을 전환합니다.
+카메라 체험에는 HTTPS 또는 루프백 보안 컨텍스트와 센서가 필요합니다. QR은 배포 도메인으로 연결됩니다.
+
+- `#tide`, `#zest`, `#bloom`은 독립적으로 기획한 가상 사례입니다. AI로 만든 이미지의 배경과 피사체를 분리하고 `assets/campaigns/stage.js`에서 움직임을 합성합니다.
+- `virtual-ooh-ar.html?campaign=zest`와 같이 열면 해당 장면부터 시작합니다. 기존 `sign`, `product`도 유지됩니다. `&view=ar` 또는 `&view=desk`로 레이아웃을 지정할 수 있습니다.
+- `npm test`는 캠페인 링크, 미디어, 언어와 QR 구성을 확인합니다.
+- GA4의 `ooh_concept_view`, `ooh_explore`, `ooh_ar`, `ooh_inquiry`는 각각 콘셉트 표시, 기획 페이지 이동, AR 페이지 이동, 메일 링크 클릭입니다. 메일 클릭은 접수 건수가 아닙니다. `concept_id`로 소재를 구분하고 `ooh_ar_shown`의 `mode`에서 `onsite`와 `ahead`를 분리합니다. `spot`은 현장 모드에서만 기록합니다.
 
 
 앱 설치 없이 브라우저에서 바로 즐기는 Jeju AR 여행, Epispace의 랜딩 페이지입니다.
