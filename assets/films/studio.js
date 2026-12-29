@@ -96,7 +96,11 @@ for (const surface of [feature, figure]) {
     if (!start) return;
     const end = event.changedTouches[0];
     const dx = end.clientX - start.clientX;
-    if (Math.abs(dx) > Math.max(50, 2 * Math.abs(end.clientY - start.clientY))) step(dx > 0 ? -1 : 1);
+    if (Math.abs(dx) > Math.max(50, 2 * Math.abs(end.clientY - start.clientY))) {
+      // A swipe that starts on a thumbnail must not also activate that link.
+      if (event.cancelable) event.preventDefault();
+      step(dx > 0 ? -1 : 1);
+    }
     start = null;
   });
 }
