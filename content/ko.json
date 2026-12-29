@@ -9,9 +9,9 @@
   "emailMailto": "mailto:contact@epispace.kr",
   "meta": {
     "title": "에피스페이스 — AI 영화와 인터랙티브 스튜디오",
-    "description": "AI 영화, 드로잉, 혼합현실 전시와 WebAR. 제주와 밴쿠버를 잇는 에피스페이스와 윤수련의 작품을 만나보세요.",
-    "ogImage": "/assets/selected/drawing.webp",
-    "ogImageAlt": "햇살 드는 교실에서 함께 그림을 그리는 아이와 푸른 새"
+    "description": "AI 영화와 제품 영상, WebAR. 제주와 밴쿠버를 잇는 에피스페이스와 윤수련의 작품을 만나보세요.",
+    "ogImage": "/assets/selected/softwake.webp",
+    "ogImageAlt": "창가 대리석 위의 민트색 Softwake 쿨링 아이패치"
   },
   "header": {
     "logo": "Epispace",
@@ -264,7 +264,7 @@
     "video": "29B5qxngLf8",
     "watch": "영화 보기",
     "stills": "영화 스틸",
-    "poster": "웅디가 빨간 풍선을 돌려주는 영화 포스터",
+    "poster": "휴대폰 화면 속 웅디를 손가락으로 누르는 영화 포스터",
     "meet": "WebAR로 웅디 만나기",
     "viewer": "작품 감상",
     "close": "닫기",
@@ -274,19 +274,41 @@
     "frames": [
       {
         "file": "woongdee-still-03.jpg",
-        "alt": "빨간 풍선과 오래된 가방을 지키는 웅디"
+        "alt": "웅디 영화의 한 장면"
       },
       {
         "file": "woongdee-still-01.jpg",
-        "alt": "비에 젖은 횡단보도에 멈춰 선 사람"
+        "alt": "비 오는 횡단보도에서 웅덩이 앞에 선 초록 코트"
       },
       {
         "file": "woongdee-still-02.jpg",
-        "alt": "휴대폰 너머로 웅디를 만나는 순간"
+        "alt": "휴대폰 화면 속 웅디를 누르는 손"
       },
       {
         "file": "woongdee-still-04.jpg",
-        "alt": "노을이 비친 물웅덩이 속 빨간 풍선"
+        "alt": "웅디 영화의 다른 장면"
+      }
+    ],
+    "scenes": [
+      {
+        "file": "woongdee-scene-drop.webp",
+        "video": "woongdee-scene-drop.mp4",
+        "alt": "어두운 배경에서 팔을 든 반투명한 물방울 웅디"
+      },
+      {
+        "file": "woongdee-scene-reef.webp",
+        "video": "woongdee-scene-reef.mp4",
+        "alt": "물속 바위에서 여행 가방에 기댄 웅디"
+      },
+      {
+        "file": "woongdee-scene-lost.webp",
+        "video": "woongdee-scene-lost.mp4",
+        "alt": "바위 위에 놓인 잊힌 물건들을 올려다보는 웅디"
+      },
+      {
+        "file": "woongdee-scene-balloon.webp",
+        "video": "woongdee-scene-balloon.mp4",
+        "alt": "아이와 어른이 함께 잡은 빨간 풍선 줄"
       }
     ]
   },
@@ -320,83 +342,35 @@
   },
   "selection": {
     "title": "주요 작품",
-    "credit": "에피스페이스와 윤수련의 개인·협업 작업",
+    "credit": "에피스페이스와 윤수련의 작업",
     "filter": "작품 분류",
     "filters": {
       "all": "전체",
-      "film": "영화",
-      "image": "이미지",
-      "space": "전시"
+      "visual": "영상",
+      "film": "영화"
     },
     "pause": "영상 미리보기 정지",
     "play": "영상 미리보기 재생",
     "open": "영상 파일 열기",
     "items": [
       {
-        "id": "drawing",
-        "title": "내그림네그림",
-        "group": "film",
+        "id": "softwake",
+        "title": "Softwake",
+        "group": "visual",
         "clip": true,
-        "tag": "AI 영화 · 발췌",
-        "alt": "햇살 드는 교실에서 함께 그림을 그리는 아이와 푸른 새",
-        "caption": "교실에서 아이와 새가 함께 그림을 그리는 장면. AI 영화 중 무음 발췌."
-      },
-      {
-        "id": "flora",
-        "title": "꽃과 향",
-        "group": "image",
-        "clip": false,
-        "tag": "그래픽",
-        "alt": "검은 바탕에 향수병의 자리를 비워 둔 꽃과 잎",
-        "caption": "꽃과 잎 사이의 여백으로 드러나는 향수병의 윤곽."
-      },
-      {
-        "id": "mirror",
-        "still": "/assets/films/digital-mirror.webp",
-        "stillAlt": "푸른 디지털 거울 속에서 물결로 흩어지는 얼굴",
-        "title": "Find your wave",
-        "group": "space",
-        "clip": false,
-        "tag": "혼합현실 개인전 · 2023",
-        "alt": "푸른 영상과 흰 조각이 있는 전시 전경",
-        "caption": "윤수련 개인전 · 2023 — 디지털 거울과 얼굴 조각을 한 공간에 놓은 혼합현실 설치."
-      },
-      {
-        "id": "hotel",
-        "still": "/assets/films/hotel-doors.webp",
-        "stillAlt": "흰빛이 감싸는 호텔 메타 전시장 문",
-        "title": "Hotel Meta",
-        "group": "space",
-        "clip": true,
-        "tag": "VR 전시 · 2022",
-        "alt": "흑백으로 만든 호텔 메타 전시 모션 포스터 속 종이비행기",
-        "caption": "2022 · 4인 협업 — 윤수련: 총괄 기획, 3D 모델링, 가상 환경 구성."
-      },
-      {
-        "id": "glass",
-        "title": "유리 파편",
-        "group": "image",
-        "clip": false,
-        "tag": "영상 스틸 · 2018",
-        "alt": "빛을 받는 투명한 유리 파편",
-        "caption": "2018년 개인전 자료에서 고른 영상 스틸."
-      },
-      {
-        "id": "grass",
-        "title": "잡초",
-        "group": "image",
-        "clip": false,
-        "tag": "드로잉",
-        "alt": "검정과 연두색 선으로 그린 풀 한 포기",
-        "caption": "검정과 연두색 선으로 그린 잡초 한 포기."
+        "play": true,
+        "tag": "AI 광고 · 31초",
+        "alt": "창가 대리석 위의 민트색 Softwake 쿨링 아이패치",
+        "caption": "Softwake cooling eye patches · 세로형 AI 광고. 목록에서는 무음으로 반복되고, 작품을 열면 소리와 함께 재생됩니다."
       },
       {
         "id": "short",
         "title": "WOONGDEE",
         "group": "film",
-        "clip": false,
+        "clip": true,
+        "play": false,
         "tag": "AI 애니메이션 · 2026",
-        "alt": "빨간 풍선과 오래된 가방을 지키는 웅디",
+        "alt": "비 오는 횡단보도에서 웅덩이 앞에 선 초록 코트",
         "caption": "Still Here, Unreflected · 윤수련 연출 — 물웅덩이 아래에서 웅디는 사람들이 잊고 간 물건을 지킨다."
       }
     ]

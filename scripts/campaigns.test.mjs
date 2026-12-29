@@ -43,20 +43,19 @@ for (const lang of ['ko', 'en']) {
     assert.match(index, /<dialog class="screening"/);
     const pieces = [...index.matchAll(/data-piece="([^"]+)"/g)].map(match => match[1]);
     const archive = existsSync('assets/selected');
-    assert.deepEqual(pieces, archive ? selection.items.map(({id}) => id) : ['mirror','hotel','short']);
+    assert.deepEqual(pieces, archive ? selection.items.map(({id}) => id) : ['short']);
     assert.equal(pieces.filter(id => id === 'short').length, 1);
-    assert.equal(new Set(selection.items.slice(0,3).map(item => item.group)).size, 3);
-    assert.deepEqual(selection.items.filter(item => item.clip).map(item => item.id), ['drawing','hotel']);
+    assert.deepEqual(selection.items.map(item => item.id), ['softwake', 'short']);
+    assert.deepEqual(selection.items.filter(item => item.clip).map(item => item.id), ['softwake', 'short']);
     assert.equal((index.match(/<video muted loop playsinline preload="none"/g) || []).length, archive ? 2 : 0);
-    if (!archive) assert.doesNotMatch(index, /assets\/selected|data-filter="image"/);
+    if (!archive) assert.doesNotMatch(index, /assets\/selected|data-filter="visual"/);
+    assert.doesNotMatch(index, /내그림네그림|My Drawing, Your Drawing|Find your wave|Hotel Meta/);
     for (const item of selection.items) {
       assert.ok(item.group in selection.filters);
       if (!pieces.includes(item.id)) continue;
       assert.ok(index.includes(`<h2>${item.title}</h2>`));
-      if (item.id === 'short') continue;
       if (!archive) {
-        assert.ok(index.includes(`src="${item.still}"`));
-        assert.ok(existsSync('.' + item.still));
+        assert.ok(index.includes('src="/assets/films/woongdee-still-01.jpg"'));
         continue;
       }
       const src = `/assets/selected/${item.id}`;
@@ -68,8 +67,14 @@ for (const lang of ['ko', 'en']) {
       assert.equal(clip.toString('ascii',4,8),'ftyp');
       assert.ok(clip.includes('avc1') && clip.includes('moov') && clip.indexOf('moov') < clip.indexOf('mdat'));
       assert.ok(clip.length < 5_000_000);
+      if (item.play) {
+        assert.ok(index.includes(`data-play="${src}-play.mp4"`));
+        const full = readFileSync(`.${src}-play.mp4`);
+        assert.ok(full.includes('avc1') && full.includes('mp4a') && full.indexOf('moov') < full.indexOf('mdat'));
+        assert.ok(full.length < 8_000_000);
+      }
     }
-    assert.equal((index.match(/data-art="still"/g) || []).length, 5);
+    assert.equal((index.match(/data-art="still"/g) || []).length, archive ? 9 : 5);
     assert.equal((index.match(/data-art="city"/g) || []).length, 5);
     assert.deepEqual(visuals.scenes.map(({id}) => id).sort(), [...ids].sort());
     for (const {href} of nav) assert.ok(index.includes(`id="${href.slice(1)}"`));
@@ -77,9 +82,21 @@ for (const lang of ['ko', 'en']) {
       assert.ok(index.includes(`src="/assets/films/${file}" alt="${alt}"`));
       assert.ok(readFileSync('assets/films/' + file).length > 0);
     }
+    for (const {file, video, alt} of film.scenes) {
+      if (!archive) {
+        assert.doesNotMatch(index, new RegExp(file.replace('.', '\\.')));
+        continue;
+      }
+      assert.ok(index.includes(`src="/assets/films/${file}" alt="${alt}"`));
+      assert.ok(index.includes(`data-video="/assets/films/${video}"`));
+      assert.equal(readFileSync('assets/films/' + file).toString('ascii',8,12),'WEBP');
+      const clip = readFileSync('assets/films/' + video);
+      assert.ok(clip.includes('avc1') && clip.indexOf('moov') < clip.indexOf('mdat'));
+      assert.ok(clip.length < 5_000_000);
+    }
     assert.ok(readFileSync('assets/films/woongdee-poster.webp').length > 0);
-    const poster = archive ? 'selected/drawing' : 'films/digital-mirror';
-    assert.ok(index.includes(`property="og:image" content="https://epispace.kr/assets/${poster}.webp"`));
+    const poster = archive ? 'selected/softwake.webp' : 'films/woongdee-still-01.jpg';
+    assert.ok(index.includes(`property="og:image" content="https://epispace.kr/assets/${poster}"`));
     assert.ok(read(page.slice(1)).includes('property="og:image" content="https://epispace.kr/assets/campaigns/tide.webp"'));
   });
   test(`${lang}: every concept has artwork, brief, localized camera handoff and contact`, () => {

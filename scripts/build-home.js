@@ -71,16 +71,16 @@ function collection(data) {
   const {items} = data.selection;
   const folder = path.join(root, 'assets/selected');
   if (fs.existsSync(folder)) {
-    for (const {id, clip} of items) {
-      if (id === 'short') continue;
+    for (const {id, clip, play} of items) {
       for (const ext of clip ? ['mp4', 'webp'] : ['webp']) {
         if (!fs.existsSync(path.join(folder, `${id}.${ext}`))) throw new Error(`Missing ${id}.${ext}`);
       }
+      if (play && !fs.existsSync(path.join(folder, `${id}-play.mp4`))) throw new Error(`Missing ${id}-play.mp4`);
     }
     return items;
   }
-  return items.filter(item => item.id === 'short' || item.still).map(item => ({
-    ...item, clip: false, cover: item.still, alt: item.stillAlt || item.alt,
+  return items.filter(item => item.id === 'short').map(item => ({
+    ...item, clip: false, play: false,
   }));
 }
 
@@ -90,12 +90,13 @@ function studio(data) {
   const filtersHtml = Object.entries(selection.filters).filter(([key]) =>
     key === 'all' || items.some(item => item.group === key)).map(([key, label]) =>
     `<button type="button" data-filter="${key}" aria-pressed="${key === 'all'}">${escapeHtml(label)}</button>`).join('\n');
-  const worksHtml = items.map(({id, title, tag, alt, group, clip, caption, cover}, i) => {
-    const src = cover || (id === 'short' ? `/assets/films/${film.frames[0].file}` : `/assets/selected/${id}.webp`);
+  const worksHtml = items.map(({id, title, tag, alt, group, clip, play, caption}, i) => {
+    const src = clip || id !== 'short' ? `/assets/selected/${id}.webp` : '/assets/films/woongdee-still-01.jpg';
     const href = clip ? `/assets/selected/${id}.mp4` : id === 'short' ? `https://youtu.be/${film.video}` : src;
     const icon = clip || id === 'short' ? '<path fill="currentColor" d="M7 4v12l10-6z"/>' :
       '<path fill="none" stroke="currentColor" stroke-width="1.4" d="M4 16 16 4M5 4h11v11"/>';
-    return `<a class="piece" data-piece="${id}" data-group="${group}" data-caption="${escapeHtml(caption)}" href="${href}">
+    const playback = play ? ` data-play="/assets/selected/${id}-play.mp4" data-sound="1"` : '';
+    return `<a class="piece" data-piece="${id}" data-group="${group}" data-caption="${escapeHtml(caption)}" href="${href}"${playback}>
       <div class="piece-art">
         <img src="${src}" alt="${escapeHtml(alt)}"${i === 0 ? ' fetchpriority="high"' : ''}>
         ${clip ? '<video muted loop playsinline preload="none" aria-hidden="true"></video>' : ''}
@@ -107,8 +108,10 @@ function studio(data) {
       </div>
     </a>`;
   }).join('\n');
-  const stripHtml = [...film.frames, {file: 'woongdee-poster.webp', alt: film.poster}].map(({file, alt}) =>
-    `<button type="button" data-art="still"><img loading="lazy" src="/assets/films/${escapeHtml(file)}" alt="${escapeHtml(alt)}"></button>`).join('\n');
+  const scenes = (film.scenes || []).filter(({file, video}) =>
+    fs.existsSync(path.join(root, 'assets/films', file)) && fs.existsSync(path.join(root, 'assets/films', video)));
+  const stripHtml = [...film.frames, {file: 'woongdee-poster.webp', alt: film.poster}, ...scenes].map(({file, alt, video}) =>
+    `<button type="button" data-art="still"${video ? ` data-video="/assets/films/${escapeHtml(video)}"` : ''}><img loading="lazy" src="/assets/films/${escapeHtml(file)}" alt="${escapeHtml(alt)}"></button>`).join('\n');
   const citiesHtml = data.visuals.scenes.map(({id, alt}, i) => {
     const {name, location} = showcase.items.find(item => item.id === id);
     const street = `/assets/campaigns/${id}-street.webp`;
@@ -190,10 +193,10 @@ function prepare(data, detail) {
     meta.description = data.showcase.description;
     view.canonical = 'https://epispace.kr' + data.showcase.url;
   } else if (!fs.existsSync(path.join(root, meta.ogImage))) {
-    const mirror = data.selection.items.find(item => item.id === 'mirror');
-    meta.ogImage = mirror.still;
-    meta.ogImageAlt = mirror.stillAlt;
-    meta.height = 982;
+    meta.ogImage = '/assets/films/woongdee-still-01.jpg';
+    meta.ogImageAlt = data.film.frames.find(frame => frame.file === 'woongdee-still-01.jpg').alt;
+    meta.width = 1600;
+    meta.height = 900;
   }
   view.metaDescriptionJson = JSON.stringify(data.meta.description);
   view.navHtml = data.nav.map((item) => {

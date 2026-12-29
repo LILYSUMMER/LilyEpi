@@ -9,9 +9,9 @@
   "emailMailto": "mailto:contact@epispace.kr",
   "meta": {
     "title": "Epispace — AI Film & Immersive Creative Studio",
-    "description": "Discover films, drawings, mixed-reality exhibitions and WebAR by Epispace and Sooryun Yoon, between Jeju and Vancouver.",
-    "ogImage": "/assets/selected/drawing.webp",
-    "ogImageAlt": "A child and a blue and white bird drawing together in a sunlit classroom"
+    "description": "AI films, product films and WebAR by Epispace and Sooryun Yoon, between Jeju and Vancouver.",
+    "ogImage": "/assets/selected/softwake.webp",
+    "ogImageAlt": "Mint Softwake cooling eye patches on marble by a window"
   },
   "header": {
     "logo": "Epispace",
@@ -264,7 +264,7 @@
     "video": "29B5qxngLf8",
     "watch": "Watch film",
     "stills": "Film stills",
-    "poster": "Film poster of Woongdee returning the red balloon",
+    "poster": "Film poster of a finger touching Woongdee on a phone screen",
     "meet": "Meet Woongdee in WebAR",
     "viewer": "Media viewer",
     "close": "Close",
@@ -274,19 +274,41 @@
     "frames": [
       {
         "file": "woongdee-still-03.jpg",
-        "alt": "Woongdee watching over a red balloon and a suitcase"
+        "alt": "A scene from the Woongdee film"
       },
       {
         "file": "woongdee-still-01.jpg",
-        "alt": "A figure standing still at a rainy crossing"
+        "alt": "A green coat standing before a puddle at a rainy crossing"
       },
       {
         "file": "woongdee-still-02.jpg",
-        "alt": "A hand reaching out to Woongdee on a phone screen"
+        "alt": "A hand touching Woongdee on a phone screen"
       },
       {
         "file": "woongdee-still-04.jpg",
-        "alt": "A red balloon reflected in a puddle at sunset"
+        "alt": "Another scene from the Woongdee film"
+      }
+    ],
+    "scenes": [
+      {
+        "file": "woongdee-scene-drop.webp",
+        "video": "woongdee-scene-drop.mp4",
+        "alt": "A translucent droplet, Woongdee, raising both arms against a dark background"
+      },
+      {
+        "file": "woongdee-scene-reef.webp",
+        "video": "woongdee-scene-reef.mp4",
+        "alt": "Woongdee leaning on a suitcase on an underwater rock"
+      },
+      {
+        "file": "woongdee-scene-lost.webp",
+        "video": "woongdee-scene-lost.mp4",
+        "alt": "Woongdee looking up at forgotten objects on a rock"
+      },
+      {
+        "file": "woongdee-scene-balloon.webp",
+        "video": "woongdee-scene-balloon.mp4",
+        "alt": "A child and an adult holding the string of a red balloon"
       }
     ]
   },
@@ -320,83 +342,35 @@
   },
   "selection": {
     "title": "Selected work",
-    "credit": "Studio, individual and collaborative work by Epispace and Sooryun Yoon",
+    "credit": "Work by Epispace and Sooryun Yoon",
     "filter": "Filter work",
     "filters": {
       "all": "All",
-      "film": "Film",
-      "image": "Image",
-      "space": "Exhibitions"
+      "visual": "Visuals",
+      "film": "Film"
     },
     "pause": "Pause video previews",
     "play": "Play video previews",
     "open": "Open clip",
     "items": [
       {
-        "id": "drawing",
-        "title": "My Drawing, Your Drawing",
-        "group": "film",
+        "id": "softwake",
+        "title": "Softwake",
+        "group": "visual",
         "clip": true,
-        "tag": "AI film · Excerpt",
-        "alt": "A child and a blue and white bird drawing together in a sunlit classroom",
-        "caption": "내그림네그림 · A silent excerpt from the AI film."
-      },
-      {
-        "id": "flora",
-        "title": "Floral study",
-        "group": "image",
-        "clip": false,
-        "tag": "Graphic",
-        "alt": "Flowers and leaves frame the silhouette of a perfume bottle",
-        "caption": "A perfume bottle drawn in the space between blooms."
-      },
-      {
-        "id": "mirror",
-        "still": "/assets/films/digital-mirror.webp",
-        "stillAlt": "A face fragmenting into ripples in a digital mirror",
-        "title": "Find your wave",
-        "group": "space",
-        "clip": false,
-        "tag": "Mixed reality · 2023",
-        "alt": "White sculpture in a room with a blue projection",
-        "caption": "Solo exhibition by Sooryun Yoon · 2023 — A digital mirror and a sculpted face share the same space."
-      },
-      {
-        "id": "hotel",
-        "still": "/assets/films/hotel-doors.webp",
-        "stillAlt": "A door surrounded by white light in the Hotel Meta installation",
-        "title": "Hotel Meta",
-        "group": "space",
-        "clip": true,
-        "tag": "VR exhibition · 2022",
-        "alt": "A paper plane on the black and white Hotel Meta motion poster",
-        "caption": "2022 · Four-person collaboration — Sooryun Yoon: project direction, 3D modelling and virtual environments."
-      },
-      {
-        "id": "glass",
-        "title": "Glass fragments",
-        "group": "image",
-        "clip": false,
-        "tag": "Video still · 2018",
-        "alt": "Light passing through fragments of glass",
-        "caption": "A video still from the 2018 solo exhibition archive."
-      },
-      {
-        "id": "grass",
-        "title": "Weed",
-        "group": "image",
-        "clip": false,
-        "tag": "Drawing",
-        "alt": "A single weed drawn in black and green lines",
-        "caption": "One plant traced in black and yellow-green lines."
+        "play": true,
+        "tag": "AI commercial · 31s",
+        "alt": "Mint Softwake cooling eye patches on marble by a window",
+        "caption": "Softwake cooling eye patches · A vertical AI commercial. The grid loop is silent; opening the work plays it with sound."
       },
       {
         "id": "short",
         "title": "WOONGDEE",
         "group": "film",
-        "clip": false,
+        "clip": true,
+        "play": false,
         "tag": "AI animation · 2026",
-        "alt": "Woongdee watching over a red balloon and a suitcase",
+        "alt": "A green coat standing before a puddle at a rainy crossing",
         "caption": "Still Here, Unreflected · Directed by Sooryun Yoon — Beneath a city puddle, Woongdee looks after the things people leave behind."
       }
     ]
