@@ -31,17 +31,17 @@ export function pavement(kind, physical) {
           float u = atan(q.x, q.y + .001);
           float caustic = pow(.5 + .5*cos(19.*u + .55*sin(5.*u+time)), 6.);
           float band = gaussian((p-vec2(.14,.57))/vec2(.83,.48));
-          float spill = band * (.19 + .63*caustic) * smoothstep(.23,.54,length(q));
+          float spill = band * (.23 + .35*caustic) * smoothstep(.23,.54,length(q));
           ink = mix(ink, vec3(1.,.37,.09), smoothstep(.04,.45,spill));
           shade += .63 * spill;
         #elif defined(RUNWAY)
           vec2 d = max(abs(q)-vec2(.66,.13),vec2(0.));
           shade = .69*gaussian(d/vec2(.28,.19)) + .41*gaussian(p/vec2(1.18,.61));
           float lane = smoothstep(2.08,3.95,time) * smoothstep(.54,.945,cos(turn));
-          float width = .14 + .21 * p.y;
+          float width = .13 + .24 * p.y;
           float carpet = (1.-smoothstep(width,width+.16,abs(p.x))) *
-            smoothstep(.4,.98,p.y) * (1.-smoothstep(2.45*lane,2.85*lane+.01,p.y));
-          shade += .46 * carpet;
+            smoothstep(.4,.98,p.y) * (1.-smoothstep(2.25*lane,2.43*lane+.01,p.y));
+          shade += .35 * carpet;
           ink.r += .16 * smoothstep(.1,.67,p.y) * lane;
         #else
           shade = .48 * gaussian(p / vec2(.55,.43));
@@ -51,7 +51,7 @@ export function pavement(kind, physical) {
       }`,
   });
   const floor = new THREE.Mesh(new THREE.PlaneGeometry(5, 6).rotateX(-Math.PI / 2), mat);
-  floor.position.y = -1.002;
+  floor.position.y = kind === 'runway' ? -1.034 : -1.002;
   floor.renderOrder = -5;
   return {root: floor, update(t, yaw) {
     mat.uniforms.time.value = t;

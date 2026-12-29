@@ -276,13 +276,13 @@ function petals(random, whorls, blush) {
         for (let u = 0; u <= U; u++) {
           const theta = (u / U - .5) * PI, s = sin(theta);
           const edge = sin(7 * s + phase) + .56 * cos(13 * s - t * 3 + angle);
-          const tip = t * (.62 + .38 * cos(theta) + t * t * (.06 * edge - .076 * Math.exp(-26 * s * s)));
+          const tip = t * (.68 + .32 * cos(theta) + t * t * (.039 * edge - .042 * Math.exp(-26 * s * s)));
           const span = width * s * (.05 + .95 * sin(t * 1.97) ** .86);
           const bow = sin(tip * PI);
           const r = extent * tip + (inner ? .122 : .07) * bow - .16 * s * s * t * width;
           // Cup the sides and turn the very last fold back over the edge.
-          const fold = .38 * s * s + tilt * s + (inner ? .21 : .11) * edge;
-          const z = rise * tip + width * (t * fold - .27 * bow - .14 * t ** 9);
+          const fold = .31 * s * s + tilt * s + (inner ? .15 : .078) * edge;
+          const z = rise * tip + width * (t * fold - .38 * bow - .068 * t ** 9);
           points.push(r * cos(arc) - span * sin(arc), r * sin(arc) + span * cos(arc), z);
           uv.push(u / U, t);
           if (!loose) {
@@ -455,7 +455,7 @@ export function createModel() {
   const random = () => ((seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296);
   const silk = new THREE.MeshStandardMaterial({
     map: paint(256, 256, fibres), vertexColors: true, side: THREE.DoubleSide,
-    roughness: .65, emissive: 0x390417, envMapIntensity: .56,
+    roughness: .76, emissive: 0x360416, envMapIntensity: .39,
   });
   // The perfume sits in a diagonal bank of blooms. Anchor each by its
   // throat, burying the guards behind the glass and tilting the last one up.

@@ -2251,7 +2251,8 @@ function startPreview(stage) {
     if (CAMPAIGNS[adKind]) {
       offset.lerp(gaze, paused ? 0 : 1 - Math.exp(-step * 5));
       camera.position.set(0, 1.7, 26);
-      look.set(-offset.x * .45, CUP.center + .22 + offset.y * .42, 0);
+      const focusY = adKind === 'runway' ? -1.72 : .22;
+      look.set(-offset.x * .45, CUP.center + focusY + offset.y * .42, 0);
     } else {
       camera.position.set(-1.8 + Math.sin(t * 0.37) * 0.8, 1.7, 21 + Math.cos(t * 0.3) * 3);
       look.set(0, CUP.center - 1.5, 0);

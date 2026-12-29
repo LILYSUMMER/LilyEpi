@@ -141,7 +141,8 @@ export function buildCampaign(kind, {camera, studio, height = 0, grow, physical,
       const elevation = height - eye.y;
       const distance = Math.hypot(horizontal, elevation);
       const span = 2 * distance * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
-      const heightLimit = grow && camera.aspect > 1 ? .265 : kind === 'tide' ? .298 : .32;
+      const heightLimit = kind === 'runway' ? (grow ? .217 : .268)
+        : grow && camera.aspect > 1 ? .265 : kind === 'tide' ? .273 : .32;
       const fit = span * Math.min(camera.aspect * (grow ? .815 : .88) / shot.width, heightLimit);
       // Never bill-board toward the viewer as they move past a GPS anchor.
       if (!bearing) bearing = [Math.atan2(elevation, horizontal), Math.atan2(eye.x, eye.z)];

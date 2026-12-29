@@ -569,7 +569,7 @@ function couture(carpet, mat) {
     const walk = smooth(beat, 0, 2.25) - smooth(beat, 3.38, 5.65);
     const turn = smooth(beat, 2.62, 3.38);
     const stride = sin(10 * t) * sin(PI * walk);
-    const d = .456 * walk;
+    const d = .407 * walk;
     figure.position.copy(drape(.024 * stride, .004 + .006 * abs(stride), d));
     figure.scale.setScalar((.205 + .324 * smooth(d, .042, .305)) * smooth(walk, 0, .09));
     figure.rotation.set(0, PI * turn + .19 * stride + .33 * walk ** 7, .027 * stride);
@@ -600,7 +600,7 @@ function catwalk(group, mat) {
   }
   satin.grid(24, 1, (s, t) => satin.point(vec(s * 2 - 1, -.018 * t, 1), .51), true);
   const fabric = new THREE.MeshPhysicalMaterial({
-    color: 0xca071c, roughness: .54, sheen: .45, sheenColor: 0xff5357,
+    color: 0xb7071b, roughness: .68, sheen: .28, sheenColor: 0xff5357,
     sheenRoughness: .48, vertexColors: true, side: THREE.DoubleSide,
   });
   const braid = new THREE.MeshStandardMaterial({
@@ -638,13 +638,13 @@ function catwalk(group, mat) {
       const p = vec();
       drape = (u, h, d) => {
         const a = bend * Math.max(0, d - fold) / .158;
-        const arc = bend < .00001 ? 0 : 2.46 * .158 / bend;
-        const z = .104 + d * 2.46 + arc * (sin(a) - a);
-        const path = (z - .104) / 2.46;
+        const arc = bend < .00001 ? 0 : 2.2 * .158 / bend;
+        const z = .104 + d * 2.2 + arc * (sin(a) - a);
+        const path = (z - .104) / 2.2;
         const width = .181 + .515 * d ** 1.18;
         const x = u * width + .028 * sin(2 * PI * d) * smooth(d, 0, .36);
         const y = -.466 - .536 * smooth(path, .126, .497) + arc * (1 - cos(a));
-        const fluting = .017 * sin(11 * u + 4 * d) + .029 * u ** 4 + .013 * cos(16 * d - 2 * u);
+        const fluting = .008 * sin(11 * u + 4 * d) + .012 * u ** 4 + .006 * cos(16 * d - 2 * u);
         const offset = h + fluting * smooth(d, 0, .20);
         return p.set(x, y + offset * cos(a), z - offset * sin(a));
       };

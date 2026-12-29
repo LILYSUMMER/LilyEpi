@@ -400,7 +400,7 @@ function sodaGlass(sheet = false) {
         float density = vColor.r;
         float bead = vColor.g;
         float water = vColor.b;
-        diffuseColor.rgb = mix(vec3(1.,.56,.055), vec3(.86,.115,.001), density);
+        diffuseColor.rgb = mix(vec3(1.,.39,.017), vec3(.82,.081,.001), density);
         diffuseColor.rgb *= 1. - .93 * water;
       `)
       .replace('#include <opaque_fragment>', `
@@ -411,11 +411,11 @@ function sodaGlass(sheet = false) {
         float caustic = smoothstep(.63, .99, -ray.y) * (.6 + .4 * bead);
         float sparkle = smoothstep(.92, .997, dot(ray, vec3(-.52,.72,.46)));
         vec3 glints = reflectedLight.directSpecular + reflectedLight.indirectSpecular;
-        outgoingLight = .67 * outgoingLight + glints * (1.8 + 3. * rim);
-        outgoingLight += diffuseColor.rgb * (.26 + .32 * bead);
-        outgoingLight += vec3(1.,.78,.34) * (caustic + .25 * bead + .45 * rim) * (1. - water);
-        outgoingLight += vec3(1.,.97,.87) * (sparkle * 2. + rim * rim + water * caustic);
-        diffuseColor.a = min(.99, .28 + .45 * density + .14 * bead + .36 * rim
+        outgoingLight = .42 * outgoingLight + glints * (1.22 + 1.8 * rim);
+        outgoingLight += diffuseColor.rgb * (.25 + .21 * bead);
+        outgoingLight += vec3(1.,.54,.14) * (caustic + .19 * bead + .31 * rim) * (1. - water);
+        outgoingLight += vec3(1.,.97,.87) * (sparkle * 2. + .67 * rim * rim + water * caustic);
+        diffuseColor.a = min(.99, .38 + .45 * density + .14 * bead + .36 * rim
           + .48 * sparkle + .29 * caustic + max(glints.r,glints.b));
         #include <opaque_fragment>
       `);
@@ -538,6 +538,7 @@ function splash(parent, rand) {
   const centerPoint = new THREE.Vector3(), point = new THREE.Vector3();
   function update(t) {
     wave.visible = t > 1;
+    if (!wave.visible) return;
     pose(wave, t);
     for (let i = 0; i < columns; i++) column(t, i);
     for (const { k, center, scale } of apertures) {
@@ -575,6 +576,8 @@ function soda(parent, rand) {
   }
   return t => {
     sheet.update(t);
+    drops.visible = mist.visible = t > .98;
+    if (!drops.visible) return;
     const blast = 1 - ease(t, 1.13, 2.42);
     const surge = pulse(t - .21);
     for (const { mesh, i, clear, phase, angle, speed, radius, reach, height, tip } of specs) {
@@ -605,7 +608,6 @@ function soda(parent, rand) {
       mesh.setMatrixAt(i, bead.matrix);
     }
     drops.instanceMatrix.needsUpdate = mist.instanceMatrix.needsUpdate = true;
-    drops.visible = mist.visible = t > .98;
   };
 }
 

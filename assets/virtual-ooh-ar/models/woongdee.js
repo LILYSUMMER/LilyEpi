@@ -462,8 +462,9 @@ function rainTrick(parent, hero, arm, random) {
     arm.updateMatrix();
     palm.set(0,.506,0).applyMatrix4(arm.matrix).applyMatrix4(hero.matrix);
     globe.position.set(palm.x - .094, -.88 + lift*(palm.y + 1.22), palm.z);
-    globe.position.x -= .25 * throwUp;
-    globe.position.y += .94 * throwUp + .022 * sin(phase*5);
+    globe.position.x += (-.91-globe.position.x) * throwUp;
+    globe.position.y += (.89-globe.position.y) * throwUp + .022 * sin(phase*5);
+    globe.position.z += (.87-globe.position.z) * throwUp;
     globe.visible = lift > 0 && pop < 1;
     globe.scale.setScalar(.245 * lift * (1 - pop) * (1 + .04*sin(phase*6)));
     shower.visible = phase > 3.3 && phase < 4.98;
@@ -471,7 +472,7 @@ function rainTrick(parent, hero, arm, random) {
     samples.forEach(({angle, speed, size, depth}, i) => {
       const age = clamp((phase - 3.3)/(1.06 + .54*speed), 0, 1);
       const radius = .19 + speed*age;
-      drop.position.set(-.98+radius*cos(angle), .89+radius*sin(angle)+.54*age-2.26*age*age,
+      drop.position.set(-.91+radius*cos(angle), .89+radius*sin(angle)+.54*age-2.26*age*age,
         .87+depth*age*1.73);
       drop.scale.setScalar(size * sin(PI*age)**.65);
       drop.updateMatrix();
