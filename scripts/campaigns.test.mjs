@@ -35,13 +35,33 @@ for (const lang of ['ko', 'en']) {
   const home = lang === 'en' ? '/' : '/ko/';
   const page = `${prefix}campaigns.html`;
   const viewer = `${prefix}virtual-ooh-ar.html`;
-  test(`${lang}: the film, stills and AI streets work without loading WebGL on home`, () => {
-    const {film, visuals, nav} = JSON.parse(read(`content/${lang}.json`));
+  test(`${lang}: the mixed portfolio and AI streets work without loading WebGL on home`, () => {
+    const {film, selection, visuals, nav} = JSON.parse(read(`content/${lang}.json`));
     const index = read(`${home.slice(1)}index.html`);
     assert.doesNotMatch(index, /three\.module\.js|campaigns\/stage\.js|<iframe[^>]+src=/);
     assert.match(index, /data-watch href="https:\/\/youtu\.be\/29B5qxngLf8"/);
     assert.match(index, /<dialog class="screening"/);
-    assert.equal((index.match(/data-art="still"/g) || []).length, 4);
+    const pieces = [...index.matchAll(/data-piece="([^"]+)"/g)].map(match => match[1]);
+    assert.deepEqual(pieces, selection.items.map(({id}) => id));
+    assert.equal(pieces.filter(id => id === 'short').length, 1);
+    assert.equal(new Set(selection.items.slice(0,3).map(item => item.group)).size, 3);
+    assert.deepEqual(selection.items.filter(item => item.clip).map(item => item.id), ['drawing','hotel']);
+    assert.equal((index.match(/<video muted loop playsinline preload="none"/g) || []).length, 2);
+    for (const item of selection.items) {
+      assert.ok(item.group in selection.filters);
+      assert.ok(index.includes(`<h2>${item.title}</h2>`));
+      if (item.id === 'short') continue;
+      const src = `/assets/selected/${item.id}`;
+      assert.ok(index.includes(`src="${src}.webp"`));
+      assert.equal(readFileSync(`.${src}.webp`).toString('ascii',8,12),'WEBP');
+      if (!item.clip) continue;
+      assert.ok(index.includes(`href="${src}.mp4"`));
+      const clip = readFileSync(`.${src}.mp4`);
+      assert.equal(clip.toString('ascii',4,8),'ftyp');
+      assert.ok(clip.includes('avc1') && clip.includes('moov') && clip.indexOf('moov') < clip.indexOf('mdat'));
+      assert.ok(clip.length < 5_000_000);
+    }
+    assert.equal((index.match(/data-art="still"/g) || []).length, 5);
     assert.equal((index.match(/data-art="city"/g) || []).length, 5);
     assert.deepEqual(visuals.scenes.map(({id}) => id).sort(), [...ids].sort());
     for (const {href} of nav) assert.ok(index.includes(`id="${href.slice(1)}"`));
@@ -50,7 +70,7 @@ for (const lang of ['ko', 'en']) {
       assert.ok(readFileSync('assets/films/' + file).length > 0);
     }
     assert.ok(readFileSync('assets/films/woongdee-poster.webp').length > 0);
-    assert.ok(index.includes('property="og:image" content="https://epispace.kr/assets/films/woongdee-still-03.jpg"'));
+    assert.ok(index.includes('property="og:image" content="https://epispace.kr/assets/selected/drawing.webp"'));
     assert.ok(read(page.slice(1)).includes('property="og:image" content="https://epispace.kr/assets/campaigns/tide.webp"'));
   });
   test(`${lang}: every concept has artwork, brief, localized camera handoff and contact`, () => {

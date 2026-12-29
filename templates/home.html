@@ -150,43 +150,21 @@
         <!-- campaign:end -->
 
         <!-- home:start -->
-        <section id="film" class="feature" aria-label="{{film.type}}">
-            <div class="frames">{{{framesHtml}}}</div>
-            <div class="film-copy">
-                <p class="kicker">{{film.type}} <span>/</span> 2026</p>
-                <h1>WOONGDEE <em>Still Here, Unreflected</em></h1>
-                <a class="watch" data-watch href="https://youtu.be/{{film.video}}">
-                    <svg aria-hidden="true" viewBox="0 0 48 48"><circle cx="24" cy="24" r="23" fill="none" stroke="currentColor"/><path fill="currentColor" d="M20 16v16l12-8Z"/></svg>
-                    {{film.watch}} <span>04:20</span>
-                </a>
-            </div>
-            <div class="filmstrip">
-                <div class="strip-label">
-                    <span>{{film.stills}}</span>
-                    <span aria-live="polite" data-count>01 / {{frameCount}}</span>
-                </div>
-                <div class="strip-controls">{{{stripHtml}}}
-                    <button type="button" data-expand-still hidden aria-label="{{film.expand}}">
-                        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></svg>
+        <section id="film" class="selection" aria-labelledby="selection-title">
+            <div class="selection-head">
+                <h1 id="selection-title">{{selection.title}}<sup>{{workCount}}</sup></h1>
+                <div class="view-controls" hidden>
+                    <div role="group" aria-label="{{selection.filter}}">{{{filtersHtml}}}</div>
+                    <button type="button" data-motion data-play="{{selection.play}}" data-pause="{{selection.pause}}" aria-label="{{selection.pause}}">
+                        <svg viewBox="0 0 20 20" width="18" height="18" fill="currentColor" aria-hidden="true">
+                            <path class="pause-icon" d="M5 4h3v12H5zM12 4h3v12h-3z"/>
+                            <path class="play-icon" d="M5 3v14l12-7z"/>
+                        </svg>
                     </button>
                 </div>
             </div>
-            <a class="scroll-cue" href="#story" aria-label="{{film.about}}">
-                <svg width="20" height="32" viewBox="0 0 20 32" fill="none" stroke="currentColor" aria-hidden="true"><path d="M10 2v27M2 21l8 8 8-8"/></svg>
-            </a>
-        </section>
-
-        <section id="story" class="story wrap" aria-labelledby="story-title">
-            <a href="/assets/films/woongdee-poster.webp" data-art="poster">
-                <img loading="lazy" src="/assets/films/woongdee-poster.webp" width="1280" height="1920" alt="{{film.poster}}">
-            </a>
-            <div>
-                <p class="kicker">{{film.credit}}</p>
-                <h2 id="story-title">{{film.line}}</h2>
-                <p class="lede">{{film.story}}</p>
-                <p class="festivals">{{film.selected}}<br>ANIMA-KECH &nbsp; / &nbsp; The AI in Anime &nbsp; / &nbsp; Video Hackers</p>
-                <a class="text-link" href="/lookdown/">{{film.meet}} ↗</a>
-            </div>
+            <div class="selection-grid">{{{worksHtml}}}</div>
+            <p class="byline">{{selection.credit}}</p>
         </section>
 
         <section class="visuals wrap" id="visuals" aria-labelledby="visual-title">
@@ -197,13 +175,24 @@
         </section>
         <dialog class="screening" aria-label="{{film.viewer}}">
             <form method="dialog"><button aria-label="{{film.close}}" autofocus>×</button></form>
-            <div class="player" hidden>
-                <iframe title="WOONGDEE: Still Here, Unreflected" allow="autoplay; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-                <a href="https://youtu.be/{{film.video}}" target="_blank" rel="noopener">{{film.youtube}} ↗</a>
-            </div>
-            <figure hidden>
-                <img alt="">
-                <figcaption aria-live="polite"></figcaption>
+            <figure>
+                <div class="viewer-media">
+                    <img alt="">
+                    <video hidden muted loop playsinline controls></video>
+                    <iframe hidden title="WOONGDEE: Still Here, Unreflected" allow="autoplay; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                </div>
+                <figcaption aria-live="polite">
+                    <strong></strong>
+                    <span></span>
+                    <a data-fallback hidden>{{selection.open}} ↗</a>
+                </figcaption>
+                <div class="film-extras" hidden>
+                    <div class="film-frames" role="group" aria-label="{{film.stills}}">{{{stripHtml}}}</div>
+                    <a data-watch href="https://youtu.be/{{film.video}}">{{film.watch}} · 04:20</a>
+                    <a href="https://youtu.be/{{film.video}}" target="_blank" rel="noopener">{{film.youtube}} ↗</a>
+                    <a href="/lookdown/">{{film.meet}} ↗</a>
+                    <a href="/rain-portal-ar.html">Beneath the Rain ↗</a>
+                </div>
                 <button type="button" data-step="-1" aria-label="{{film.prev}}">‹</button>
                 <button type="button" data-step="1" aria-label="{{film.next}}">›</button>
             </figure>

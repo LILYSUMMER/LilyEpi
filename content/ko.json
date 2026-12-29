@@ -9,9 +9,9 @@
   "emailMailto": "mailto:contact@epispace.kr",
   "meta": {
     "title": "에피스페이스 — AI 영화와 인터랙티브 스튜디오",
-    "description": "제주와 밴쿠버를 잇는 에피스페이스. AI 단편영화 웅디부터 가상옥외광고와 WebAR까지, 스크린과 실제 공간을 오가는 작업을 소개합니다.",
-    "ogImage": "/assets/films/woongdee-still-03.jpg",
-    "ogImageAlt": "빨간 풍선과 오래된 가방을 지키는 웅디"
+    "description": "AI 영화, 드로잉, 혼합현실 전시와 WebAR. 제주와 밴쿠버를 잇는 에피스페이스와 윤수련의 작품을 만나보세요.",
+    "ogImage": "/assets/selected/drawing.webp",
+    "ogImageAlt": "AI 영화 내그림네그림의 한 장면"
   },
   "header": {
     "logo": "Epispace",
@@ -22,11 +22,11 @@
   "nav": [
     {
       "href": "#film",
-      "label": "영화"
+      "label": "작품"
     },
     {
       "href": "#visuals",
-      "label": "AI 비주얼"
+      "label": "가상옥외광고"
     },
     {
       "href": "#work",
@@ -52,20 +52,8 @@
     }
   ],
   "workHeading": "거리에서 만나는 작품",
-  "workLead": "미술관과 축제, 비 온 뒤의 골목을 무대로 한 인터랙티브 작업입니다.",
+  "workLead": "제주의 미술관과 축제 현장에서 휴대폰으로 만나는 작업입니다.",
   "work": [
-    {
-      "href": "/rain-portal-ar.html",
-      "tag": "AR · 장면",
-      "title": "Beneath the Rain",
-      "body": "비 오는 장면을 카메라 위에 엽니다.",
-      "image": "/assets/home/rain.webp",
-      "alt": "웅덩이 속 빛나는 캐릭터 웅디",
-      "frame": "frame-work",
-      "fit": "cover",
-      "ratioNote": "",
-      "swatch": ""
-    },
     {
       "href": "/cherry-blossom-ar.html",
       "tag": "축제 · 포토존",
@@ -91,18 +79,6 @@
       "swatch": ""
     },
     {
-      "href": "/lookdown/",
-      "tag": "캐릭터 · IP",
-      "title": "LOOK DOWN",
-      "body": "바닥을 비추면 웅덩이에서 웅디가 올라옵니다.",
-      "image": "/assets/news/lookdown.jpg",
-      "alt": "실제 바닥 웅덩이 안의 웅디",
-      "frame": "frame-work",
-      "fit": "cover",
-      "ratioNote": "",
-      "swatch": ""
-    },
-    {
       "href": "/lee.html",
       "tag": "AR · 서귀포",
       "title": "서귀포의 환상",
@@ -122,34 +98,19 @@
       "idx": "01",
       "title": "AI 영화와 이미지",
       "body": "한 장면의 색과 구도에서 출발해 캐릭터를 만들고, 이야기가 있는 단편과 브랜드 필름으로 연출합니다.",
-      "from": "단편영화 · 브랜드 필름 · 화보",
-      "image": "/assets/films/woongdee-still-01.jpg",
-      "alt": "비에 젖은 횡단보도에 멈춰 선 사람",
-      "frame": "frame-firm",
-      "fit": "cover",
-      "ratioNote": "16:9"
+      "from": "단편영화 · 브랜드 필름 · 화보"
     },
     {
       "idx": "02",
       "title": "가상옥외광고와 WebAR",
       "body": "거리의 원근과 빛에 맞춰 제품이 등장하는 장면을 설계합니다. 관객은 QR이나 NFC로 카메라를 열어 자신의 공간에 직접 배치해 볼 수 있습니다.",
-      "from": "제품 출시 · 팝업 · 축제",
-      "image": "/assets/campaigns/woongdee-street.webp",
-      "alt": "비가 그친 밴쿠버 골목의 가로등",
-      "frame": "frame-firm",
-      "fit": "cover",
-      "ratioNote": "16:9"
+      "from": "제품 출시 · 팝업 · 축제"
     },
     {
       "idx": "03",
-      "title": "오리지널 캐릭터",
-      "body": "웅디의 물웅덩이처럼 캐릭터가 사는 세계를 함께 만듭니다. 스크린에서 만난 캐릭터가 실제 장소에서 관객에게 반응합니다.",
-      "from": "WOONGDEE · LOOK DOWN",
-      "image": "/assets/films/woongdee-still-02.jpg",
-      "alt": "휴대폰 너머로 웅디를 만나는 순간",
-      "frame": "frame-firm",
-      "fit": "cover",
-      "ratioNote": "1:1"
+      "title": "전시와 공간 연출",
+      "body": "실제 조각에 손을 대면 거울 속 얼굴에 물결이 번집니다. 관객의 몸짓이 작품을 바꾸는 전시를 만듭니다.",
+      "from": "혼합현실 · 미디어 설치 · 관객 참여"
     }
   ],
   "offerHeading": "협업 유형",
@@ -301,22 +262,15 @@
   "creator": "윤수련 포트폴리오",
   "film": {
     "video": "29B5qxngLf8",
-    "type": "AI 애니메이션 단편",
     "watch": "영화 보기",
     "stills": "영화 스틸",
-    "expand": "스틸 크게 보기",
-    "about": "영화 소개",
     "poster": "웅디가 빨간 풍선을 돌려주는 영화 포스터",
-    "credit": "오리지널 IP  /  연출 윤수련",
-    "line": "비가 그치면, 잃어버린 것들은 어디로 갈까?",
-    "story": "물웅덩이 아래에서 웅디는 사람들이 잊고 간 물건을 지킨다. 어느 날, 아이가 놓친 빨간 풍선 하나가 수면 위로 떠오른다.",
-    "selected": "영화제 공식 선정",
     "meet": "WebAR로 웅디 만나기",
     "viewer": "작품 감상",
     "close": "닫기",
     "youtube": "YouTube에서 보기",
-    "prev": "이전 이미지",
-    "next": "다음 이미지",
+    "prev": "이전 작품",
+    "next": "다음 작품",
     "frames": [
       {
         "file": "woongdee-still-03.jpg",
@@ -361,6 +315,85 @@
       {
         "id": "woongdee",
         "alt": "비가 그친 밴쿠버 골목의 가로등"
+      }
+    ]
+  },
+  "selection": {
+    "title": "주요 작품",
+    "credit": "에피스페이스와 윤수련의 개인·협업 작업",
+    "filter": "작품 분류",
+    "filters": {
+      "all": "전체",
+      "film": "영화",
+      "image": "이미지",
+      "space": "전시"
+    },
+    "pause": "영상 미리보기 정지",
+    "play": "영상 미리보기 재생",
+    "open": "영상 파일 열기",
+    "items": [
+      {
+        "id": "drawing",
+        "title": "내그림네그림",
+        "group": "film",
+        "clip": true,
+        "tag": "AI 영화 · 발췌",
+        "alt": "AI 영화 내그림네그림의 한 장면",
+        "caption": "AI 영화에서 발췌한 무음 영상"
+      },
+      {
+        "id": "flora",
+        "title": "꽃과 향",
+        "group": "image",
+        "clip": false,
+        "tag": "그래픽",
+        "alt": "검은 바탕에 향수병의 자리를 비워 둔 꽃과 잎",
+        "caption": "꽃과 잎 사이의 여백으로 드러나는 향수병의 윤곽."
+      },
+      {
+        "id": "mirror",
+        "title": "Find your wave",
+        "group": "space",
+        "clip": false,
+        "tag": "혼합현실 개인전 · 2023",
+        "alt": "푸른 영상과 흰 조각이 있는 전시 전경",
+        "caption": "윤수련 개인전 · 2023 — 디지털 거울과 얼굴 조각을 한 공간에 놓은 혼합현실 설치."
+      },
+      {
+        "id": "hotel",
+        "title": "Hotel Meta",
+        "group": "space",
+        "clip": true,
+        "tag": "VR 전시 · 2022",
+        "alt": "호텔 메타 전시 영상",
+        "caption": "2022 · 4인 협업 — 윤수련: 총괄 기획, 3D 모델링, 가상 환경 구성."
+      },
+      {
+        "id": "glass",
+        "title": "유리 파편",
+        "group": "image",
+        "clip": false,
+        "tag": "영상 스틸 · 2018",
+        "alt": "빛을 받는 투명한 유리 파편",
+        "caption": "2018년 개인전 자료에서 고른 영상 스틸."
+      },
+      {
+        "id": "grass",
+        "title": "잡초",
+        "group": "image",
+        "clip": false,
+        "tag": "드로잉",
+        "alt": "검정과 연두색 선으로 그린 풀 한 포기",
+        "caption": "검정과 연두색 선으로 그린 잡초 한 포기."
+      },
+      {
+        "id": "short",
+        "title": "WOONGDEE",
+        "group": "film",
+        "clip": false,
+        "tag": "AI 애니메이션 · 2026",
+        "alt": "빨간 풍선과 오래된 가방을 지키는 웅디",
+        "caption": "Still Here, Unreflected · 윤수련 연출 — 물웅덩이 아래에서 웅디는 사람들이 잊고 간 물건을 지킨다."
       }
     ]
   }

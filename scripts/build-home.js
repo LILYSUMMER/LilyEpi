@@ -66,14 +66,28 @@ function media(item, eager, extraClass) {
 }
 
 function studio(data) {
-  const {film, showcase} = data;
-  const frames = film.frames.map(({file, alt}) => ({
-    src: '/assets/films/' + escapeHtml(file), alt: escapeHtml(alt),
-  }));
-  const framesHtml = frames.map(({src, alt}, i) =>
-    `<img src="${src}" alt="${alt}" width="1920" height="1080" ${i ? 'aria-hidden="true" fetchpriority="low"' : 'fetchpriority="high"'}>`).join('\n');
-  const stripHtml = frames.map(({src, alt}, i) =>
-    `<a href="${src}" data-art="still" aria-current="${!i}"><img src="${src}" alt="${alt}" ${i ? 'fetchpriority="low"' : ''}></a>`).join('\n');
+  const {film, showcase, selection} = data;
+  const filtersHtml = Object.entries(selection.filters).map(([key, label]) =>
+    `<button type="button" data-filter="${key}" aria-pressed="${key === 'all'}">${escapeHtml(label)}</button>`).join('\n');
+  const worksHtml = selection.items.map(({id, title, tag, alt, group, clip, caption}, i) => {
+    const src = id === 'short' ? `/assets/films/${film.frames[0].file}` : `/assets/selected/${id}.webp`;
+    const href = clip ? `/assets/selected/${id}.mp4` : id === 'short' ? `https://youtu.be/${film.video}` : src;
+    const icon = clip || id === 'short' ? '<path fill="currentColor" d="M7 4v12l10-6z"/>' :
+      '<path fill="none" stroke="currentColor" stroke-width="1.4" d="M4 16 16 4M5 4h11v11"/>';
+    return `<a class="piece" data-piece="${id}" data-group="${group}" data-caption="${escapeHtml(caption)}" href="${href}">
+      <div class="piece-art">
+        <img src="${src}" alt="${escapeHtml(alt)}"${i === 0 ? ' fetchpriority="high"' : ''}>
+        ${clip ? '<video muted loop playsinline preload="none" aria-hidden="true"></video>' : ''}
+      </div>
+      <div class="piece-label">
+        <h2>${escapeHtml(title)}</h2>
+        <span>${escapeHtml(tag)}</span>
+        <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true">${icon}</svg>
+      </div>
+    </a>`;
+  }).join('\n');
+  const stripHtml = [...film.frames, {file: 'woongdee-poster.webp', alt: film.poster}].map(({file, alt}) =>
+    `<button type="button" data-art="still"><img loading="lazy" src="/assets/films/${escapeHtml(file)}" alt="${escapeHtml(alt)}"></button>`).join('\n');
   const citiesHtml = data.visuals.scenes.map(({id, alt}, i) => {
     const {name, location} = showcase.items.find(item => item.id === id);
     const street = `/assets/campaigns/${id}-street.webp`;
@@ -87,7 +101,7 @@ function studio(data) {
       <a class="ar-link" href="${showcase.ar}?campaign=${id}">${escapeHtml(showcase.try)} ↗</a>
     </article>`;
   }).join('\n');
-  return {framesHtml, stripHtml, frameCount: String(frames.length).padStart(2, '0'), citiesHtml};
+  return {worksHtml, filtersHtml, stripHtml, workCount: String(selection.items.length).padStart(2, '0'), citiesHtml};
 }
 
 function showcase(data) {
@@ -186,7 +200,6 @@ function prepare(data, detail) {
     <p>${escapeHtml(item.body)}</p>
     <p class="firm-from">${escapeHtml(item.from)}</p>
   </div>
-  ${media(item, false)}
 </article>`).join('\n');
   view.bundlesHtml = data.bundles.map((item) => `
 <article class="bundle ${escapeHtml(item.className)}" id="${escapeHtml(item.id)}">
