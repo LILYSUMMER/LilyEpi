@@ -106,7 +106,13 @@ function showWork(index) {
     video.setAttribute('aria-label', still.alt);
     fallback.href = video.src = link.dataset.play || link.href;
     video.play().catch(error => {
-      if (error.name !== 'AbortError' && !video.hidden) fallback.hidden = false;
+      if (error.name === 'AbortError' || video.hidden) return;
+      if (error.name === 'NotAllowedError' && !video.muted) {
+        video.muted = true;
+        video.play().catch(() => { if (!video.hidden) fallback.hidden = false; });
+        return;
+      }
+      fallback.hidden = false;
     });
   }
 }
