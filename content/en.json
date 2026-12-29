@@ -241,6 +241,10 @@
     "pause": "Pause motion",
     "play": "Play motion",
     "replay": "Replay from the start",
+    "cinema": "Expand scene",
+    "close": "Close expanded scene",
+    "previous": "Previous campaign",
+    "next": "Next campaign",
     "before": "Street only",
     "after": "Show ad",
     "heading": "Five ways to transform a street.",
@@ -260,7 +264,7 @@
         "category": "Ocean festival",
         "alt": "A luminous whale swimming through Vancouver",
         "hook": "An ocean overhead.",
-        "idea": "A distant light between Vancouver’s towers grows into a humpback. It banks just above the audience, a current of light racing along its flank and a trail of spray announcing the opening of the ocean festival.",
+        "idea": "Blue ripples climb Vancouver’s glass towers. A humpback banks through shoals of silver fish, trailing ribbons of light from its fins to open the ocean festival.",
         "action": "Put a QR code on street posters. Let visitors spot the whale in AR, then tap it to find the next screening.",
         "metric": "QR visits by poster, AR display rate and programme opens"
       },
@@ -293,7 +297,7 @@
         "category": "Fashion collection",
         "alt": "A red leather bag with a gold zipper above a Milan avenue",
         "hook": "Unzip the runway.",
-        "idea": "A glint of gold travels down the zipper of an immense red bag. As it reaches the last tooth, a carpet unrolls toward the viewer and the runway lights switch on.",
+        "idea": "The pocket of an immense red bag unzips in a Milan square. A carpet rolls out, the footlights come on and a gold mannequin steps out in the first look of the collection.",
         "action": "A shop-window QR invites passersby to film their own runway walk. Tapping the bag could show local stock in that colour and offer an in-store fitting.",
         "metric": "Scans by window, scene replays and completed fitting bookings"
       },
@@ -304,7 +308,7 @@
         "category": "Character IP",
         "alt": "Woongdee peeks out of a rain puddle",
         "hook": "A rainy-day hello.",
-        "idea": "A ripple breaks the surface of a puddle. Woongdee springs up, tips its head in curiosity and greets the viewer with a wink and a wave. That’s the cue to wave back for a photo.",
+        "idea": "A ripple breaks the surface of a puddle. Woongdee springs up and balances a rainbow bubble on one paw. When it bursts, Woongdee winks and waves. That’s the cue to wave back for a photo.",
         "action": "Hide different poses along a rainy-day walk. Scan a QR to meet Woongdee at each stop and collect a limited-edition postcard at the last one.",
         "metric": "Starts by stop, second-stop visits and postcards redeemed"
       }

@@ -30,14 +30,14 @@ export function createHero(canvas) {
     campaign.show(0);
     canvas.style.backgroundImage = `url("${street.src}")`;
     const whale = id === 'tide';
-    return function draw(time, compare, x, y) {
+    return function draw(time, compare, x, y, expanded) {
       const {width: w, height: h} = canvas;
       if (!w || !h) return;
       renderer.setViewport(0, 0, w, h);
       const narrow = w < h * 1.1;
       const catwalk = id === 'runway';
-      const cx = narrow ? .5 : whale ? .53 : .665;
-      const cy = narrow ? (whale ? .393 : catwalk ? .345 : .368)
+      const cx = narrow || expanded ? .5 : whale ? .53 : .665;
+      const cy = expanded ? (catwalk ? .406 : .49) : narrow ? (whale ? .393 : catwalk ? .345 : .368)
         : (whale ? .413 : catwalk ? .397 : .425);
       // Ease out of the detail shot to the full composition. Keep the
       // camera in WebAR entirely in the visitor's hands.
@@ -45,14 +45,14 @@ export function createHero(canvas) {
       const dolly = whale ? 1 : 1 + reveal * (id === 'bloom' ? .26 : .135);
       // Shift the lens rather than skew the model towards an off-axis camera.
       camera.setViewOffset(w, h, w * (.5 - cx - x * .013), h * (.5 - cy - y * .01), w, h);
-      const scale = narrow ? (whale ? Math.min(1.11, .52 / camera.aspect + .19)
+      const scale = expanded ? (catwalk ? .91 : 1) : narrow ? (whale ? Math.min(1.11, .52 / camera.aspect + .19)
         : Math.min(.91, .45 / camera.aspect + .16))
         : whale ? .79 : catwalk ? .815 : id === 'woongdee' ? .74 : .80;
       campaign.view(x * (whale || id === 'zest' || id === 'runway' ? .23 : .48), scale * dolly);
-      campaign.root.rotation.z = narrow && whale ? -.51 : 0;
+      campaign.root.rotation.z = narrow && whale ? (expanded ? -.67 : -.51) : 0;
       campaign.update(time, camera.position);
       campaign.root.visible = !compare;
-      const streetZoom = narrow && !whale ? (id === 'zest' ? 1.12 : 1.33) : 1;
+      const streetZoom = !expanded && narrow && !whale ? (id === 'zest' ? 1.12 : 1.33) : 1;
       const visible = Math.min(1, camera.aspect * 9 / (16 * streetZoom));
       const focalX = narrow ? (focus[id] - visible / 2) / (1 - visible) : .5;
       canvas.style.backgroundSize = streetZoom > 1 ? `auto ${streetZoom * 100}%` : 'cover';

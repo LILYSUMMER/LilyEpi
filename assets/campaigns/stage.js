@@ -8,6 +8,9 @@ const tabs = [...stage.querySelectorAll('[data-select]')];
 const ids = tabs.map(tab => tab.dataset.select);
 const compare = stage.querySelector('[data-compare]');
 const motion = stage.querySelector('[data-motion]');
+const cinema = stage.querySelector('.cinema');
+const scene = canvas.parentElement;
+const tools = stage.querySelector('.stage-tools');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const details = document.body.classList.contains('showcase');
 const handoff = new URLSearchParams(location.search).get('campaign');
@@ -28,7 +31,7 @@ function track(action, concept = active, source) {
 }
 
 function render() {
-  layers?.(time, streetOnly, shiftX, shiftY);
+  layers?.(time, streetOnly, shiftX, shiftY, cinema.open);
 }
 
 function tick(now) {
@@ -67,6 +70,7 @@ function select(id) {
   if (id === active) return;
   if (active || ids.includes(location.hash.slice(1))) contactSource = null;
   active = id;
+  cinema.querySelector('span').textContent = selected.getAttribute('aria-label');
   time = paused ? 6 : 0;
   streetOnly = false;
   layers = null;
@@ -112,6 +116,25 @@ function step(direction) {
   go(ids[(ids.indexOf(active) + direction + ids.length) % ids.length]);
 }
 
+// Move the live canvas instead of creating a second WebGL context. A modal
+// also keeps the experience available in browsers without Fullscreen API.
+const expand = stage.querySelector('[data-expand]');
+expand.addEventListener('click', () => {
+  cinema.append(scene, tools);
+  cinema.showModal();
+  if (!paused && !streetOnly) time = 0;
+  render();
+  track('expand');
+});
+cinema.querySelector('[data-close]').addEventListener('click', () => cinema.close());
+cinema.querySelector('[data-prev]').addEventListener('click', () => step(-1));
+cinema.querySelector('[data-next]').addEventListener('click', () => step(1));
+cinema.addEventListener('close', () => {
+  cinema.before(scene, tools);
+  expand.focus({preventScroll: true});
+  render();
+});
+
 function route() {
   const id = location.hash.slice(1);
   if (ids.includes(id)) select(id);
@@ -120,7 +143,7 @@ function route() {
 
 window.addEventListener('hashchange', route);
 window.addEventListener('keydown', event => {
-  if (!visible || event.altKey || event.ctrlKey || event.metaKey) return;
+  if ((!visible && !cinema.open) || event.altKey || event.ctrlKey || event.metaKey) return;
   if (event.key === 'ArrowRight') step(1);
   if (event.key === 'ArrowLeft') step(-1);
 });

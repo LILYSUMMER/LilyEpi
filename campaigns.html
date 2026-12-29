@@ -112,7 +112,16 @@
                         <path class="play-icon" d="M5 3v14l12-7z"/>
                     </svg>
                 </button>
+                <button type="button" data-expand aria-haspopup="dialog" aria-label="장면 크게 보기" title="장면 크게 보기">
+                    <svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg>
+                </button>
             </div>
+            <dialog class="cinema" aria-label="장면 크게 보기">
+                <button type="button" data-close aria-label="크게 보기 닫기" title="크게 보기 닫기" autofocus>×</button>
+                <button type="button" data-prev aria-label="이전 캠페인">‹</button>
+                <button type="button" data-next aria-label="다음 캠페인">›</button>
+                <span aria-live="polite"></span>
+            </dialog>
             <div class="stage-bottom">
                 <div class="stage-copy" aria-live="polite">
 
@@ -185,7 +194,7 @@
         <article data-scene="tide">
           <p class="section-label">해양 예술제 / 밴쿠버</p>
           <h2>High Tide · 해양 예술제</h2>
-          <dl><div><dt>연출</dt><dd>비가 그친 밴쿠버, 멀리서 다가오는 푸른 빛이 고래로 모습을 드러냅니다. 눈앞에서 몸을 트는 순간 옆구리를 타고 흐르는 빛과 꼬리의 물보라가 해양 예술제의 시작을 알립니다.</dd></div><div><dt>고객 참여</dt><dd>포스터의 QR을 찍으면 휴대폰 너머로 고래가 나타납니다. 고래를 터치해 오늘의 상영 장소와 시간을 확인하는 동선을 제안합니다.</dd></div><div><dt>측정 계획</dt><dd>포스터 위치별 QR 유입, 고래를 띄운 비율, 프로그램 열람</dd></div></dl>
+          <dl><div><dt>연출</dt><dd>비가 그친 밴쿠버, 유리 빌딩에 푸른 물결이 번집니다. 은빛 물고기 떼 사이로 혹등고래가 몸을 틀면 지느러미 끝에서 빛이 길게 흘러 해양 예술제의 시작을 알립니다.</dd></div><div><dt>고객 참여</dt><dd>포스터의 QR을 찍으면 휴대폰 너머로 고래가 나타납니다. 고래를 터치해 오늘의 상영 장소와 시간을 확인하는 동선을 제안합니다.</dd></div><div><dt>측정 계획</dt><dd>포스터 위치별 QR 유입, 고래를 띄운 비율, 프로그램 열람</dd></div></dl>
           <p class="brief-note">거리 배경은 AI 이미지, 주인공은 실시간 3D 모델입니다. 고객 참여와 지표는 집행 제안입니다. 일반 카메라에서는 탭한 방향에 배치하며, 지원 기기의 WebXR 모드에서는 실제 바닥을 찾아 놓을 수 있습니다.</p>
           <a class="cta" data-event="inquiry" data-source="brief" href="mailto:contact@epispace.kr?subject=High%20Tide%20%E2%80%94%20%EC%9D%B4%20%EC%BD%98%EC%85%89%ED%8A%B8%EB%A1%9C%20%EB%AC%B8%EC%9D%98">이 콘셉트로 문의 ↗</a>
         </article>
@@ -206,14 +215,14 @@
         <article data-scene="runway" hidden>
           <p class="section-label">패션 컬렉션 / 밀라노</p>
           <h2>FOLD · 패션 컬렉션</h2>
-          <dl><div><dt>연출</dt><dd>광장에 떠오른 붉은 가방의 지퍼를 따라 금빛이 흐릅니다. 지퍼가 끝에 닿는 순간 조명이 켜지며 관객 쪽으로 레드 카펫이 펼쳐집니다.</dd></div><div><dt>고객 참여</dt><dd>쇼윈도의 QR로 런웨이를 열고 그 위에서 나만의 룩을 촬영합니다. 가방을 누르면 해당 컬러의 재고와 매장 피팅 예약으로 연결하는 구성입니다.</dd></div><div><dt>측정 계획</dt><dd>쇼윈도별 QR 유입, 장면 재생 횟수, 피팅 예약 완료</dd></div></dl>
+          <dl><div><dt>연출</dt><dd>밀라노 광장에 놓인 붉은 가방의 지퍼가 열립니다. 주머니에서 레드 카펫이 펼쳐지고, 조명이 켜지면 금빛 마네킹이 첫 번째 드레스를 선보입니다.</dd></div><div><dt>고객 참여</dt><dd>쇼윈도의 QR로 런웨이를 열고 그 위에서 나만의 룩을 촬영합니다. 가방을 누르면 해당 컬러의 재고와 매장 피팅 예약으로 연결하는 구성입니다.</dd></div><div><dt>측정 계획</dt><dd>쇼윈도별 QR 유입, 장면 재생 횟수, 피팅 예약 완료</dd></div></dl>
           <p class="brief-note">거리 배경은 AI 이미지, 주인공은 실시간 3D 모델입니다. 고객 참여와 지표는 집행 제안입니다. 일반 카메라에서는 탭한 방향에 배치하며, 지원 기기의 WebXR 모드에서는 실제 바닥을 찾아 놓을 수 있습니다.</p>
           <a class="cta" data-event="inquiry" data-source="brief" href="mailto:contact@epispace.kr?subject=FOLD%20%E2%80%94%20%EC%9D%B4%20%EC%BD%98%EC%85%89%ED%8A%B8%EB%A1%9C%20%EB%AC%B8%EC%9D%98">이 콘셉트로 문의 ↗</a>
         </article>
         <article data-scene="woongdee" hidden>
           <p class="section-label">캐릭터 IP / 밴쿠버</p>
           <h2>WOONGDEE · 캐릭터 IP</h2>
-          <dl><div><dt>연출</dt><dd>젖은 골목에 작은 파문이 생깁니다. 물웅덩이에서 솟아오른 웅디가 고개를 갸웃하다 눈을 찡긋하고 손을 흔듭니다. 관객이 함께 인사를 건네는 순간이 포토 타임입니다.</dd></div><div><dt>고객 참여</dt><dd>비 오는 날 골목마다 다른 포즈의 웅디를 숨겨 둡니다. 방문객이 QR로 웅디를 모으면 마지막 장소에서 한정 엽서를 받는 산책 코스를 제안합니다.</dd></div><div><dt>측정 계획</dt><dd>장소별 체험 시작, 두 번째 장소 방문율, 엽서 교환 수</dd></div></dl>
+          <dl><div><dt>연출</dt><dd>젖은 골목에 작은 파문이 생깁니다. 물웅덩이에서 솟아오른 웅디가 손바닥 위에 무지갯빛 물방울을 띄웁니다. 방울이 터지고 웅디가 눈을 찡긋할 때 함께 손을 흔들어 보세요.</dd></div><div><dt>고객 참여</dt><dd>비 오는 날 골목마다 다른 포즈의 웅디를 숨겨 둡니다. 방문객이 QR로 웅디를 모으면 마지막 장소에서 한정 엽서를 받는 산책 코스를 제안합니다.</dd></div><div><dt>측정 계획</dt><dd>장소별 체험 시작, 두 번째 장소 방문율, 엽서 교환 수</dd></div></dl>
           <p class="brief-note">거리 배경은 AI 이미지, 주인공은 실시간 3D 모델입니다. 고객 참여와 지표는 집행 제안입니다. 일반 카메라에서는 탭한 방향에 배치하며, 지원 기기의 WebXR 모드에서는 실제 바닥을 찾아 놓을 수 있습니다.</p>
           <a class="cta" data-event="inquiry" data-source="brief" href="mailto:contact@epispace.kr?subject=WOONGDEE%20%E2%80%94%20%EC%9D%B4%20%EC%BD%98%EC%85%89%ED%8A%B8%EB%A1%9C%20%EB%AC%B8%EC%9D%98">이 콘셉트로 문의 ↗</a>
         </article></section>
