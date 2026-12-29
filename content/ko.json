@@ -274,7 +274,7 @@
     "frames": [
       {
         "file": "woongdee-still-03.jpg",
-        "alt": "웅디 영화의 한 장면"
+        "alt": "물웅덩이 위에서 휴대폰 속 웅디를 누르는 손"
       },
       {
         "file": "woongdee-still-01.jpg",
@@ -282,11 +282,19 @@
       },
       {
         "file": "woongdee-still-02.jpg",
-        "alt": "휴대폰 화면 속 웅디를 누르는 손"
+        "alt": "휴대폰 화면 속 웅디와 영화 제목이 있는 포스터"
       },
       {
         "file": "woongdee-still-04.jpg",
-        "alt": "웅디 영화의 다른 장면"
+        "alt": "노을 진 바닷가 바위에서 휴대폰으로 바다를 찍는 사람"
+      },
+      {
+        "file": "woongdee-still-07.jpg",
+        "alt": "버스 정류장에서 노란 우비를 입은 아이와 웅크린 어른, 빨간 풍선"
+      },
+      {
+        "file": "woongdee-still-08.jpg",
+        "alt": "노을이 비친 물웅덩이에 빨간 풍선이 떠 있는 장면"
       }
     ],
     "scenes": [
@@ -359,9 +367,9 @@
         "group": "visual",
         "clip": true,
         "play": true,
-        "tag": "AI 광고 · 31초",
+        "tag": "AI 스펙 광고 · 31초",
         "alt": "창가 대리석 위의 민트색 Softwake 쿨링 아이패치",
-        "caption": "Softwake cooling eye patches · 세로형 AI 광고. 목록에서는 무음으로 반복되고, 작품을 열면 소리와 함께 재생됩니다."
+        "caption": "Softwake cooling eye patches · AI로 만든 스펙 광고. 목록에서는 무음으로 반복되고, 작품을 열면 소리와 함께 재생됩니다."
       },
       {
         "id": "short",
@@ -370,7 +378,7 @@
         "clip": true,
         "play": false,
         "tag": "AI 애니메이션 · 2026",
-        "alt": "비 오는 횡단보도에서 웅덩이 앞에 선 초록 코트",
+        "alt": "비 오는 횡단보도에서 웅덩이 앞에 선 초록 코트, 물에는 그 사람과 거리가 비친다",
         "caption": "Still Here, Unreflected · 윤수련 연출 — 물웅덩이 아래에서 웅디는 사람들이 잊고 간 물건을 지킨다."
       }
     ]

@@ -197,6 +197,9 @@ function prepare(data, detail) {
     meta.ogImageAlt = data.film.frames.find(frame => frame.file === 'woongdee-still-01.jpg').alt;
     meta.width = 1600;
     meta.height = 900;
+  } else if (meta.ogImage.endsWith('softwake.webp')) {
+    meta.width = 788;
+    meta.height = 1400;
   }
   view.metaDescriptionJson = JSON.stringify(data.meta.description);
   view.navHtml = data.nav.map((item) => {

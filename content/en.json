@@ -274,7 +274,7 @@
     "frames": [
       {
         "file": "woongdee-still-03.jpg",
-        "alt": "A scene from the Woongdee film"
+        "alt": "Hands touching Woongdee on a phone held above a puddle"
       },
       {
         "file": "woongdee-still-01.jpg",
@@ -282,11 +282,19 @@
       },
       {
         "file": "woongdee-still-02.jpg",
-        "alt": "A hand touching Woongdee on a phone screen"
+        "alt": "Film poster of Woongdee on a phone screen"
       },
       {
         "file": "woongdee-still-04.jpg",
-        "alt": "Another scene from the Woongdee film"
+        "alt": "A person photographing the sea from rocks at sunset"
+      },
+      {
+        "file": "woongdee-still-07.jpg",
+        "alt": "An adult crouching beside a child in a yellow raincoat at a bus shelter, with a red balloon"
+      },
+      {
+        "file": "woongdee-still-08.jpg",
+        "alt": "A red balloon floating in a puddle that reflects the sunset"
       }
     ],
     "scenes": [
@@ -359,9 +367,9 @@
         "group": "visual",
         "clip": true,
         "play": true,
-        "tag": "AI commercial · 31s",
+        "tag": "AI spec ad · 31s",
         "alt": "Mint Softwake cooling eye patches on marble by a window",
-        "caption": "Softwake cooling eye patches · A vertical AI commercial. The grid loop is silent; opening the work plays it with sound."
+        "caption": "Softwake cooling eye patches · An AI-generated spec ad. The grid loop is silent; opening the work plays it with sound."
       },
       {
         "id": "short",
@@ -370,7 +378,7 @@
         "clip": true,
         "play": false,
         "tag": "AI animation · 2026",
-        "alt": "A green coat standing before a puddle at a rainy crossing",
+        "alt": "A green coat at a rainy crossing, with the figure and the street reflected in a puddle",
         "caption": "Still Here, Unreflected · Directed by Sooryun Yoon — Beneath a city puddle, Woongdee looks after the things people leave behind."
       }
     ]

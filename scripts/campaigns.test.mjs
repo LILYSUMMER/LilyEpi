@@ -74,7 +74,7 @@ for (const lang of ['ko', 'en']) {
         assert.ok(full.length < 8_000_000);
       }
     }
-    assert.equal((index.match(/data-art="still"/g) || []).length, archive ? 9 : 5);
+    assert.equal((index.match(/data-art="still"/g) || []).length, archive ? 11 : 7);
     assert.equal((index.match(/data-art="city"/g) || []).length, 5);
     assert.deepEqual(visuals.scenes.map(({id}) => id).sort(), [...ids].sort());
     for (const {href} of nav) assert.ok(index.includes(`id="${href.slice(1)}"`));
