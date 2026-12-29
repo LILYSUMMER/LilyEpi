@@ -1,15 +1,32 @@
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const saveData = Boolean(navigator.connection?.saveData);
+const heroSection = document.querySelector('.hero');
 const hero = document.querySelector('[data-hero]');
 const loops = [...document.querySelectorAll('[data-loop]')];
 
-function playHero() {
-  if (!hero) return;
-  if (reduced.matches || saveData) {
-    hero.pause();
-    hero.removeAttribute('autoplay');
+function attachSource(video) {
+  const source = video.querySelector('source');
+  if (source?.dataset.src && !source.getAttribute('src')) {
+    source.src = source.dataset.src;
+    video.load();
     return;
   }
+  if (video.dataset.src && !video.getAttribute('src')) video.src = video.dataset.src;
+}
+
+function playHero() {
+  if (!hero || !heroSection) return;
+  if (reduced.matches) {
+    heroSection.classList.add('is-still');
+    hero.pause();
+    return;
+  }
+  heroSection.classList.remove('is-still');
+  if (saveData || document.hidden) {
+    hero.pause();
+    return;
+  }
+  attachSource(hero);
   hero.muted = true;
   hero.play().catch(() => {});
 }
@@ -34,9 +51,17 @@ for (const video of loops) {
   video.addEventListener('error', () => video.classList.remove('playing'));
   observer.observe(video);
 }
+
+if (hero) {
+  const heroObserver = new IntersectionObserver((entries) => {
+    if (entries.some((entry) => entry.isIntersecting)) playHero();
+    else hero.pause();
+  });
+  heroObserver.observe(heroSection);
+}
 playHero();
-reduced.addEventListener('change', () => { playHero(); updateLoops(); });
-document.addEventListener('visibilitychange', updateLoops);
+reduced.addEventListener('change', playHero);
+document.addEventListener('visibilitychange', () => { playHero(); updateLoops(); });
 
 function stopFullVideos(except) {
   for (const card of document.querySelectorAll('[data-commercial]')) {
@@ -59,8 +84,21 @@ for (const card of document.querySelectorAll('[data-commercial]')) {
     loop.pause();
     card.classList.add('is-playing');
     full.hidden = false;
+    full.muted = true;
     full.src = card.dataset.play;
     full.play().catch(() => {});
+  });
+}
+
+for (const card of document.querySelectorAll('[data-ooh]')) {
+  const open = card.querySelector('.ooh-stage');
+  const video = card.querySelector('video');
+  open.addEventListener('click', () => {
+    attachSource(video);
+    card.classList.add('is-playing');
+    video.muted = true;
+    video.controls = true;
+    video.play().catch(() => {});
   });
 }
 

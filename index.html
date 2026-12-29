@@ -99,9 +99,11 @@
 
 
         <section class="hero" aria-labelledby="hero-title">
-            <video class="hero-reel" data-hero muted loop playsinline autoplay poster="/assets/selected/softwake.webp" preload="metadata">
-                <source src="/assets/selected/softwake.mp4" type="video/mp4">
+            <img class="hero-poster" src="/assets/selected/softwake.webp" alt="">
+            <video class="hero-reel" data-hero muted loop playsinline poster="/assets/selected/softwake.webp" preload="none">
+                <source data-src="/assets/selected/softwake.mp4" type="video/mp4">
             </video>
+            <div class="hero-shade" aria-hidden="true"></div>
             <div class="hero-copy wrap">
                 <h1 id="hero-title">Turning streets you pass by into streets you seek out.</h1>
                 <p>We create reasons to visit streets with AI video, virtual OOH, and WebAR.</p>
@@ -117,9 +119,9 @@
             <div class="commercial-grid"><article class="spot" data-commercial="softwake" data-play="/assets/selected/softwake-play.mp4">
       <button type="button" class="spot-stage" aria-label="Softwake">
         <img src="/assets/selected/softwake.webp" alt="Mint Softwake cooling eye patches on marble by a window">
-        <video class="spot-loop" muted loop playsinline preload="metadata" poster="/assets/selected/softwake.webp" data-loop="/assets/selected/softwake.mp4"></video>
+        <video class="spot-loop" muted loop playsinline preload="none" poster="/assets/selected/softwake.webp" data-loop="/assets/selected/softwake.mp4"></video>
       </button>
-      <video class="spot-full" controls playsinline hidden></video>
+      <video class="spot-full" muted playsinline controls preload="none" poster="/assets/selected/softwake.webp" hidden></video>
       <div class="spot-label">
         <h3>Softwake</h3>
         <p>AI spec ad · 31s</p>
@@ -128,9 +130,9 @@
 <article class="spot" data-commercial="sixty" data-play="/assets/selected/sixty-play.mp4">
       <button type="button" class="spot-stage" aria-label="SIXTY">
         <img src="/assets/selected/sixty.webp" alt="Coffee pouring in a long stream into a copper mug">
-        <video class="spot-loop" muted loop playsinline preload="metadata" poster="/assets/selected/sixty.webp" data-loop="/assets/selected/sixty.mp4"></video>
+        <video class="spot-loop" muted loop playsinline preload="none" poster="/assets/selected/sixty.webp" data-loop="/assets/selected/sixty.mp4"></video>
       </button>
-      <video class="spot-full" controls playsinline hidden></video>
+      <video class="spot-full" muted playsinline controls preload="none" poster="/assets/selected/sixty.webp" hidden></video>
       <div class="spot-label">
         <h3>SIXTY</h3>
         <p>AI product film · 25s</p>
@@ -155,7 +157,7 @@
                 <article class="excerpt-film" data-excerpt="drawing">
       <div class="excerpt-stage">
         <img src="/assets/selected/drawing.webp" alt="A child pointing at a tablet beside a blue and white bird in a sunlit classroom">
-        <video muted loop playsinline preload="metadata" poster="/assets/selected/drawing.webp" data-loop="/assets/selected/drawing.mp4"></video>
+        <video muted loop playsinline preload="none" poster="/assets/selected/drawing.webp" data-loop="/assets/selected/drawing.mp4"></video>
       </div>
       <div class="spot-label">
         <h3>My Drawing, Your Drawing</h3>
@@ -169,6 +171,7 @@
         <section id="street" class="street wrap" aria-labelledby="street-title">
             <h2 id="street-title">Work that went into the street</h2>
 
+            <p class="street-flow">Planning · Real streets · AI video · On-site QR and coupons · AR</p>
             <ul class="work-wall"><li class="work-tile">
   <a href="/en/cherry-blossom-ar.html">
     <div class="work-visual">
@@ -222,7 +225,7 @@
 <article class="exhibit" data-exhibit="hotel">
       <div class="exhibit-stage">
         <img src="/assets/selected/hotel.webp" alt="A paper plane on the black and white Hotel Meta poster">
-        <video muted loop playsinline preload="metadata" poster="/assets/selected/hotel.webp" data-loop="/assets/selected/hotel.mp4"></video>
+        <video muted loop playsinline preload="none" poster="/assets/selected/hotel.webp" data-loop="/assets/selected/hotel.mp4"></video>
       </div>
       <div class="spot-label">
         <h3>Hotel Meta</h3>
@@ -248,7 +251,7 @@
   <div class="firm-copy">
     <span class="firm-idx">02</span>
     <h3>Virtual OOH and WebAR</h3>
-    <p>We place a scene in the light of a street, then let people meet it again on a phone.</p>
+    <p>We make one impossible scene in which a customer's object acts on a real street, then connect it with on-site QR codes and coupons.</p>
     <p class="firm-from">Product launches · Pop-ups · Festivals</p>
   </div>
 </article>
@@ -277,21 +280,21 @@
 <article class="bundle is-main">
   <div>
     <h3>One film</h3>
-    <ul><li>A short film for a brand or product</li><li>Concept, direction, and edit</li></ul>
+    <ul><li>A 10-second film with a shop or product as the lead</li><li>Planning, production, and edit</li></ul>
   </div>
 </article>
 
 <article class="bundle ">
   <div>
     <h3>Campaign</h3>
-    <ul><li>Film and virtual outdoor scenes for a launch or pop-up</li><li>Cuts shaped for each channel</li></ul>
+    <ul><li>A sequence of films for one street</li><li>One film per shop, shaped for each channel</li></ul>
   </div>
 </article>
 
 <article class="bundle ">
   <div>
     <h3>Street &amp; festival</h3>
-    <ul><li>WebAR for festivals and street events</li><li>An experience fitted to the on-site route</li></ul>
+    <ul><li>QR codes, coupons, and light AR that carry the film onto the site</li><li>We look at scans and coupon redemptions</li></ul>
   </div>
 </article></div>
         </section>

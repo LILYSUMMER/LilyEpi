@@ -74,9 +74,9 @@ function studio(data) {
     return `<article class="spot" data-commercial="${escapeHtml(item.id)}" data-play="${escapeHtml(item.play)}">
       <button type="button" class="spot-stage" aria-label="${escapeHtml(item.title)}">
         <img src="${escapeHtml(item.poster)}" alt="${escapeHtml(item.alt)}">
-        <video class="spot-loop" muted loop playsinline preload="metadata" poster="${escapeHtml(item.poster)}" data-loop="${escapeHtml(item.loop)}"></video>
+        <video class="spot-loop" muted loop playsinline preload="none" poster="${escapeHtml(item.poster)}" data-loop="${escapeHtml(item.loop)}"></video>
       </button>
-      <video class="spot-full" controls playsinline hidden></video>
+      <video class="spot-full" muted playsinline controls preload="none" poster="${escapeHtml(item.poster)}" hidden></video>
       <div class="spot-label">
         <h3>${escapeHtml(item.title)}</h3>
         <p>${escapeHtml(item.tag)}</p>
@@ -104,7 +104,7 @@ function studio(data) {
   const excerptHtml = `<article class="excerpt-film" data-excerpt="${escapeHtml(excerpt.id)}">
       <div class="excerpt-stage">
         <img src="${escapeHtml(excerpt.poster)}" alt="${escapeHtml(excerpt.alt)}">
-        <video muted loop playsinline preload="metadata" poster="${escapeHtml(excerpt.poster)}" data-loop="${escapeHtml(excerpt.loop)}"></video>
+        <video muted loop playsinline preload="none" poster="${escapeHtml(excerpt.poster)}" data-loop="${escapeHtml(excerpt.loop)}"></video>
       </div>
       <div class="spot-label">
         <h3>${escapeHtml(excerpt.title)}</h3>
@@ -112,15 +112,25 @@ function studio(data) {
       </div>
     </article>`;
 
-  const visibleOoh = data.street.ooh.filter((item) => item.video);
-  const oohHtml = visibleOoh.length ? `<div class="ooh-slots">${visibleOoh.map((item) => {
-    requireAsset(item.video, item.id + '.video');
-    if (item.poster) requireAsset(item.poster, item.id + '.poster');
-    return `<article class="ooh-slot" data-ooh="${escapeHtml(item.id)}">
-        <video muted loop playsinline controls preload="metadata"${item.poster ? ` poster="${escapeHtml(item.poster)}"` : ''} src="${escapeHtml(item.video)}"></video>
-        ${item.title ? `<h3>${escapeHtml(item.title)}</h3>` : ''}
+  const oohItems = data.ooh.items || [];
+  const visibleOoh = oohItems.filter((item) => item.video);
+  const oohHtml = !oohItems.length || !visibleOoh.length ? '' : `<div class="ooh-slots">${visibleOoh.map((item, index) => {
+    requireAsset(item.video, 'ooh.items[' + index + '].video');
+    if (!item.poster) throw new Error('Missing ooh poster for ' + item.title);
+    requireAsset(item.poster, 'ooh.items[' + index + '].poster');
+    return `<article class="ooh-card" data-ooh="${escapeHtml(item.title)}">
+        <button type="button" class="ooh-stage" aria-label="${escapeHtml(item.title)}">
+          <img src="${escapeHtml(item.poster)}" alt="">
+          <video muted playsinline preload="none" poster="${escapeHtml(item.poster)}" data-src="${escapeHtml(item.video)}"></video>
+          <span class="ooh-badge">${escapeHtml(data.ooh.label)}</span>
+        </button>
+        <div class="spot-label">
+          <h3>${escapeHtml(item.title)}</h3>
+          <p>${escapeHtml(item.place)}</p>
+          ${item.note ? `<p>${escapeHtml(item.note)}</p>` : ''}
+        </div>
       </article>`;
-  }).join('\n')}</div>` : '';
+  }).join('\n')}</div>`;
 
   const casesHtml = data.street.cases.map((item) => {
     requireAsset(item.image, item.title);
@@ -144,7 +154,7 @@ function studio(data) {
     return `<article class="exhibit" data-exhibit="${escapeHtml(item.id)}">
       <div class="exhibit-stage">
         <img src="${escapeHtml(item.poster)}" alt="${escapeHtml(item.alt)}">
-        ${item.loop ? `<video muted loop playsinline preload="metadata" poster="${escapeHtml(item.poster)}" data-loop="${escapeHtml(item.loop)}"></video>` : ''}
+        ${item.loop ? `<video muted loop playsinline preload="none" poster="${escapeHtml(item.poster)}" data-loop="${escapeHtml(item.loop)}"></video>` : ''}
       </div>
       <div class="spot-label">
         <h3>${escapeHtml(item.title)}</h3>

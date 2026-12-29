@@ -37,12 +37,14 @@ for (const lang of ['ko', 'en']) {
   const viewer = `${prefix}virtual-ooh-ar.html`;
   test(`${lang}: the mixed portfolio and AI streets work without loading WebGL on home`, () => {
     const data = JSON.parse(read(`content/${lang}.json`));
-    const {hero, commercials, films, street, exhibitions, nav} = data;
+    const {hero, commercials, films, street, exhibitions, nav, ooh} = data;
     const index = read(`${home.slice(1)}index.html`);
     const sections = [...index.matchAll(/<section[^>]*\sid="([^"]+)"/g)].map(match => match[1]);
     assert.deepEqual(sections, ['works', 'film', 'street', 'exhibitions', 'firm', 'offer', 'contact']);
     assert.doesNotMatch(index, /three\.module\.js|campaigns\/stage\.js|<iframe[^>]+src=/);
-    assert.match(index, new RegExp(`<source src="${hero.video.replaceAll('/', '\\/')}" type="video/mp4">`));
+    assert.match(index, new RegExp(`<img class="hero-poster" src="${hero.poster.replaceAll('/', '\\/')}" alt="">`));
+    assert.match(index, new RegExp(`<source data-src="${hero.video.replaceAll('/', '\\/')}" type="video/mp4">`));
+    assert.match(index, /<video class="hero-reel" data-hero muted loop playsinline poster="[^"]+" preload="none">/);
     assert.ok(index.includes(`>${hero.title}<`));
     assert.ok(index.includes(`>${hero.sub}<`));
     assert.ok(index.includes(`href="#works">${hero.watch}<`));
@@ -68,15 +70,29 @@ for (const lang of ['ko', 'en']) {
     assert.ok(index.includes(films.feature.awards));
     assert.ok(index.includes(`data-excerpt="${films.excerpt.id}"`));
     assert.ok(index.includes(`data-loop="${films.excerpt.loop}"`));
-    assert.equal(street.ooh.length, 2);
-    assert.equal(street.ooh.filter(item => item.video).length, 0);
+    assert.equal(ooh.items.length, 2);
+    assert.deepEqual(ooh.items.map(item => item.title), lang === 'ko'
+      ? ['굴러 내려오는 귤', '들어가지 않는 크루아상']
+      : ['The rolling tangerine', 'The croissant that will not fit']);
+    assert.equal(ooh.items.filter(item => item.video).length, 0);
     assert.doesNotMatch(index, /data-ooh=/);
+    assert.ok(index.includes(`<p class="street-flow">${street.flow}</p>`));
+    for (const video of index.matchAll(/<video\b[^>]*>/g)) {
+      assert.match(video[0], /preload="none"/);
+      assert.match(video[0], /\bmuted\b/);
+      assert.match(video[0], /\bplaysinline\b/);
+      assert.match(video[0], /\bposter="/);
+    }
     assert.deepEqual(street.cases.map(item => item.title), lang === 'ko'
       ? ['벚꽃 터널', '이중섭 미술관', '서귀포의 환상']
       : ['Cherry blossom tunnel', 'Lee Jung-seob Museum', 'Fantasy of Seogwipo']);
     for (const item of street.cases) assert.ok(index.includes(`>${item.title}<`));
     assert.deepEqual(exhibitions.items.map(item => item.id), ['mirror', 'hotel']);
     assert.ok(index.includes('Find your wave') && index.includes('Hotel Meta'));
+    assert.ok(index.includes(lang === 'ko'
+      ? '실제 거리에서 고객의 물건이 벌이는 불가능한 한 장면을 만들고, 현장의 QR과 쿠폰으로 잇습니다.'
+      : "We make one impossible scene in which a customer's object acts on a real street, then connect it with on-site QR codes and coupons."));
+    assert.ok(index.includes(lang === 'ko' ? '가게나 제품이 주인공인 10초 영상 한 편' : 'A 10-second film with a shop or product as the lead'));
     assert.deepEqual(nav.map(item => item.href), ['#works', '#street', '#firm', '#contact']);
     for (const {href} of nav) assert.ok(index.includes(`id="${href.slice(1)}"`));
     assert.doesNotMatch(index, /도시의 빛|City light studies|data-filter=|data-piece=|꽃과 향|Floral study|유리 파편|Glass fragments|잡초|>Weed</);

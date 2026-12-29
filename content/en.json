@@ -102,24 +102,28 @@
       "loop": "/assets/selected/drawing.mp4"
     }
   },
-  "street": {
-    "heading": "Work that went into the street",
-    "ooh": [
+  "ooh": {
+    "label": "AI-generated video",
+    "items": [
       {
-        "id": "ooh-1",
-        "title": "",
+        "title": "The rolling tangerine",
+        "place": "Seogwipo",
         "video": "",
         "poster": "",
-        "alt": ""
+        "note": ""
       },
       {
-        "id": "ooh-2",
-        "title": "",
+        "title": "The croissant that will not fit",
+        "place": "Vancouver",
         "video": "",
         "poster": "",
-        "alt": ""
+        "note": ""
       }
-    ],
+    ]
+  },
+  "street": {
+    "heading": "Work that went into the street",
+    "flow": "Planning · Real streets · AI video · On-site QR and coupons · AR",
     "cases": [
       {
         "href": "/en/cherry-blossom-ar.html",
@@ -179,7 +183,7 @@
     {
       "idx": "02",
       "title": "Virtual OOH and WebAR",
-      "body": "We place a scene in the light of a street, then let people meet it again on a phone.",
+      "body": "We make one impossible scene in which a customer's object acts on a real street, then connect it with on-site QR codes and coupons.",
       "from": "Product launches · Pop-ups · Festivals"
     },
     {
@@ -205,8 +209,8 @@
       "className": "is-main",
       "title": "One film",
       "includes": [
-        "A short film for a brand or product",
-        "Concept, direction, and edit"
+        "A 10-second film with a shop or product as the lead",
+        "Planning, production, and edit"
       ]
     },
     {
@@ -214,8 +218,8 @@
       "className": "",
       "title": "Campaign",
       "includes": [
-        "Film and virtual outdoor scenes for a launch or pop-up",
-        "Cuts shaped for each channel"
+        "A sequence of films for one street",
+        "One film per shop, shaped for each channel"
       ]
     },
     {
@@ -223,8 +227,8 @@
       "className": "",
       "title": "Street & festival",
       "includes": [
-        "WebAR for festivals and street events",
-        "An experience fitted to the on-site route"
+        "QR codes, coupons, and light AR that carry the film onto the site",
+        "We look at scans and coupon redemptions"
       ]
     }
   ],

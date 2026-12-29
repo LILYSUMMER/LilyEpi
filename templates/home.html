@@ -162,9 +162,11 @@
 
         <!-- home:start -->
         <section class="hero" aria-labelledby="hero-title">
-            <video class="hero-reel" data-hero muted loop playsinline autoplay poster="{{hero.poster}}" preload="metadata">
-                <source src="{{hero.video}}" type="video/mp4">
+            <img class="hero-poster" src="{{hero.poster}}" alt="">
+            <video class="hero-reel" data-hero muted loop playsinline poster="{{hero.poster}}" preload="none">
+                <source data-src="{{hero.video}}" type="video/mp4">
             </video>
+            <div class="hero-shade" aria-hidden="true"></div>
             <div class="hero-copy wrap">
                 <h1 id="hero-title">{{hero.title}}</h1>
                 <p>{{hero.sub}}</p>
@@ -192,6 +194,7 @@
         <section id="street" class="street wrap" aria-labelledby="street-title">
             <h2 id="street-title">{{street.heading}}</h2>
             {{{oohHtml}}}
+            <p class="street-flow">{{street.flow}}</p>
             <ul class="work-wall">{{{casesHtml}}}</ul>
         </section>
 

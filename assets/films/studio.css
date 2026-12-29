@@ -51,19 +51,28 @@
   overflow: hidden;
   background: #090909;
 }
-.hero-reel {
+.hero-poster, .hero-reel {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
+.hero-shade {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 1;
+  height: min(78%, 38rem);
+  pointer-events: none;
+  background: linear-gradient(to top, #080808 0%, rgba(8, 8, 8, .92) 48%, rgba(8, 8, 8, .4) 74%, transparent 100%);
+}
 .hero-copy {
   position: relative;
-  z-index: 1;
+  z-index: 2;
   padding: 8rem 0 4.5rem;
-  background: linear-gradient(transparent, #0c0c0ce8 42%);
+  background: none;
 }
+.hero.is-still .hero-reel { display: none; }
 .hero h1 {
   margin: 0 0 1rem;
   max-width: 14em;
@@ -75,7 +84,7 @@
 .hero p {
   max-width: 34rem;
   margin: 0 0 1.6rem;
-  color: #e7e1d6;
+  color: #f4efe6;
   font-size: clamp(1rem, 1.4vw, 1.25rem);
 }
 .hero-actions { display: flex; flex-wrap: wrap; gap: .75rem; }
@@ -98,8 +107,8 @@
 }
 .commercial-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .exhibition-grid, .ooh-slots { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.spot, .exhibit, .feature-film, .excerpt-film, .ooh-slot { min-width: 0; }
-.spot-stage, .film-stage-open, .excerpt-stage, .exhibit-stage {
+.spot, .exhibit, .feature-film, .excerpt-film, .ooh-card { min-width: 0; }
+.spot-stage, .film-stage-open, .excerpt-stage, .exhibit-stage, .ooh-stage {
   position: relative;
   display: block;
   width: 100%;
@@ -110,7 +119,7 @@
   color: inherit;
   cursor: pointer;
 }
-.spot-stage { aspect-ratio: 9/16; max-height: min(72vh, 42rem); }
+.spot-stage, .ooh-stage { aspect-ratio: 9/16; max-height: min(72vh, 42rem); }
 .film-stage {
   display: grid;
   grid-template-columns: minmax(0, 1.7fr) minmax(12rem, .7fr);
@@ -123,7 +132,7 @@
 .film-stage-open img,
 .excerpt-stage :is(img, video),
 .exhibit-stage :is(img, video),
-.ooh-slot video,
+.ooh-stage :is(img, video),
 .feature-film iframe {
   position: absolute;
   inset: 0;
@@ -132,7 +141,24 @@
   object-fit: cover;
   border: 0;
 }
-.spot-stage :is(img, video), .spot-full, .excerpt-stage :is(img, video), .exhibit-stage :is(img, video) { object-fit: contain; background: #111; }
+.spot-stage :is(img, video), .spot-full, .excerpt-stage :is(img, video), .exhibit-stage :is(img, video), .ooh-stage :is(img, video) { object-fit: contain; background: #111; }
+.ooh-stage video { opacity: 0; }
+.ooh-card.is-playing .ooh-stage img, .ooh-card.is-playing .ooh-badge { opacity: 0; }
+.ooh-card.is-playing .ooh-stage video { opacity: 1; }
+.ooh-badge {
+  position: absolute;
+  top: .7rem;
+  left: .7rem;
+  z-index: 1;
+  color: #f9f6ef;
+  font-size: .68rem;
+  letter-spacing: .04em;
+}
+.street-flow {
+  margin: 0 0 2rem;
+  color: var(--mute);
+  font-size: .95rem;
+}
 .spot-loop, .excerpt-stage video, .exhibit-stage video { opacity: 0; pointer-events: none; }
 .spot-loop.playing, .excerpt-stage video.playing, .exhibit-stage video.playing { opacity: 1; }
 .spot-full, .feature-film .film-player { width: 100%; background: #000; }
@@ -189,9 +215,18 @@
   .commercial-grid, .exhibition-grid, .ooh-slots, .film-stage, .home .firm-stack, .home .bundles, .work-wall {
     grid-template-columns: 1fr;
   }
-  .spot-stage { max-height: none; }
-  .hero-copy { padding-bottom: 3rem; }
+  .spot-stage, .ooh-stage { max-height: none; }
+  .hero-copy { padding: 7rem 0 3rem; }
+  .hero h1 { font-size: clamp(1.85rem, 8.4vw, 2.6rem); }
+  .hero-actions { width: 100%; }
+  .hero-actions .cta { flex: 1 1 9rem; }
+  .street-flow { font-size: .88rem; }
   .work-title { font-size: 1.08rem; }
+}
+@media (max-width: 420px) {
+  .home .wrap, .commercials, .films, .street, .exhibitions, .offer { width: min(100% - 2rem, var(--wrap)); }
+  .home .site-header .wrap { margin-inline: 1rem; }
+  .hero-copy.wrap { width: min(100% - 2rem, var(--wrap)); }
 }
 @media (prefers-reduced-motion: reduce) {
   .hero-reel, .spot-loop, .excerpt-stage video, .exhibit-stage video { display: none; }
