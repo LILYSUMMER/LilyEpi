@@ -33,14 +33,26 @@ function paint(size, draw) {
 function label(rand) {
   return paint(1024, g => {
     const ink = g.createLinearGradient(0, 0, 0, 1024);
-    ink.addColorStop(0, '#d65304');
-    ink.addColorStop(.12, '#ff8b0b');
-    ink.addColorStop(.51, '#f56900');
-    ink.addColorStop(.92, '#f77b03');
-    ink.addColorStop(1, '#ca4501');
+    ink.addColorStop(0, '#bb2900');
+    ink.addColorStop(.22, '#f54500');
+    ink.addColorStop(.54, '#f86000');
+    ink.addColorStop(.88, '#ff9809');
+    ink.addColorStop(1, '#db4600');
     g.fillStyle = ink;
     g.fillRect(0, 0, 1024, 1024);
-    g.fillStyle = '#fff6db';
+    // Gold keylines, a sunburst at the foot and three small soda bubbles.
+    g.fillStyle = '#ffe49b';
+    for (const y of [117, 126, 954, 963]) g.fillRect(0, y, 1024, y % 2 ? 4 : 2);
+    g.fillStyle = '#ffcd4645';
+    for (let i = -18; i <= 18; i++) {
+      const x = i * 30;
+      g.beginPath();
+      g.moveTo(512 + x * .5, 970);
+      g.lineTo(512 + x - 4, 648 + 40 * cos(i * .5));
+      g.lineTo(512 + x + 4, 648 + 40 * cos(i * .5));
+      g.fill();
+    }
+    g.fillStyle = '#fff7df';
     const glyph = (x, y, sx, sy, d) => {
       g.save();
       g.translate(x, y);
@@ -65,8 +77,28 @@ function label(rand) {
       ['M0 0H22V62Q22 82 39 82T56 62V0H78V62Q78 101 39 101T0 62Z', 548]]) {
       glyph(x, 524, .35, .55, d);
     }
-    glyph(512, 667, .81, 1.21,
+    for (const [x, y, r] of [[487, 225, 5], [513, 200, 9], [535, 229, 6]]) {
+      g.beginPath();
+      g.ellipse(x, y, r, r * 1.46, 0, 0, tau);
+      g.fill();
+    }
+    g.fillRect(383, 550, 51, 4);
+    g.fillRect(590, 550, 51, 4);
+    glyph(512, 621, .56, .62,
       'M-6 159Q-3 127 -7 109Q-68 97 -81 0Q-10 25 -5 103Q-29 53 -63 23Q-14 82 0 118Q8 20 88 0Q76 91 8 110Q37 50 70 23Q11 64 2 159Z');
+    g.save();
+    g.translate(512, 783);
+    g.scale(1, 1.46);
+    g.strokeStyle = '#fff7df';
+    g.lineWidth = 5;
+    g.beginPath();
+    g.arc(0, 0, 58, 0, tau);
+    g.stroke();
+    for (let i = 0; i < 9; i++) {
+      g.rotate(tau / 9);
+      glyph(0, 0, 1, 1, 'M9 0Q9 -2 39 -11Q49 -14 49 0T39 11Q9 2 9 0Z');
+    }
+    g.restore();
 
     // Stipple the printed aluminium and bake the tiniest beads into the ink.
     for (let i = 0; i < 21000; i++) {
@@ -75,7 +107,7 @@ function label(rand) {
     }
     for (let i = 0; i < 1750; i++) {
       const x = rand() * 1024, y = rand() * 1024;
-      const r = .5 + pow(rand(), 4) * 3.8;
+      const r = .55 + pow(rand(), 4) * 4.6;
       if (abs(x - 512) < 185 && y > 280 && y < 580 && r > 2) continue;
       g.fillStyle = '#73210065';
       g.beginPath();
@@ -100,7 +132,7 @@ function canister(parent, rand) {
   const { uv, position } = body.attributes;
   for (let i = 0; i < position.count; i++) uv.setY(i, (position.getY(i) + .942) / 1.897);
   const shell = add(parent, body, new THREE.MeshStandardMaterial({
-    map: label(rand), metalness: .27, roughness: .31, envMapIntensity: .58,
+    map: label(rand), metalness: .29, roughness: .25, envMapIntensity: .65,
   }));
   const satin = metal(0xe4e2dd);
   const bottom = add(parent, turned([
@@ -147,19 +179,18 @@ function canister(parent, rand) {
   cross.scale.set(.11, 1, 7);
 
   // Domed dew catches reflections even when the pack is viewed edge-on.
-  const dew = add(parent, new THREE.SphereGeometry(1, 7, 5), new THREE.MeshStandardMaterial({
-    color: 0xffebe0, roughness: .09, metalness: .53, transparent: true,
-    opacity: .52, depthWrite: false, envMapIntensity: 1.05,
-  }), 113);
+  const dew = add(parent, new THREE.SphereGeometry(1, 7, 5), sodaGlass(), 113);
+  dew.renderOrder = 1;
   const bead = new THREE.Object3D();
   for (let i = 0; i < dew.count; i++) {
     const a = (rand() - .5) * 4.55, y = rand() * 1.55 - .85;
-    const r = (.004 + pow(rand(), 3) * .016) * (abs(a) < 1.1 && y > -.13 && y < .43 ? .51 : 1);
+    const r = (.005 + pow(rand(), 3) * .018) * (abs(a) < 1.1 && y > -.16 && y < .43 ? .44 : 1);
     bead.position.set(.436 * sin(a), y, .436 * cos(a));
     bead.rotation.y = a;
     bead.scale.set(r, r * (1 + rand() * .6), .77 * r);
     bead.updateMatrix();
     dew.setMatrixAt(i, bead.matrix);
+    dew.setColorAt(i, new THREE.Color(.09, .2, 1));
   }
   return {
     hit: [shell, bottom, lid, tab],
@@ -237,7 +268,12 @@ function flesh(rand) {
 
 function peel(rand) {
   return paint(256, g => {
-    g.fillStyle = '#ff7801';
+    const skin = g.createLinearGradient(0, 0, 0, 256);
+    skin.addColorStop(0, '#c85100');
+    skin.addColorStop(.23, '#ff9809');
+    skin.addColorStop(.64, '#ff7400');
+    skin.addColorStop(1, '#ff9707');
+    g.fillStyle = skin;
     g.fillRect(0, 0, 256, 256);
     for (let i = 0; i < 5600; i++) {
       const x = rand() * 256, y = rand() * 256, r = rand() * 1.7;
@@ -270,7 +306,7 @@ function foliage() {
 function orchard(parent, rand) {
   const map = flesh(rand), skin = peel(rand);
   const rind = new THREE.MeshStandardMaterial({
-    map: skin, bumpMap: skin, bumpScale: .015, roughness: .41, envMapIntensity: .47,
+    map: skin, bumpMap: skin, bumpScale: .018, roughness: .34, envMapIntensity: .68,
   });
   const discs = turned([
     [0, -.207], [.32, -.196], [.81, -.192], [.965, -.198],
@@ -281,7 +317,8 @@ function orchard(parent, rand) {
     uv.setXY(i, .5 + position.getX(i) * .507, .5 + position.getZ(i) * .507);
   }
   const faces = add(parent, discs, new THREE.MeshStandardMaterial({
-    map, bumpMap: map, bumpScale: .009, roughness: .28, envMapIntensity: .51,
+    map, bumpMap: map, bumpScale: .015, roughness: .2, envMapIntensity: .61,
+    emissiveMap: map, emissive: 0xffc968, emissiveIntensity: .26,
   }), 3);
   const skins = add(parent, turned([
     [.962, -.198], [.985, -.191], [1, -.163], [1.01, -.037],
@@ -304,29 +341,30 @@ function orchard(parent, rand) {
 
   // Angles are the tilt, turn and spin of the cut, not the camera.
   const poses = [
-    [faces, 0, -.86, -.31, .35, .275, 1.98, -.29, -.28],
-    [faces, 1, .905, .365, .175, .238, 1.32, .5, .39],
-    [fruit, 0, -.705, .61, -.075, .195, .31, .16, -.42],
-    [fruit, 1, .675, -.68, .19, .154, -.4, -.14, .36],
-    [leaves, 0, -.643, .742, -.018, .285, .4, .24, .97],
-    [leaves, 1, .633, -.571, .213, .255, .14, -.27, -1.36],
+    [faces, 0, -.82, -.295, .59, .286, 1.79, -.29, -.51],
+    [faces, 1, .87, .382, .31, .256, 1.17, .5, .39],
+    [fruit, 0, -.705, .61, -.075, .195, .31, .16, -.42, -2.1],
+    [fruit, 1, .675, -.68, .19, .154, -.4, -.14, .36, 3],
+    [leaves, 0, -.643, .742, -.018, .285, .4, .24, .97, -2.1],
+    [leaves, 1, .633, -.571, .213, .255, .14, -.27, -1.36, 3],
     [leaves, 2, -.84, .015, .35, .33, .15, -.41, .66],
     [leaves, 3, .63, .671, -.14, .34, .21, -.52, -.9],
     [leaves, 4, 1.095, -.29, -.16, .267, .85, .05, -.43],
     [leaves, 5, -.73, -.745, -.025, .28, -.68, .6, 1.93],
   ];
   return t => {
-    for (const [mesh, i, x, y, z, r, tilt, turn, spin] of poses) {
-      const phase = x * 3 + i;
+    for (const [mesh, i, x, y, z, r, tilt, turn, spin, phase = x * 3 + i] of poses) {
       const s = Math.max(0, Math.min(1, (t - 1.1 - i * .07) / 2.46));
       const flight = 1 - (1 - s) ** 3;
       const arc = 4 * s * (1 - s);
       const drift = sin(t * 1.27 + phase);
-      item.position.set(x * (flight + .14 * arc), lerp(.59, y, flight) + arc * .43 + drift * .029,
-        lerp(.26, z, flight) + arc * (.2 * sin(phase)));
+      const bob = pulse(t - .18 + x * .25) * flight;
+      item.position.set(x * (flight + .14 * arc + .055 * bob),
+        lerp(.59, y, flight) + arc * .43 + drift * .052 + bob * .072,
+        lerp(.26, z, flight) + arc * (.2 * sin(phase)) + .092 * drift);
       item.scale.setScalar(r * ease(s, 0, .25));
-      item.rotation.set(tilt + (1 - flight) * 4 + .08 * drift, turn + .14 * cos(t + phase),
-        spin + (1 - flight) * phase + .07 * drift, 'ZXY');
+      item.rotation.set(tilt + (1 - flight) * 4 + .18 * drift, turn + .22 * cos(t + phase),
+        spin + (1 - flight) * phase + .19 * drift + .31 * bob * x, 'ZXY');
       item.updateMatrix();
       mesh.setMatrixAt(i, item.matrix);
       if (mesh === faces) skins.setMatrixAt(i, item.matrix);
@@ -347,141 +385,227 @@ function orchard(parent, rand) {
   };
 }
 
-// A closed sweep, not a transparent billboard: fold the cross-section back
-// around the bottom lip, with a scalloped, thinning edge and pinched fingers.
-function splash(rand) {
-  const n = 180, sides = 14;
-  const vertices = [], colors = [], index = [], tips = [];
-  const juice = new THREE.Color(0xe05200), edge = new THREE.Color(0xffc53b);
-  for (let i = 0; i <= n; i++) {
-    const u = i / n, a = lerp(-2.56, 2.46, u);
-    const wing = ease(abs(a), .42, 1.64);
-    const ridge = pow(.5 + .5 * sin(19 * a + 1.37 * cos(9 * a)), 5);
-    const finger = ridge * wing;
-    const width = (.04 + wing * (.076 + .047 * sin(a * 8)) + rand() ** 3 * .041) * pow(sin(PI * u), .47);
-    const r = .659 + .13 * wing + .017 * sin(11 * a) + .06 * sin(4 * a);
-    const y = -.764 + .195 * a * a + .037 * sin(6 * a) + wing * (.142 + .13 * sin(5 * a));
-    for (let j = 0; j < sides; j++) {
-      const b = tau * j / sides;
-      const h = cos(b), lip = pow(.5 + .5 * h, 3);
-      const fold = .026 * sin(b) * (1.25 + .48 * cos(23 * a)) + .026 * h * h;
-      const radius = r + fold + wing * (.071 * h + .266 * lip * finger) + .018 * sin(33 * a + h * 5);
-      const x = radius * sin(a), z = radius * cos(a);
-      const height = y + h * width + rand() * .019 + (.06 + .26 * finger) * lip * wing;
-      vertices.push(x, height, z);
-      if (j === 0 && i % 2 === 0) tips.push([x, height, z]);
-      const tint = juice.clone().lerp(edge, .04 + lip * .59 + .31 * rand());
-      colors.push(tint.r, tint.g, tint.b);
-      if (i < n) {
-        const v = i * sides + j, next = i * sides + (j + 1) % sides;
-        index.push(v, v + sides, next, next, v + sides, next + sides);
+// Vertex/instance channels encode optical depth, the rolled meniscus and
+// clear water content. Keep the studio reflections even on very thin film;
+// no framebuffer sampling or transmission pass (including in WebXR).
+function sodaGlass(sheet = false) {
+  const mat = new THREE.MeshStandardMaterial({
+    vertexColors: sheet, roughness: .105, envMapIntensity: 1.5,
+    transparent: true, depthWrite: false, forceSinglePass: true,
+    side: sheet ? THREE.DoubleSide : THREE.FrontSide,
+  });
+  mat.onBeforeCompile = shader => {
+    shader.fragmentShader = shader.fragmentShader
+      .replace('#include <color_fragment>', `
+        float density = vColor.r;
+        float bead = vColor.g;
+        float water = vColor.b;
+        diffuseColor.rgb = mix(vec3(1.,.56,.055), vec3(.86,.115,.001), density);
+        diffuseColor.rgb *= 1. - .93 * water;
+      `)
+      .replace('#include <opaque_fragment>', `
+        vec3 eyeDir = normalize(vViewPosition);
+        float grazing = 1. - abs(dot(normal, eyeDir));
+        float rim = grazing * grazing;
+        vec3 ray = reflect(-eyeDir, normal);
+        float caustic = smoothstep(.63, .99, -ray.y) * (.6 + .4 * bead);
+        float sparkle = smoothstep(.92, .997, dot(ray, vec3(-.52,.72,.46)));
+        vec3 glints = reflectedLight.directSpecular + reflectedLight.indirectSpecular;
+        outgoingLight = .67 * outgoingLight + glints * (1.8 + 3. * rim);
+        outgoingLight += diffuseColor.rgb * (.26 + .32 * bead);
+        outgoingLight += vec3(1.,.78,.34) * (caustic + .25 * bead + .45 * rim) * (1. - water);
+        outgoingLight += vec3(1.,.97,.87) * (sparkle * 2. + rim * rim + water * caustic);
+        diffuseColor.a = min(.99, .28 + .45 * density + .14 * bead + .36 * rim
+          + .48 * sparkle + .29 * caustic + max(glints.r,glints.b));
+        #include <opaque_fragment>
+      `);
+  };
+  return mat;
+}
+
+const pulse = t => (.5 + .5 * cos((t - 6) * tau / 3.75)) ** 4;
+
+// A radial sheet flung out of the can. Independent crests travel along its
+// circumference; the film thins, tears and curls back into a rounded lip.
+function splash(parent, rand) {
+  const columns = 232, film = 18, stride = film + 7;
+  const geometry = new THREE.BufferGeometry();
+  const position = new THREE.BufferAttribute(new Float32Array(columns * stride * 3), 3);
+  position.setUsage(THREE.DynamicDrawUsage);
+  const colors = [], indices = [], columnsData = [], apertures = [];
+  const holes = [[18, 12, 2], [24, 15, 1], [31, 9, 1], [40, 14, 2], [52, 13, 1],
+    [67, 15, 2], [88, 11, 1], [142, 14, 2], [157, 12, 1], [172, 15, 2],
+    [184, 10, 1], [191, 13, 3], [199, 15, 1], [202, 10, 2], [214, 14, 2]];
+  for (let i = 0; i < columns; i++) {
+    const a = tau * (i / columns - .5);
+    columnsData.push({ a, wobble: rand() - .5 });
+    for (let j = 0; j < stride; j++) {
+      const q = Math.min(j / film, 1);
+      const thin = .14 * sin(18 * a - q * 4) + .08 * cos(41 * a + q * 9);
+      const rim = j >= film ? 1 : .08 * rand();
+      colors.push(THREE.MathUtils.clamp(.91 - .69 * q + thin + .17 * rim, .07, 1), rim, 0);
+      if (j === stride - 1) continue;
+      // Remove cells, not fragments: the sky and fruit are visible through
+      // actual openings in the stretched, backlit part of the wave.
+      if (holes.some(([x, y, r]) => abs(i + .5 - x) < r && abs(j + .5 - y) < 1)) continue;
+      const k = i * stride + j, next = ((i + 1) % columns) * stride + j;
+      indices.push(k, k + 1, next, next, k + 1, next + 1);
+    }
+  }
+  // Pull the perimeter of each opening into an oval and collect a bead
+  // on the rim. The rest of the surface still shares its grid vertices.
+  for (const [x, y, r] of holes) {
+    for (let u = -r; u <= r; u++) {
+      for (let v = -1; v <= 1; v++) {
+        if (!v && abs(u) < r) continue;
+        const k = (x + u) * stride + y + v;
+        apertures.push({ k, center: x * stride + y, scale: .96 / Math.hypot(u / r, v) });
+        colors[k * 3 + 1] = .83;
       }
+    }
+  }
+  geometry.setIndex(indices);
+  geometry.setAttribute('position', position);
+  geometry.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
+  const wave = add(parent, geometry, sodaGlass(true));
+  wave.frustumCulled = false;
+  wave.renderOrder = 2;
+
+  function pose(object, t) {
+    const rise = ease(t, 1, 1.62), fall = ease(t, 1.18, 2.07);
+    const surge = pulse(t), blast = sin(PI * rise);
+    object.position.set(.09 * (1 - rise), .78 * (1 - fall) + .28 * blast, .68 * (1 - rise));
+    object.scale.setScalar(rise * (.94 + .06 * surge + .18 * (1 - fall)));
+    object.rotation.y = -.98 * (1 - fall) + .14 * sin(1.39 * t);
+    object.updateMatrix();
+  }
+
+  // Detached drops sample just the lip at their own launch time. This
+  // keeps their flight ballistic without caching a previous frame.
+  const launch = new THREE.Object3D();
+  const profile = Array.from({ length: film + 1 }, (_, j) => {
+    const q = j / film;
+    return { q, bend: sin(PI * q), lift: q ** 1.52, taper: q ** 6 };
+  });
+  function column(t, i, target) {
+    const { a, wobble } = columnsData[i];
+    const side = ease(abs(a), .45, 1.66);
+    const swell = pulse(t + .28 * sin(a));
+    const curl = a + .16 * sin(t * 1.8);
+    const high = (.5 + .5 * cos(curl - 2.13)) ** 9;
+    const low = (.5 + .5 * cos(curl + 1.99)) ** 7;
+    const crest = (1.13 * high + .81 * low) * (.66 + .34 * swell);
+    const flow = sin(a * 7 - t * 3.1 + .9 * sin(4 * a + t));
+    const lip = .5 + .5 * cos(21 * a + 1.64 * sin(8 * a - t * 1.68) + .91 * cos(5 * a + t));
+    const jet = lip ** 6 * (.71 + .29 * cos(a * 11 + 3 * t));
+    const kick = (.26 + .74 * side) * (.52 + .48 * swell);
+    const level = -.69 + .145 * sin(a + .54) + .05 * sin(3 * a - t * 2);
+    const reach = .45 + .1 * side + .07 * flow + .055 * cos(5 * a + t * 1.57);
+    const height = crest + kick * (.18 * flow + .11 * sin(13 * a + t * 2.4));
+    const twist = .22 * sin(t * 1.84 + a * 3) + .18;
+    const base = i * stride;
+    let x, y, z, angle;
+    for (let j = target ? film : 0; j <= film; j++) {
+      const { q, bend, lift, taper } = profile[j];
+      const ripple = sin(25 * a + 8 * q - 3.6 * t + 1.7 * flow);
+      const wake = sin(12 * a - 14 * q + 4.2 * t);
+      const tip = taper * jet * kick;
+      angle = a + twist * q + .032 * wake;
+      const radius = .46 + reach * q + .13 * crest * bend
+        + .027 * ripple + .015 * wake + .18 * tip;
+      x = radius * sin(angle) - .13 * (1 - q);
+      y = level + height * lift + .39 * tip
+        + .082 * sin(PI * q * 1.74 + a * 3 + t * 1.93) * (.54 + .46 * side)
+        + .024 * ripple + .019 * wake + .025 * wobble * q * q - .12 * (1 - side) * q;
+      z = radius * cos(angle) * .87;
+      if (target) {
+        pose(launch, t);
+        target.set(x, y, z).applyMatrix4(launch.matrix);
+        return launch.scale.x;
+      }
+      position.setXYZ(base + j, x, y, z);
+    }
+    // The last six rows roll around the crest to catch fine highlights
+    // even when the film itself is nearly edge-on to the lens.
+    const edge = .011 + .006 * lip + .005 * sin(16 * a - t * 2.6);
+    for (let j = 1; j <= 6; j++) {
+      const b = j * tau / 6;
+      const r = edge * (1 - cos(b));
+      position.setXYZ(base + film + j, x + sin(angle) * r, y + edge * sin(b), z + cos(angle) * r);
     }
   }
 
-  for (let j = 1; j < sides - 1; j++) {
-    const end = n * sides;
-    index.push(0, j, j + 1, end, end + j + 1, end + j);
-  }
-  // Tapering jets on both sides split away from the sheet into hanging
-  // droplets. Append all rings to the same indexed batch as the splash.
-  for (const side of [-1, 1]) {
-    for (let k = 0; k < 10; k++) {
-      const tip = tips[side < 0 ? 3 + k * 3 : 87 - k * 3];
-      const base = vertices.length / 3;
-      const height = .12 + rand() * .35;
-      const span = .05 + rand() * .32;
-      const bend = rand() * .32 - .16;
-      for (let step = 0; step <= 13; step++) {
-        const f = step / 13;
-        const x = tip[0] + side * (span * f + bend * .55 * sin(f * PI));
-        const y = tip[1] + height * f * (1.55 - f * .55) + .017 * sin(4 * f + k);
-        const z = tip[2] + bend * f;
-        const thick = (.005 + .03 * (1 - f) ** 4 + .012 * (step === 12 ? 1 : 0)) * (step === 13 ? 0 : 1);
-        for (let j = 0; j < 6; j++) {
-          const angle = tau * j / 6;
-          vertices.push(x + thick * sin(angle), y - side * thick * sin(angle) * .37, z + thick * cos(angle));
-          const tint = juice.clone().lerp(edge, rand() * .42 + .45 * f);
-          colors.push(tint.r, tint.g, tint.b);
-          if (step < 13) {
-            const v = base + 6 * step + j, next = base + 6 * step + (j + 1) % 6;
-            index.push(v, next, v + 6, next, next + 6, v + 6);
-          }
-        }
-      }
+  const centerPoint = new THREE.Vector3(), point = new THREE.Vector3();
+  function update(t) {
+    wave.visible = t > 1;
+    pose(wave, t);
+    for (let i = 0; i < columns; i++) column(t, i);
+    for (const { k, center, scale } of apertures) {
+      centerPoint.fromBufferAttribute(position, center);
+      point.fromBufferAttribute(position, k).lerp(centerPoint, 1 - scale);
+      position.setXYZ(k, point.x, point.y, point.z);
     }
+    position.needsUpdate = true;
+    geometry.computeVertexNormals();
   }
-  const geometry = new THREE.BufferGeometry();
-  geometry.setIndex(index);
-  geometry.setAttribute('position', new THREE.Float32BufferAttribute(vertices, 3));
-  geometry.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
-  geometry.computeVertexNormals();
-  return { geometry, tips };
+  return { columns, column, update };
 }
 
 function soda(parent, rand) {
-  const { geometry, tips } = splash(rand);
-  const liquid = new THREE.MeshStandardMaterial({
-    vertexColors: true, roughness: .12, metalness: .23, envMapIntensity: .7,
-    emissive: 0x611900, emissiveIntensity: .6, side: THREE.DoubleSide,
-  });
-  const wave = add(parent, geometry, liquid);
-  const drop = new THREE.Object3D();
-  const spray = add(wave, new THREE.IcosahedronGeometry(1), new THREE.MeshStandardMaterial({
-    color: 0xffbc49, roughness: .155, metalness: .25, envMapIntensity: .82,
-  }), 165);
-  for (let i = 0; i < spray.count; i++) {
-    const j = Math.floor(34 * rand());
-    const tip = tips[i % 2 ? j : tips.length - 1 - j];
-    drop.position.set(tip[0] + (rand() - .5) * .33, tip[1] + rand() * .43, tip[2] + .36 * rand());
-    drop.scale.setScalar(.003 + rand() ** 2 * .012);
-    drop.updateMatrix();
-    spray.setMatrixAt(i, drop.matrix);
+  const sheet = splash(parent, rand);
+  const drops = add(parent, new THREE.SphereGeometry(1, 7, 5), sodaGlass(), 142);
+  const mist = add(parent, new THREE.IcosahedronGeometry(1), drops.material, 322);
+  const bead = new THREE.Object3D();
+  const specs = [];
+  for (const mesh of [drops, mist]) {
+    mesh.frustumCulled = false;
+    mesh.renderOrder = 3;
+    for (let i = 0; i < mesh.count; i++) {
+      const fine = mesh === mist;
+      const angle = tau * rand();
+      const clear = fine && i % 3 === 0;
+      mesh.setColorAt(i, new THREE.Color(.17 + rand() * .63, .7 + .3 * rand(), clear ? .82 : 0));
+      specs.push({
+        mesh, i, clear, phase: rand(), angle, speed: .46 + rand() * .53,
+        radius: fine ? .003 + rand() ** 2 * .009 : .009 + rand() ** 2 * .024,
+        reach: .07 + rand() * .42, height: .11 + .58 * rand(),
+        tip: Math.floor(rand() * sheet.columns),
+      });
+    }
   }
-  const specs = Array.from({ length: 184 }, (_, i) => ({
-    tip: tips[Math.floor(rand() * tips.length)], burst: i < 56, phase: rand(),
-    speed: .22 + rand() * .25, radius: .004 + rand() ** 2 * .024,
-    reach: rand() * .36, height: .12 + .72 * rand(), angle: rand() * tau,
-  }));
-  const bubbles = add(parent, new THREE.SphereGeometry(1, 6, 4),
-    new THREE.MeshStandardMaterial({ roughness: .12, metalness: .21, envMapIntensity: .82 }), specs.length);
-  bubbles.frustumCulled = false;
-  specs.forEach((_, i) => bubbles.setColorAt(i, new THREE.Color().setHSL(.035 + .06 * rand(), 1, .4 + .18 * rand())));
   return t => {
-    const rise = ease(t, 1.04, 1.84);
-    const settle = 1 - ease(t, 1.84, 3.67);
-    const scale = rise * (1 + .09 * settle + .012 * sin(1.83 * t));
-    wave.visible = rise > 0;
-    wave.position.y = .67 * (1 - rise) + .02 * sin(1.66 * t);
-    wave.rotation.y = -.53 * settle + .045 * sin(.93 * t);
-    wave.scale.set(scale, rise * (1 + .13 * settle + .022 * cos(1.71 * t)), scale);
-    wave.updateMatrix();
-    for (let i = 0; i < specs.length; i++) {
-      const { tip, burst, phase, speed, radius, reach, height, angle } = specs[i];
-      let size;
-      if (burst) {
-        const s = THREE.MathUtils.clamp((t - .975 - phase * .15) / (1 + height), 0, 1);
-        const distance = (reach + .77) * s * 1.47;
-        drop.position.set(.09 + cos(angle) * distance, .8 + (1.85 + height * 3) * s - 5.5 * s * s,
-          .73 + sin(angle) * distance);
-        size = radius * sin(s * PI);
-        drop.rotation.z = angle + t;
+    sheet.update(t);
+    const blast = 1 - ease(t, 1.13, 2.42);
+    const surge = pulse(t - .21);
+    for (const { mesh, i, clear, phase, angle, speed, radius, reach, height, tip } of specs) {
+      let size, stretch;
+      if (i % 3 === 0 && t < 2.6) {
+        const s = THREE.MathUtils.clamp((t - .98 - phase * .2) / (.92 + height * .68), 0, 1);
+        const distance = (.78 + reach * 2) * s;
+        bead.position.set(.09 + cos(angle) * distance, .78 + (1.4 + height * 3.6) * s - 5 * s * s,
+          .68 + sin(angle) * distance);
+        size = radius * sin(s * PI) * (1 + .62 * blast);
+        stretch = 1 + 2.4 * (1 - s) ** 3;
+        bead.rotation.z = -cos(angle) * s * PI;
       } else {
         const s = (t * speed + phase) % 1;
-        drop.position.set(...tip).applyMatrix4(wave.matrix);
-        const out = Math.sign(tip[0]);
-        drop.position.x += out * reach * s;
-        drop.position.y += height * s * (1.6 - s) * (.45 + abs(tip[0]));
-        drop.position.z += reach * s * cos(angle);
-        size = scale * radius * sin(PI * s);
-        drop.rotation.z = -out * (.1 + reach * 2);
+        const scale = sheet.column(t - s / speed, tip, bead.position);
+        const out = THREE.MathUtils.clamp(bead.position.x * 3, -1, 1);
+        const power = (.63 + .59 * surge) * (.46 + .54 * ease(abs(bead.position.x), .2, .8));
+        bead.position.x += out * reach * s * power + .05 * sin(t * 3 + angle) * s;
+        bead.position.y += clear ? s * (height + .76) : height * power * s * (3.6 - 4 * s);
+        bead.position.z += reach * s * cos(angle);
+        size = radius * scale * sin(PI * s) ** .49 * (.86 + .36 * surge);
+        if (i % 3 === 0) size *= ease(t, 2.6, 3.22);
+        stretch = clear ? 1 : 1 + phase * 1.25 * abs(1 - 2 * s);
+        bead.rotation.z = -out * Math.atan2(reach, height * (3.6 - 8 * s));
       }
-      drop.scale.set(size, size * (1 + .79 * phase), size);
-      drop.updateMatrix();
-      bubbles.setMatrixAt(i, drop.matrix);
+      bead.scale.set(size, size * stretch, size);
+      bead.updateMatrix();
+      mesh.setMatrixAt(i, bead.matrix);
     }
-    bubbles.instanceMatrix.needsUpdate = true;
-    bubbles.visible = t > .975;
+    drops.instanceMatrix.needsUpdate = mist.instanceMatrix.needsUpdate = true;
+    drops.visible = mist.visible = t > .98;
   };
 }
 
@@ -508,11 +632,12 @@ export function createModel() {
     const recoil = ease(t, .98, 1.17);
     const settle = ease(t, 1.17, 3.61);
     pack.scale.setScalar(.56 + .44 * enter);
-    pack.position.y = -.31 * (1 - enter) - .13 * (recoil - settle) + .023 * sin(1.46 * t);
+    const kick = settle * (pulse(t + .19) - pulse(t - .45));
+    pack.position.y = -.31 * (1 - enter) - .13 * (recoil - settle) + .023 * sin(1.46 * t) + .055 * kick;
     pack.rotation.set(
       -.18 + .78 * lift - .95 * recoil + .24 * settle + .035 * sin(t),
-      -1.19 * (1 - enter) + .078 * sin(1.09 * t),
-      .33 * (1 - enter) - .11 * lift - .32 * recoil + .16 * settle + .035 * cos(1.2 * t),
+      -1.19 * (1 - enter) + .078 * sin(1.09 * t) + .12 * kick,
+      .33 * (1 - enter) - .11 * lift - .32 * recoil + .16 * settle + .05 * cos(1.2 * t) - .085 * kick,
       'ZXY',
     );
     animate(t);
