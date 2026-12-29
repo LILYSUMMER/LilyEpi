@@ -18,8 +18,8 @@
     <meta property="og:title" content="{{meta.title}}">
     <meta property="og:description" content="{{meta.description}}">
     <meta property="og:image" content="https://epispace.kr{{meta.ogImage}}">
-    <meta property="og:image:width" content="1280">
-    <meta property="og:image:height" content="720">
+    <meta property="og:image:width" content="{{meta.width}}">
+    <meta property="og:image:height" content="{{meta.height}}">
     <meta property="og:image:alt" content="{{meta.ogImageAlt}}">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="{{meta.title}}">
@@ -30,8 +30,13 @@
     <link rel="preload" href="https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-7Bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-4Regular.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/assets/site.css">
+    <!-- campaign:start -->
     <link rel="stylesheet" href="/assets/campaigns/stage.css">
     <script type="importmap">{"imports":{"three":"/assets/vendor/three-0.160.0/three.module.js"}}</script>
+    <!-- campaign:end -->
+    <!-- home:start -->
+    <link rel="stylesheet" href="/assets/films/studio.css">
+    <!-- home:end -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-DXQEGVBYP8"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
@@ -85,6 +90,7 @@
     </header>
 
     <main id="main">
+        <!-- campaign:start -->
         <section class="stage" aria-label="{{showcase.name}}">
             <div class="scene">
                 <img class="poster" src="/assets/campaigns/tide-street.webp" alt="" fetchpriority="high">
@@ -141,11 +147,71 @@
             <p class="lede">{{showcase.intro}}</p>
             <div class="campaign-list">{{{galleryHtml}}}</div>
         </section>
+        <!-- campaign:end -->
 
         <!-- home:start -->
+        <section id="film" class="feature" aria-label="{{film.type}}">
+            <div class="frames">{{{framesHtml}}}</div>
+            <div class="film-copy">
+                <p class="kicker">{{film.type}} <span>/</span> 2026</p>
+                <h1>WOONGDEE <em>Still Here, Unreflected</em></h1>
+                <a class="watch" data-watch href="https://youtu.be/{{film.video}}">
+                    <svg aria-hidden="true" viewBox="0 0 48 48"><circle cx="24" cy="24" r="23" fill="none" stroke="currentColor"/><path fill="currentColor" d="M20 16v16l12-8Z"/></svg>
+                    {{film.watch}} <span>04:20</span>
+                </a>
+            </div>
+            <div class="filmstrip">
+                <div class="strip-label">
+                    <span>{{film.stills}}</span>
+                    <span aria-live="polite" data-count>01 / {{frameCount}}</span>
+                </div>
+                <div class="strip-controls">{{{stripHtml}}}
+                    <button type="button" data-expand-still hidden aria-label="{{film.expand}}">
+                        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></svg>
+                    </button>
+                </div>
+            </div>
+            <a class="scroll-cue" href="#story" aria-label="{{film.about}}">
+                <svg width="20" height="32" viewBox="0 0 20 32" fill="none" stroke="currentColor" aria-hidden="true"><path d="M10 2v27M2 21l8 8 8-8"/></svg>
+            </a>
+        </section>
+
+        <section id="story" class="story wrap" aria-labelledby="story-title">
+            <a href="/assets/films/woongdee-poster.webp" data-art="poster">
+                <img loading="lazy" src="/assets/films/woongdee-poster.webp" width="1280" height="1920" alt="{{film.poster}}">
+            </a>
+            <div>
+                <p class="kicker">{{film.credit}}</p>
+                <h2 id="story-title">{{film.line}}</h2>
+                <p class="lede">{{film.story}}</p>
+                <p class="festivals">{{film.selected}}<br>ANIMA-KECH &nbsp; / &nbsp; The AI in Anime &nbsp; / &nbsp; Video Hackers</p>
+                <a class="text-link" href="/lookdown/">{{film.meet}} ↗</a>
+            </div>
+        </section>
+
+        <section class="visuals wrap" id="visuals" aria-labelledby="visual-title">
+            <p class="kicker">{{visuals.type}}</p>
+            <h2 id="visual-title">{{visuals.title}}</h2>
+            <p class="lede">{{visuals.intro}}</p>
+            <div class="cities">{{{citiesHtml}}}</div>
+        </section>
+        <dialog class="screening" aria-label="{{film.viewer}}">
+            <form method="dialog"><button aria-label="{{film.close}}" autofocus>×</button></form>
+            <div class="player" hidden>
+                <iframe title="WOONGDEE: Still Here, Unreflected" allow="autoplay; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                <a href="https://youtu.be/{{film.video}}" target="_blank" rel="noopener">{{film.youtube}} ↗</a>
+            </div>
+            <figure hidden>
+                <img alt="">
+                <figcaption aria-live="polite"></figcaption>
+                <button type="button" data-step="-1" aria-label="{{film.prev}}">‹</button>
+                <button type="button" data-step="1" aria-label="{{film.next}}">›</button>
+            </figure>
+        </dialog>
+
         <section id="work" class="work" aria-labelledby="work-title">
             <div class="wrap">
-                <p class="section-label">02</p>
+                <p class="kicker">Interactive / WebAR</p>
                 <h2 id="work-title">{{workHeading}}</h2>
                 <p class="lede">{{workLead}}</p>
                 <ul class="work-wall">{{{workHtml}}}</ul>
@@ -154,34 +220,27 @@
 
         <section id="firm" class="firm" aria-labelledby="firm-title">
             <div class="wrap">
-                <p class="section-label">03</p>
+                <p class="kicker">Epispace &nbsp; / &nbsp; Jeju + Vancouver</p>
                 <h2 id="firm-title">{{firmHeading}}</h2>
                 <p class="lede">{{firmLead}}</p>
                 <div class="firm-stack">{{{firmHtml}}}</div>
             </div>
         </section>
 
-        <section id="offer" class="offer" aria-labelledby="offer-title">
-            <div class="wrap">
-                <p class="section-label">04</p>
-                <h2 id="offer-title">{{offerHeading}}</h2>
+        <section id="offer" class="offer wrap" aria-label="{{offerHeading}}">
+            <details>
+                <summary>{{offerHeading}}</summary>
                 <p class="lede">{{offerLead}}</p>
-            </div>
-            <div class="bundles">{{{bundlesHtml}}}</div>
-        </section>
-
-        <section id="proof" class="proof" aria-labelledby="proof-title">
-            <div class="wrap">
-                <h2 id="proof-title">{{proofHeading}}</h2>
+                <div class="bundles">{{{bundlesHtml}}}</div>
+            </details>
+            <details id="proof">
+                <summary>{{proofHeading}}</summary>
                 <ul class="proof-list">{{{proofHtml}}}</ul>
-            </div>
-        </section>
-
-        <section id="process" aria-labelledby="process-title">
-            <div class="wrap">
-                <h2 id="process-title">{{processHeading}}</h2>
+            </details>
+            <details id="process">
+                <summary>{{processHeading}}</summary>
                 <ol class="steps">{{{processHtml}}}</ol>
-            </div>
+            </details>
         </section>
 
         <!-- home:end -->
@@ -209,6 +268,6 @@
     </footer>
 
     <script src="/assets/site.js"></script>
-    <script type="module" src="/assets/campaigns/stage.js"></script>
+    <script type="module" src="{{entry}}"></script>
 </body>
 </html>

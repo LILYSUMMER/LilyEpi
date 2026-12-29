@@ -1,17 +1,19 @@
-# Epispace - 제주 Web-AR 관광 솔루션
+# Epispace — AI Film & Immersive Creative Studio
 
 홈 문구는 `content/en.json`과 `content/ko.json`만 고칩니다. 두 파일의 키는 같아야 합니다.
 공개 페이지에 가격이나 전화번호를 노출하지 않습니다. 문의는 이메일로 연결합니다. `npm run build`가 한영 원본과 생성 페이지, 뉴스, 기존 랜딩 및 제안서의 공개 문구를 검사합니다.
 로컬에서는 `npm run build`로 한·영 홈과 광고 페이지(`campaigns.html`, `en/campaigns.html`)를 함께 만듭니다.
 `main`에 push하면 GitHub Action이 같은 빌드를 돌려 결과를 커밋합니다.
 
-## 가상옥외광고 미리보기
+## 영화와 가상옥외광고 미리보기
 
 별도 패키지 설치 없이 Node 20+에서 빌드한 뒤 `python3 -m http.server 4392 --bind 127.0.0.1`로 실행합니다.
-`http://127.0.0.1:4392/ko/`에서 썸네일, 좌우 방향키 또는 스와이프로 캠페인을 전환합니다.
+`http://127.0.0.1:4392/ko/`(영어 `/`)에서 웅디 영화 스틸을 썸네일, 좌우 방향키 또는 스와이프로 전환합니다. 확대 버튼으로 원본 비율을 확인합니다. `영화 보기`를 선택할 때만 YouTube 플레이어를 불러오고, 닫으면 재생을 종료합니다. 외부 플레이어를 사용할 수 없는 환경에는 YouTube 직접 링크가 있습니다.
+
+홈은 `assets/films/studio.css`와 `studio.js`를 사용합니다. 포트폴리오에 공개된 웅디 스틸 4장과 포스터는 `assets/films/`에 있습니다. `film.frames` 순서가 홈의 표시 순서이며 `film.video`는 YouTube 동영상 ID입니다. `visuals.scenes`는 `showcase.items`의 ID로 AI 거리 원본을 해당 캠페인 및 카메라와 연결합니다. 실제 모델은 기획 페이지(`/campaigns.html`, 영어 `/en/campaigns.html`) 또는 카메라 진입 후에만 로드합니다.
 카메라 체험에는 HTTPS 또는 루프백 보안 컨텍스트가 필요합니다. QR은 배포 도메인으로 연결됩니다.
 
-- `#tide`, `#zest`, `#bloom`, `#runway`, `#woongdee`는 집행 실적이 아닌 독립 콘셉트입니다. 홈·기획 페이지·카메라 모두 `assets/virtual-ooh-ar/campaign-scene.js`와 `models/`의 입체 모델, 조명과 시간축을 공유합니다. 거리 배경과 정적 포스터를 제외한 주인공은 실제 3D입니다. WebGL 미지원 시에는 포스터가 남습니다.
+- `#tide`, `#zest`, `#bloom`, `#runway`, `#woongdee`는 집행 실적이 아닌 독립 콘셉트입니다. 홈의 기존 캠페인 링크는 같은 언어의 기획 페이지로 연결됩니다. 기획 페이지와 카메라는 `assets/virtual-ooh-ar/campaign-scene.js`와 `models/`의 입체 모델, 조명과 시간축을 공유합니다. 거리 배경과 정적 포스터를 제외한 주인공은 실제 3D입니다. WebGL 미지원 시에는 포스터가 남습니다.
 - `virtual-ooh-ar.html?campaign=zest`와 같이 열면 해당 장면부터 시작합니다. 기존 `sign`, `product`도 유지됩니다. `&view=ar` 또는 `&view=desk`로 레이아웃을 지정할 수 있습니다.
 - 기본 모드는 GPS 없이 탭한 방향에 연출을 띄웁니다. 기기 회전은 반영하지만 이동 거리나 벽·바닥을 측정하지 않습니다. 동작 센서 없이 시작하면 화면 고정 방식입니다. 별도 GPS 버튼만 위치 권한을 요청합니다. 실제 배포 전 iOS Safari와 Android Chrome에서 카메라 허용/거부, 회전·재배치·재생, 종료 시 카메라 해제를 확인합니다.
 - 카메라 페이지의 미리보기는 드래그·좌우 방향키, 배치 후에는 드래그·핀치로 제품을 돌리거나 크기를 조절합니다. WebXR `immersive-ar` 지원 기기에는 5개 작품에 한해 별도 바닥 배치 버튼이 나타납니다. `hit-test`를 허용하면 실제 수평면을 찾아 링이 표시됩니다. 탭해서 놓고 걸어 보세요. 다음 탭은 이동입니다. 세션 간 저장, 건물 인식이나 실측 깊이 가림은 하지 않습니다.

@@ -65,10 +65,34 @@ function media(item, eager, extraClass) {
   return `<img class="${klass}" src="${escapeHtml(src)}" alt="${escapeHtml(item.alt)}" width="1200" height="900" loading="${loading}"${priority}>`;
 }
 
-function showcase(data, detail) {
+function studio(data) {
+  const {film, showcase} = data;
+  const frames = film.frames.map(({file, alt}) => ({
+    src: '/assets/films/' + escapeHtml(file), alt: escapeHtml(alt),
+  }));
+  const framesHtml = frames.map(({src, alt}, i) =>
+    `<img src="${src}" alt="${alt}" width="1920" height="1080" ${i ? 'aria-hidden="true" fetchpriority="low"' : 'fetchpriority="high"'}>`).join('\n');
+  const stripHtml = frames.map(({src, alt}, i) =>
+    `<a href="${src}" data-art="still" aria-current="${!i}"><img src="${src}" alt="${alt}" ${i ? 'fetchpriority="low"' : ''}></a>`).join('\n');
+  const citiesHtml = data.visuals.scenes.map(({id, alt}, i) => {
+    const {name, location} = showcase.items.find(item => item.id === id);
+    const street = `/assets/campaigns/${id}-street.webp`;
+    return `<article data-concept="${id}">
+      <a class="city" href="${street}" data-art="city">
+        <img src="${street}" loading="lazy" width="1280" height="720" alt="${escapeHtml(alt)}">
+        <span>0${i + 1} &nbsp; / &nbsp; ${escapeHtml(location)}</span>
+      </a>
+      <h3>${escapeHtml(name)}</h3>
+      <a class="concept-link" href="${showcase.url}#${id}">${escapeHtml(data.visuals.concept)} ↗</a>
+      <a class="ar-link" href="${showcase.ar}?campaign=${id}">${escapeHtml(showcase.try)} ↗</a>
+    </article>`;
+  }).join('\n');
+  return {framesHtml, stripHtml, frameCount: String(frames.length).padStart(2, '0'), citiesHtml};
+}
+
+function showcase(data) {
   const s = data.showcase;
-  const fragments = { stageHtml: '', reelHtml: '', galleryHtml: '', briefHtml: '' };
-  if (detail) fragments.briefHtml = '<section class="wrap brief" id="brief">';
+  const fragments = { stageHtml: '', reelHtml: '', galleryHtml: '', briefHtml: '<section class="wrap brief" id="brief">' };
   s.items.forEach((item, index) => {
     const { id, name, location, category, hook, alt, idea, action, metric } =
       Object.fromEntries(Object.entries(item).map(([k, v]) => [k, escapeHtml(v)]));
@@ -77,16 +101,14 @@ function showcase(data, detail) {
     const src = `/assets/campaigns/${id}.webp`;
     const inquiry = `${data.emailMailto}?subject=${encodeURIComponent(item.name + ' — ' + s.request)}`;
     const visibility = `data-scene="${id}"${index ? ' hidden' : ''}`;
-    const destination = detail ? `${s.ar}?campaign=${id}` : page;
     fragments.stageHtml += `
       <div ${visibility}>
-        <p class="eyebrow">${escapeHtml(s.name)} / ${escapeHtml(s.concept)} ${number} &nbsp;·&nbsp; ${location}${detail ? '' : ' · ' + name}</p>
-        <h1>${detail ? name : hook}</h1>
-        <p class="stage-lede">${detail ? hook : escapeHtml(data.hero.sub)}</p>
+        <p class="eyebrow">${escapeHtml(s.name)} / ${escapeHtml(s.concept)} ${number} &nbsp;·&nbsp; ${location}</p>
+        <h1>${name}</h1>
+        <p class="stage-lede">${hook}</p>
         <div class="stage-links">
-          <a class="stage-cta" href="${destination}" data-event="${detail ? 'ar' : 'explore'}">${escapeHtml(detail ? s.try : data.hero.primaryCta)} <span>↗</span></a>
-          ${detail ? `<a href="#brief">${escapeHtml(s.more)} ↓</a>` :
-            `<a href="${s.ar}?campaign=${id}" data-event="ar">${escapeHtml(s.try)} ↗</a>`}
+          <a class="stage-cta" href="${s.ar}?campaign=${id}" data-event="ar">${escapeHtml(s.try)} <span>↗</span></a>
+          <a href="#brief">${escapeHtml(s.more)} ↓</a>
         </div>
       </div>`;
     fragments.reelHtml += `
@@ -99,8 +121,7 @@ function showcase(data, detail) {
         <span>${category} / ${location}</span>
         <h3>${name} <span aria-hidden="true">↗</span></h3>
       </a>`;
-    if (detail) {
-      fragments.briefHtml += `
+    fragments.briefHtml += `
         <article ${visibility}>
           <p class="section-label">${category} / ${location}</p>
           <h2>${name} · ${category}</h2>
@@ -109,15 +130,15 @@ function showcase(data, detail) {
           <p class="brief-note">${escapeHtml(s.note)}</p>
           <a class="cta" data-event="inquiry" data-source="brief" href="${inquiry}">${escapeHtml(s.request)} ↗</a>
         </article>`;
-    }
   });
-  if (detail) fragments.briefHtml += '</section>';
+  fragments.briefHtml += '</section>';
   return fragments;
 }
 
 function prepare(data, detail) {
-  const meta = { ...data.meta };
-  const view = { ...data, meta, ...showcase(data, detail),
+  const meta = { ...data.meta, width: 1920, height: 1080 };
+  const view = { ...data, meta, ...(detail ? showcase(data) : studio(data)),
+    entry: detail ? '/assets/campaigns/stage.js' : '/assets/films/studio.js',
     email: data.emailMailto.slice('mailto:'.length),
     portfolioUrl: 'https://lilysummer.github.io/Page/' + (data.lang === 'ko' ? 'ko/' : ''),
     projectMailto: `${data.emailMailto}?subject=${encodeURIComponent(data.header.cta)}`,
@@ -126,6 +147,10 @@ function prepare(data, detail) {
     koUrl: detail ? '/campaigns.html' : '/ko/',
   };
   if (detail) {
+    meta.ogImage = '/assets/campaigns/tide.webp';
+    meta.ogImageAlt = data.showcase.items[0].alt;
+    meta.width = 1280;
+    meta.height = 720;
     meta.title = data.showcase.title;
     meta.description = data.showcase.description;
     view.canonical = 'https://epispace.kr' + data.showcase.url;
@@ -217,7 +242,8 @@ function main() {
     ['en/campaigns.html', en, true]
   ];
   pages.forEach(([file, data, detail]) => {
-    const layout = detail ? template.replace(/<!-- home:start -->[\s\S]*?<!-- home:end -->/, '') : template;
+    const layout = template.replace(/<!-- (home|campaign):start -->([\s\S]*?)<!-- \1:end -->/g,
+      (_, section, body) => (section === 'campaign') === Boolean(detail) ? body : '');
     const html = render(layout, prepare(data, detail)).replace(/[ \t]+$/gm, '');
     if (/\{\{/.test(html)) throw new Error(file + ' still has template markers');
     assertCopy(html, file);

@@ -35,6 +35,24 @@ for (const lang of ['ko', 'en']) {
   const home = lang === 'en' ? '/' : '/ko/';
   const page = `${prefix}campaigns.html`;
   const viewer = `${prefix}virtual-ooh-ar.html`;
+  test(`${lang}: the film, stills and AI streets work without loading WebGL on home`, () => {
+    const {film, visuals, nav} = JSON.parse(read(`content/${lang}.json`));
+    const index = read(`${home.slice(1)}index.html`);
+    assert.doesNotMatch(index, /three\.module\.js|campaigns\/stage\.js|<iframe[^>]+src=/);
+    assert.match(index, /data-watch href="https:\/\/youtu\.be\/29B5qxngLf8"/);
+    assert.match(index, /<dialog class="screening"/);
+    assert.equal((index.match(/data-art="still"/g) || []).length, 4);
+    assert.equal((index.match(/data-art="city"/g) || []).length, 5);
+    assert.deepEqual(visuals.scenes.map(({id}) => id).sort(), [...ids].sort());
+    for (const {href} of nav) assert.ok(index.includes(`id="${href.slice(1)}"`));
+    for (const {file,alt} of film.frames) {
+      assert.ok(index.includes(`src="/assets/films/${file}" alt="${alt}"`));
+      assert.ok(readFileSync('assets/films/' + file).length > 0);
+    }
+    assert.ok(readFileSync('assets/films/woongdee-poster.webp').length > 0);
+    assert.ok(index.includes('property="og:image" content="https://epispace.kr/assets/films/woongdee-still-03.jpg"'));
+    assert.ok(read(page.slice(1)).includes('property="og:image" content="https://epispace.kr/assets/campaigns/tide.webp"'));
+  });
   test(`${lang}: every concept has artwork, brief, localized camera handoff and contact`, () => {
     const {showcase} = JSON.parse(read(`content/${lang}.json`));
     assert.deepEqual(showcase.items.map(item => item.id), ids);
@@ -46,9 +64,9 @@ for (const lang of ['ko', 'en']) {
     const portfolio = 'https://lilysummer.github.io/Page/';
     const localized = portfolio + home.slice(1);
     assert.ok(read(prefix.slice(1) + 'news.html').includes(`href="${localized}work_epispace.html"`));
+    assert.ok(brief.includes(`aria-haspopup="dialog" aria-label="${showcase.cinema}"`));
+    assert.ok(brief.includes(`data-close aria-label="${showcase.close}"`));
     for (const html of [index, brief]) {
-      assert.ok(html.includes(`aria-haspopup="dialog" aria-label="${showcase.cinema}"`));
-      assert.ok(html.includes(`data-close aria-label="${showcase.close}"`));
       const studio = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
       assert.equal(studio.founder['@id'], portfolio + '#artist');
       assert.equal(studio.founder.url, localized);
@@ -63,12 +81,13 @@ for (const lang of ['ko', 'en']) {
       assert.ok(brief.includes(`href="${viewer}?campaign=${id}"`));
       const inquiry = `mailto:contact@epispace.kr?subject=${encodeURIComponent(name + ' — ' + showcase.request)}`;
       assert.ok(brief.includes(`href="${inquiry}"`));
-      assert.ok(index.includes(`data-select="${id}" data-inquiry="${inquiry}"`));
+      assert.ok(brief.includes(`data-select="${id}" data-inquiry="${inquiry}"`));
+      assert.ok(index.includes(`href="/assets/campaigns/${id}-street.webp" data-art="city"`));
       assert.ok(brief.includes(metric));
       assert.ok(ar.includes(`data-ad-kind="${id}"`));
       assert.ok(ar.includes('id="btn-surface"'));
       const thumb = `/assets/campaigns/${id}-thumb.webp`;
-      assert.ok(index.includes(thumb) && brief.includes(thumb));
+      assert.ok(brief.includes(thumb));
       assert.ok(read('assets/virtual-ooh-ar/ooh-ar.css').includes(thumb));
       for (const layer of ['', '-street', '-thumb']) {
         const bytes = readFileSync(`assets/campaigns/${id}${layer}.webp`);

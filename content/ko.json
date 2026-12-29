@@ -8,10 +8,10 @@
   "demoMailto": "mailto:contact@epispace.kr?subject=%EA%B4%91%EC%9E%A5%20%EB%8D%B0%EB%AA%A8%20%EC%9A%94%EC%B2%AD",
   "emailMailto": "mailto:contact@epispace.kr",
   "meta": {
-    "title": "Epispace — 보고, 찍고, 그 자리에 들어가는 로컬 마케팅",
-    "description": "제주와 밴쿠버를 잇는 에피스페이스. 가상옥외광고, 숏폼 영상, WebAR로 브랜드와 장소를 직접 경험하게 합니다.",
-    "ogImage": "/assets/campaigns/tide.webp",
-    "ogImageAlt": "도심을 헤엄치는 빛의 고래"
+    "title": "에피스페이스 — AI 영화와 인터랙티브 스튜디오",
+    "description": "제주와 밴쿠버를 잇는 에피스페이스. AI 단편영화 웅디부터 가상옥외광고와 WebAR까지, 스크린과 실제 공간을 오가는 작업을 소개합니다.",
+    "ogImage": "/assets/films/woongdee-still-03.jpg",
+    "ogImageAlt": "빨간 풍선과 오래된 가방을 지키는 웅디"
   },
   "header": {
     "logo": "Epispace",
@@ -21,20 +21,20 @@
   },
   "nav": [
     {
-      "href": "/campaigns.html",
-      "label": "가상옥외광고"
+      "href": "#film",
+      "label": "영화"
+    },
+    {
+      "href": "#visuals",
+      "label": "AI 비주얼"
     },
     {
       "href": "#work",
-      "label": "프로젝트"
+      "label": "WebAR"
     },
     {
       "href": "#firm",
-      "label": "서비스"
-    },
-    {
-      "href": "#offer",
-      "label": "협업 유형"
+      "label": "스튜디오"
     }
   ],
   "langs": [
@@ -51,32 +51,16 @@
       "hreflang": "ko"
     }
   ],
-  "hero": {
-    "sub": "영상에서 본 장면을 내 거리로 불러오세요. 에피스페이스는 숏폼과 3D WebAR을 잇는 가상옥외광고를 만듭니다.",
-    "primaryCta": "캠페인 살펴보기"
-  },
-  "workHeading": "현장에서 만나는 작업",
-  "workLead": "제주에서 시작한 실험부터 휴대폰으로 열어 보는 거리 체험까지.",
+  "workHeading": "거리에서 만나는 작품",
+  "workLead": "미술관과 축제, 비 온 뒤의 골목을 무대로 한 인터랙티브 작업입니다.",
   "work": [
     {
-      "href": "/lee.html",
-      "tag": "AR · 서귀포",
-      "title": "서귀포의 환상",
-      "body": "이중섭의 그림을 눈앞 공간에 띄운 초기 AR.",
-      "image": "/assets/news/youth-camp.jpg",
-      "alt": "바닷가의 서귀포의 환상 천막",
-      "frame": "frame-work",
-      "fit": "cover",
-      "ratioNote": "",
-      "swatch": ""
-    },
-    {
-      "href": "/ar.html",
-      "tag": "WebXR · 미술관",
-      "title": "이중섭 미술관",
-      "body": "미술관 자리에서 NFC와 AR로 연 실험.",
-      "image": "/assets/home/hero-ar.jpg",
-      "alt": "이중섭이 살던 방에서 휴대폰을 든 사람",
+      "href": "/rain-portal-ar.html",
+      "tag": "AR · 장면",
+      "title": "Beneath the Rain",
+      "body": "비 오는 장면을 카메라 위에 엽니다.",
+      "image": "/assets/home/rain.webp",
+      "alt": "웅덩이 속 빛나는 캐릭터 웅디",
       "frame": "frame-work",
       "fit": "cover",
       "ratioNote": "",
@@ -95,24 +79,12 @@
       "swatch": ""
     },
     {
-      "href": "/virtual-ooh-ar.html",
-      "tag": "WebAR · Virtual OOH",
-      "title": "내 거리에서 만나는 광고",
-      "body": "다섯 가지 3D 캠페인을 돌려 보고 내 주변에 띄워 보세요.",
-      "image": "/assets/campaigns/zest.webp",
-      "alt": "제주 골목 위로 감귤과 함께 터지는 귤빛 소다",
-      "frame": "frame-work",
-      "fit": "cover",
-      "ratioNote": "",
-      "swatch": ""
-    },
-    {
-      "href": "/rain-portal-ar.html",
-      "tag": "AR · 장면",
-      "title": "Beneath the Rain",
-      "body": "비 오는 장면을 카메라 위에 엽니다.",
-      "image": "/assets/home/rain.webp",
-      "alt": "웅덩이 속 빛나는 캐릭터 웅디",
+      "href": "/ar.html",
+      "tag": "WebXR · 미술관",
+      "title": "이중섭 미술관",
+      "body": "미술관 자리에서 NFC와 AR로 연 실험.",
+      "image": "/assets/home/hero-ar.jpg",
+      "alt": "이중섭이 살던 방에서 휴대폰을 든 사람",
       "frame": "frame-work",
       "fit": "cover",
       "ratioNote": "",
@@ -129,40 +101,52 @@
       "fit": "cover",
       "ratioNote": "",
       "swatch": ""
+    },
+    {
+      "href": "/lee.html",
+      "tag": "AR · 서귀포",
+      "title": "서귀포의 환상",
+      "body": "이중섭의 그림을 눈앞 공간에 띄운 초기 AR.",
+      "image": "/assets/news/youth-camp.jpg",
+      "alt": "바닷가의 서귀포의 환상 천막",
+      "frame": "frame-work",
+      "fit": "cover",
+      "ratioNote": "",
+      "swatch": ""
     }
   ],
-  "firmHeading": "브랜드를 만나는 세 가지 방법",
-  "firmLead": "짧은 영상으로 관심을 모으고, 거리에서 참여를 이끌고, 캐릭터로 기억에 남깁니다.",
+  "firmHeading": "AI 영화와 인터랙티브 스튜디오",
+  "firmLead": "에피스페이스는 제주와 밴쿠버에서 영화와 이미지를 만들고, 그 장면을 관객의 거리로 옮깁니다.",
   "firm": [
     {
       "idx": "01",
-      "title": "가상옥외광고와 숏폼",
-      "body": "익숙한 거리에 상상 속 제품을 합성하거나, 현장에서 브랜드의 이야기를 촬영합니다. 릴스·틱톡·쇼츠에 맞춰 연출합니다.",
-      "from": "제품 출시 · 지역 축제 · 팝업",
-      "image": "/assets/campaigns/bloom.webp",
-      "alt": "작약이 피어난 서울 거리 한가운데 거대한 향수병",
+      "title": "AI 영화와 이미지",
+      "body": "한 장면의 색과 구도에서 출발해 캐릭터를 만들고, 이야기가 있는 단편과 브랜드 필름으로 연출합니다.",
+      "from": "단편영화 · 브랜드 필름 · 화보",
+      "image": "/assets/films/woongdee-still-01.jpg",
+      "alt": "비에 젖은 횡단보도에 멈춰 선 사람",
       "frame": "frame-firm",
       "fit": "cover",
       "ratioNote": "16:9"
     },
     {
       "idx": "02",
-      "title": "거리가 이야기합니다. 앱은 없습니다.",
-      "body": "브라우저 WebAR 트레일과 포토존. 그 자리의 NFC·QR을 찍으면 숨은 이야기가 나옵니다. 광장, 상점가, 축제 터용입니다.",
-      "from": "미술관 NFC, 벚꽃, 가상 OOH, 비 장면에서 자랐습니다",
-      "image": "/assets/news/service-screens.jpg",
-      "alt": "이중섭거리 WebAR 화면",
+      "title": "가상옥외광고와 WebAR",
+      "body": "거리의 원근과 빛에 맞춰 제품이 등장하는 장면을 설계합니다. 관객은 QR이나 NFC로 카메라를 열어 자신의 공간에 직접 배치해 볼 수 있습니다.",
+      "from": "제품 출시 · 팝업 · 축제",
+      "image": "/assets/campaigns/woongdee-street.webp",
+      "alt": "비가 그친 밴쿠버 골목의 가로등",
       "frame": "frame-firm",
       "fit": "cover",
       "ratioNote": "16:9"
     },
     {
       "idx": "03",
-      "title": "캠페인 뒤에도 남는 캐릭터.",
-      "body": "예산이 끝나도 상권·브랜드의 얼굴이 남도록 하는 선택 IP입니다. 웅디로 시작하거나, 그 자리만의 캐릭터를 맡길 수 있습니다.",
-      "from": "LOOK DOWN과 웅디 단편에서 자랐습니다",
-      "image": "/assets/news/lookdown.jpg",
-      "alt": "바닥 웅덩이에서 올려다보는 웅디",
+      "title": "오리지널 캐릭터",
+      "body": "웅디의 물웅덩이처럼 캐릭터가 사는 세계를 함께 만듭니다. 스크린에서 만난 캐릭터가 실제 장소에서 관객에게 반응합니다.",
+      "from": "WOONGDEE · LOOK DOWN",
+      "image": "/assets/films/woongdee-still-02.jpg",
+      "alt": "휴대폰 너머로 웅디를 만나는 순간",
       "frame": "frame-firm",
       "fit": "cover",
       "ratioNote": "1:1"
@@ -223,12 +207,12 @@
     }
   ],
   "cta": {
-    "title": "어떤 장소를 상상하시나요?",
+    "title": "어떤 장면을 함께 만들까요?",
     "watch": "광고 콘셉트 보기",
     "demo": "광장 10분 대면 데모",
     "email": "이메일"
   },
-  "footer": "Epispace — 로컬 마케팅 펌 · 제주에서 밴쿠버로",
+  "footer": "Epispace — AI Film & Immersive Creative Studio",
   "address": "제주특별자치도 서귀포시 중정로 86, 3층 302-D호",
   "legal": "대표 윤수련 · 사업자등록번호 308-16-32557",
   "showcase": {
@@ -314,5 +298,70 @@
       }
     ]
   },
-  "creator": "윤수련 포트폴리오"
+  "creator": "윤수련 포트폴리오",
+  "film": {
+    "video": "29B5qxngLf8",
+    "type": "AI 애니메이션 단편",
+    "watch": "영화 보기",
+    "stills": "영화 스틸",
+    "expand": "스틸 크게 보기",
+    "about": "영화 소개",
+    "poster": "웅디가 빨간 풍선을 돌려주는 영화 포스터",
+    "credit": "오리지널 IP  /  연출 윤수련",
+    "line": "비가 그치면, 잃어버린 것들은 어디로 갈까?",
+    "story": "물웅덩이 아래에서 웅디는 사람들이 잊고 간 물건을 지킨다. 어느 날, 아이가 놓친 빨간 풍선 하나가 수면 위로 떠오른다.",
+    "selected": "영화제 공식 선정",
+    "meet": "WebAR로 웅디 만나기",
+    "viewer": "작품 감상",
+    "close": "닫기",
+    "youtube": "YouTube에서 보기",
+    "prev": "이전 이미지",
+    "next": "다음 이미지",
+    "frames": [
+      {
+        "file": "woongdee-still-03.jpg",
+        "alt": "빨간 풍선과 오래된 가방을 지키는 웅디"
+      },
+      {
+        "file": "woongdee-still-01.jpg",
+        "alt": "비에 젖은 횡단보도에 멈춰 선 사람"
+      },
+      {
+        "file": "woongdee-still-02.jpg",
+        "alt": "휴대폰 너머로 웅디를 만나는 순간"
+      },
+      {
+        "file": "woongdee-still-04.jpg",
+        "alt": "노을이 비친 물웅덩이 속 빨간 풍선"
+      }
+    ]
+  },
+  "visuals": {
+    "type": "AI Visuals  /  Virtual OOH",
+    "title": "도시의 빛",
+    "intro": "가상옥외광고를 위해 AI로 만든 거리 풍경입니다. 이미지를 눌러 원본을 보거나, 같은 거리에 놓인 3D 콘셉트를 살펴보세요.",
+    "concept": "3D 콘셉트",
+    "scenes": [
+      {
+        "id": "tide",
+        "alt": "밴쿠버의 젖은 도로에 비친 푸른 빌딩"
+      },
+      {
+        "id": "bloom",
+        "alt": "해질녘 서울의 횡단보도"
+      },
+      {
+        "id": "zest",
+        "alt": "제주 바다로 내려가는 골목"
+      },
+      {
+        "id": "runway",
+        "alt": "밀라노 광장의 긴 그림자"
+      },
+      {
+        "id": "woongdee",
+        "alt": "비가 그친 밴쿠버 골목의 가로등"
+      }
+    ]
+  }
 }

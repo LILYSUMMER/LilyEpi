@@ -8,10 +8,10 @@
   "demoMailto": "mailto:contact@epispace.kr?subject=Plaza%20demo%20request",
   "emailMailto": "mailto:contact@epispace.kr",
   "meta": {
-    "title": "Epispace — Local marketing people can see, scan, and step into",
-    "description": "Epispace creates virtual outdoor campaigns, short films and interactive WebAR experiences for brands and places, from Jeju to Vancouver.",
-    "ogImage": "/assets/campaigns/tide.webp",
-    "ogImageAlt": "A luminous whale swimming through Vancouver"
+    "title": "Epispace — AI Film & Immersive Creative Studio",
+    "description": "AI films, original characters and interactive experiences by Epispace, between Jeju and Vancouver. Watch WOONGDEE and explore our visual studies, virtual OOH and WebAR projects.",
+    "ogImage": "/assets/films/woongdee-still-03.jpg",
+    "ogImageAlt": "Woongdee watching over a red balloon and a suitcase"
   },
   "header": {
     "logo": "Epispace",
@@ -21,20 +21,20 @@
   },
   "nav": [
     {
-      "href": "/en/campaigns.html",
-      "label": "Virtual OOH"
+      "href": "#film",
+      "label": "Film"
+    },
+    {
+      "href": "#visuals",
+      "label": "AI Visuals"
     },
     {
       "href": "#work",
-      "label": "Work"
+      "label": "WebAR"
     },
     {
       "href": "#firm",
-      "label": "Services"
-    },
-    {
-      "href": "#offer",
-      "label": "Formats"
+      "label": "Studio"
     }
   ],
   "langs": [
@@ -51,32 +51,16 @@
       "hreflang": "ko"
     }
   ],
-  "hero": {
-    "sub": "See it in a short film. Bring it to your street. We turn virtual outdoor campaigns into 3D WebAR experiences you can place with a tap.",
-    "primaryCta": "Explore campaigns"
-  },
-  "workHeading": "In the field",
-  "workLead": "From our first experiments in Jeju to experiences you can open on your phone.",
+  "workHeading": "Works in the street",
+  "workLead": "Interactive projects for museums, festivals and rain-soaked streets.",
   "work": [
     {
-      "href": "/lee.html",
-      "tag": "AR · Seogwipo",
-      "title": "Fantasy of Seogwipo",
-      "body": "Lee Jung-seob’s picture in the space in front of you.",
-      "image": "/assets/news/youth-camp.jpg",
-      "alt": "The Fantasy of Seogwipo tent by the sea",
-      "frame": "frame-work",
-      "fit": "cover",
-      "ratioNote": "",
-      "swatch": ""
-    },
-    {
-      "href": "/ar.html",
-      "tag": "WebXR · Museum",
-      "title": "Lee Jung-seob Museum",
-      "body": "NFC + AR on a phone, opened at the museum.",
-      "image": "/assets/home/hero-ar.jpg",
-      "alt": "A phone held up inside Lee Jung-seob’s room",
+      "href": "/rain-portal-ar.html",
+      "tag": "AR · Scene",
+      "title": "Beneath the Rain",
+      "body": "A rain scene that opens on the camera.",
+      "image": "/assets/home/rain.webp",
+      "alt": "Woongdee beneath the surface of a puddle",
       "frame": "frame-work",
       "fit": "cover",
       "ratioNote": "",
@@ -95,24 +79,12 @@
       "swatch": ""
     },
     {
-      "href": "/en/virtual-ooh-ar.html",
-      "tag": "WebAR · Virtual OOH",
-      "title": "Outdoor ads in your camera",
-      "body": "Turn five 3D campaigns around and place them in your surroundings.",
-      "image": "/assets/campaigns/zest.webp",
-      "alt": "A burst of Jeju citrus around an oversized soda can",
-      "frame": "frame-work",
-      "fit": "cover",
-      "ratioNote": "",
-      "swatch": ""
-    },
-    {
-      "href": "/rain-portal-ar.html",
-      "tag": "AR · Scene",
-      "title": "Beneath the Rain",
-      "body": "A rain scene that opens on the camera.",
-      "image": "/assets/home/rain.webp",
-      "alt": "Woongdee beneath the surface of a puddle",
+      "href": "/ar.html",
+      "tag": "WebXR · Museum",
+      "title": "Lee Jung-seob Museum",
+      "body": "NFC + AR on a phone, opened at the museum.",
+      "image": "/assets/home/hero-ar.jpg",
+      "alt": "A phone held up inside Lee Jung-seob’s room",
       "frame": "frame-work",
       "fit": "cover",
       "ratioNote": "",
@@ -129,40 +101,52 @@
       "fit": "cover",
       "ratioNote": "",
       "swatch": ""
+    },
+    {
+      "href": "/lee.html",
+      "tag": "AR · Seogwipo",
+      "title": "Fantasy of Seogwipo",
+      "body": "Lee Jung-seob’s picture in the space in front of you.",
+      "image": "/assets/news/youth-camp.jpg",
+      "alt": "The Fantasy of Seogwipo tent by the sea",
+      "frame": "frame-work",
+      "fit": "cover",
+      "ratioNote": "",
+      "swatch": ""
     }
   ],
-  "firmHeading": "What we make",
-  "firmLead": "Short films for discovery, interactive streets for participation and characters that people remember.",
+  "firmHeading": "AI Film & Immersive Creative Studio",
+  "firmLead": "From Jeju and Vancouver, Epispace makes films and images, then brings their characters and stories into the streets.",
   "firm": [
     {
       "idx": "01",
-      "title": "Virtual OOH and short films",
-      "body": "We create the shot that stops the scroll, from an impossible product reveal over a street to a short film shot at your venue.",
-      "from": "Product launches · Festivals · Pop-ups",
-      "image": "/assets/campaigns/bloom.webp",
-      "alt": "A crystal perfume bottle framed by giant pink peonies",
+      "title": "AI films & imagery",
+      "body": "We develop characters, colour and composition from a single frame, then direct and edit short films and brand stories.",
+      "from": "Shorts · Brand films · Editorial imagery",
+      "image": "/assets/films/woongdee-still-01.jpg",
+      "alt": "A figure standing still at a rainy crossing",
       "frame": "frame-firm",
       "fit": "cover",
       "ratioNote": "16:9"
     },
     {
       "idx": "02",
-      "title": "The street tells its story. No app.",
-      "body": "WebAR trails and photo zones in the browser. Scan NFC or QR at the spot — the hidden story appears. Built for plazas, shopping streets, and festival sites.",
-      "from": "Grew from museum NFC, cherry blossom, virtual OOH, rain",
-      "image": "/assets/news/service-screens.jpg",
-      "alt": "WebAR screens from the Lee Jung-seob Street trail",
+      "title": "Virtual OOH & WebAR",
+      "body": "We stage a product in the light and perspective of a street. A QR code or NFC tag lets people place it in their own surroundings.",
+      "from": "Product launches · Pop-ups · Festivals",
+      "image": "/assets/campaigns/woongdee-street.webp",
+      "alt": "Streetlights in a Vancouver alley after rain",
       "frame": "frame-firm",
       "fit": "cover",
       "ratioNote": "16:9"
     },
     {
       "idx": "03",
-      "title": "A character that outlives the campaign.",
-      "body": "Optional IP so a district or brand keeps a face after the budget ends. Start with Woongdee, or commission one for your place.",
-      "from": "Grew from LOOK DOWN and the Woongdee short film",
-      "image": "/assets/news/lookdown.jpg",
-      "alt": "Woongdee looking up from a puddle on the floor",
+      "title": "Original characters",
+      "body": "We build a world around each character, like the one beneath Woongdee’s puddle. A character first seen on screen can respond to visitors on location.",
+      "from": "WOONGDEE · LOOK DOWN",
+      "image": "/assets/films/woongdee-still-02.jpg",
+      "alt": "A hand reaching out to Woongdee on a phone screen",
       "frame": "frame-firm",
       "fit": "cover",
       "ratioNote": "1:1"
@@ -223,12 +207,12 @@
     }
   ],
   "cta": {
-    "title": "Which street is yours?",
+    "title": "What shall we make together?",
     "watch": "View concepts",
     "demo": "Book a 10-min plaza demo",
     "email": "Email"
   },
-  "footer": "Epispace — local marketing firm · Jeju → Vancouver",
+  "footer": "Epispace — AI Film & Immersive Creative Studio",
   "address": "302-D, 3F, 86 Jungjeong-ro, Seogwipo, Jeju",
   "legal": "Sooryeon Yoon · Korean business registration 308-16-32557",
   "showcase": {
@@ -314,5 +298,70 @@
       }
     ]
   },
-  "creator": "Sooryun Yoon · Portfolio"
+  "creator": "Sooryun Yoon · Portfolio",
+  "film": {
+    "video": "29B5qxngLf8",
+    "type": "AI animated short",
+    "watch": "Watch film",
+    "stills": "Film stills",
+    "expand": "Expand still",
+    "about": "About the film",
+    "poster": "Film poster of Woongdee returning the red balloon",
+    "credit": "Original IP  /  A film by Sooryun Yoon",
+    "line": "When the rain stops, where do lost things go?",
+    "story": "Beneath a city puddle, Woongdee looks after the things people leave behind. One day, a child’s lost red balloon floats to the surface.",
+    "selected": "Official selections",
+    "meet": "Meet Woongdee in WebAR",
+    "viewer": "Media viewer",
+    "close": "Close",
+    "youtube": "Watch on YouTube",
+    "prev": "Previous image",
+    "next": "Next image",
+    "frames": [
+      {
+        "file": "woongdee-still-03.jpg",
+        "alt": "Woongdee watching over a red balloon and a suitcase"
+      },
+      {
+        "file": "woongdee-still-01.jpg",
+        "alt": "A figure standing still at a rainy crossing"
+      },
+      {
+        "file": "woongdee-still-02.jpg",
+        "alt": "A hand reaching out to Woongdee on a phone screen"
+      },
+      {
+        "file": "woongdee-still-04.jpg",
+        "alt": "A red balloon reflected in a puddle at sunset"
+      }
+    ]
+  },
+  "visuals": {
+    "type": "AI Visuals  /  Virtual OOH",
+    "title": "City light studies",
+    "intro": "AI-generated streets for five virtual outdoor campaigns. Open a still to study the light, or see the 3D concept in the same setting.",
+    "concept": "3D concept",
+    "scenes": [
+      {
+        "id": "tide",
+        "alt": "Blue towers reflected on wet pavement in Vancouver"
+      },
+      {
+        "id": "bloom",
+        "alt": "A Seoul crossing at sunset"
+      },
+      {
+        "id": "zest",
+        "alt": "A Jeju street leading to the sea"
+      },
+      {
+        "id": "runway",
+        "alt": "Long shadows on a Milan square"
+      },
+      {
+        "id": "woongdee",
+        "alt": "Streetlights in a Vancouver alley after rain"
+      }
+    ]
+  }
 }
