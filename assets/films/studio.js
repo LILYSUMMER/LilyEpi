@@ -116,7 +116,10 @@ if (dialog.showModal) {
     }
   }
   for (const link of stills) link.addEventListener('click', () => showStill(link.querySelector('img')));
-  follow(watch, () => {
+  if (location.protocol === 'file:') {
+    watch.target = '_blank';
+    watch.rel = 'noopener';
+  } else follow(watch, () => {
     image.hidden = true;
     iframe.hidden = false;
     iframe.src = `https://www.youtube-nocookie.com/embed${new URL(watch.href).pathname}?autoplay=1&playsinline=1`;

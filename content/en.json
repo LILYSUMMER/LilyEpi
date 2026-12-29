@@ -11,7 +11,7 @@
     "title": "Epispace — AI Film & Immersive Creative Studio",
     "description": "Discover films, drawings, mixed-reality exhibitions and WebAR by Epispace and Sooryun Yoon, between Jeju and Vancouver.",
     "ogImage": "/assets/selected/drawing.webp",
-    "ogImageAlt": "A frame from the AI film 내그림네그림"
+    "ogImageAlt": "A child and a blue and white bird drawing together in a sunlit classroom"
   },
   "header": {
     "logo": "Epispace",
@@ -334,12 +334,12 @@
     "items": [
       {
         "id": "drawing",
-        "title": "내그림네그림",
+        "title": "My Drawing, Your Drawing",
         "group": "film",
         "clip": true,
         "tag": "AI film · Excerpt",
-        "alt": "A frame from the AI film 내그림네그림",
-        "caption": "Silent excerpt from the AI film"
+        "alt": "A child and a blue and white bird drawing together in a sunlit classroom",
+        "caption": "내그림네그림 · A silent excerpt from the AI film."
       },
       {
         "id": "flora",
@@ -352,6 +352,8 @@
       },
       {
         "id": "mirror",
+        "still": "/assets/films/digital-mirror.webp",
+        "stillAlt": "A face fragmenting into ripples in a digital mirror",
         "title": "Find your wave",
         "group": "space",
         "clip": false,
@@ -361,11 +363,13 @@
       },
       {
         "id": "hotel",
+        "still": "/assets/films/hotel-doors.webp",
+        "stillAlt": "A door surrounded by white light in the Hotel Meta installation",
         "title": "Hotel Meta",
         "group": "space",
         "clip": true,
         "tag": "VR exhibition · 2022",
-        "alt": "Hotel Meta exhibition clip",
+        "alt": "A paper plane on the black and white Hotel Meta motion poster",
         "caption": "2022 · Four-person collaboration — Sooryun Yoon: project direction, 3D modelling and virtual environments."
       },
       {

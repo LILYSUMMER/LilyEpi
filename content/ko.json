@@ -11,7 +11,7 @@
     "title": "에피스페이스 — AI 영화와 인터랙티브 스튜디오",
     "description": "AI 영화, 드로잉, 혼합현실 전시와 WebAR. 제주와 밴쿠버를 잇는 에피스페이스와 윤수련의 작품을 만나보세요.",
     "ogImage": "/assets/selected/drawing.webp",
-    "ogImageAlt": "AI 영화 내그림네그림의 한 장면"
+    "ogImageAlt": "햇살 드는 교실에서 함께 그림을 그리는 아이와 푸른 새"
   },
   "header": {
     "logo": "Epispace",
@@ -338,8 +338,8 @@
         "group": "film",
         "clip": true,
         "tag": "AI 영화 · 발췌",
-        "alt": "AI 영화 내그림네그림의 한 장면",
-        "caption": "AI 영화에서 발췌한 무음 영상"
+        "alt": "햇살 드는 교실에서 함께 그림을 그리는 아이와 푸른 새",
+        "caption": "교실에서 아이와 새가 함께 그림을 그리는 장면. AI 영화 중 무음 발췌."
       },
       {
         "id": "flora",
@@ -352,6 +352,8 @@
       },
       {
         "id": "mirror",
+        "still": "/assets/films/digital-mirror.webp",
+        "stillAlt": "푸른 디지털 거울 속에서 물결로 흩어지는 얼굴",
         "title": "Find your wave",
         "group": "space",
         "clip": false,
@@ -361,11 +363,13 @@
       },
       {
         "id": "hotel",
+        "still": "/assets/films/hotel-doors.webp",
+        "stillAlt": "흰빛이 감싸는 호텔 메타 전시장 문",
         "title": "Hotel Meta",
         "group": "space",
         "clip": true,
         "tag": "VR 전시 · 2022",
-        "alt": "호텔 메타 전시 영상",
+        "alt": "흑백으로 만든 호텔 메타 전시 모션 포스터 속 종이비행기",
         "caption": "2022 · 4인 협업 — 윤수련: 총괄 기획, 3D 모델링, 가상 환경 구성."
       },
       {

@@ -100,6 +100,9 @@
 [data-piece=glass] { grid-column: span 7; }
 [data-piece=grass] { grid-column: span 4; }
 [data-piece=short] { grid-column: span 7; }
+.selection-grid:not(.filtered):has(> :nth-child(3):last-child) [data-piece=mirror] { grid-column: span 11; }
+.selection-grid:not(.filtered):has(> :nth-child(3):last-child) [data-piece=short] { grid-column: span 8; }
+.selection-grid:not(.filtered):has(> :nth-child(3):last-child) [data-piece=hotel] { grid-column: span 5; }
 .piece-art {
   position: relative;
   overflow: hidden;
@@ -113,6 +116,9 @@
 .piece-art video.playing { opacity: 1; }
 .piece:is(:hover,:focus-visible) .piece-art :is(img,video) { scale: 1.035; }
 [data-piece=short] img { object-position: 62% 50%; }
+[data-piece=drawing] :is(video,img) { object-position: 57% 50%; }
+.piece[data-piece=hotel]:has(video) :is(video,img), [data-piece=flora] img, [data-piece=grass] img { object-fit: contain; background: black; }
+[data-piece=grass] img { background: white; }
 .piece-label {
   display: grid;
   grid-template-columns: 1fr auto;
@@ -133,7 +139,6 @@
 .filtered .piece { grid-column: auto; }
 .filtered .piece .piece-art { height: auto; aspect-ratio: 1.35; }
 .filtered:has([data-piece=grass]:not([hidden])) .piece-art { aspect-ratio: 1; }
-.filtered :is([data-piece=grass],[data-piece=flora]) img { object-fit: contain; }
 .home [hidden] { display: none !important; }
 
 section:not(.selection) { padding-block: clamp(3.5rem, 7.5vw, 9rem); }
@@ -216,8 +221,8 @@ html:has(.screening[open]) { overflow: hidden; }
   .menu:not([hidden]) { position: absolute; z-index: 1; inset-inline: 0; }
   .selection-head { padding-block: 1.4rem 1rem; }
   .selection-grid, .selection-grid.filtered { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.6rem .8rem; }
-  .selection-grid .piece { grid-column: auto; }
-  .selection-grid:not(.filtered) .piece:first-child, .filtered [data-piece=glass] { grid-column: 1/-1; }
+  .selection-grid .piece { grid-column: auto !important; }
+  .selection-grid:not(.filtered) .piece:first-child, .filtered [data-piece=glass], .filtered .piece:only-child { grid-column: 1/-1 !important; }
   .selection-grid .piece .piece-art { height: auto; aspect-ratio: 1; }
   .selection-grid .piece[data-piece=drawing] .piece-art, .filtered .piece[data-piece=glass] .piece-art { aspect-ratio: 16/9; }
   .piece .piece-label h2 { font-size: clamp(1rem, 2.4vw, 1.4rem); }

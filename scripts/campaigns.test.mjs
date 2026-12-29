@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { register } from 'node:module';
 import { drawQR } from '../assets/virtual-ooh-ar/campaign-qr.js';
 import { assertPublicCopy } from './public-copy.js';
@@ -42,15 +42,23 @@ for (const lang of ['ko', 'en']) {
     assert.match(index, /data-watch href="https:\/\/youtu\.be\/29B5qxngLf8"/);
     assert.match(index, /<dialog class="screening"/);
     const pieces = [...index.matchAll(/data-piece="([^"]+)"/g)].map(match => match[1]);
-    assert.deepEqual(pieces, selection.items.map(({id}) => id));
+    const archive = existsSync('assets/selected');
+    assert.deepEqual(pieces, archive ? selection.items.map(({id}) => id) : ['mirror','hotel','short']);
     assert.equal(pieces.filter(id => id === 'short').length, 1);
     assert.equal(new Set(selection.items.slice(0,3).map(item => item.group)).size, 3);
     assert.deepEqual(selection.items.filter(item => item.clip).map(item => item.id), ['drawing','hotel']);
-    assert.equal((index.match(/<video muted loop playsinline preload="none"/g) || []).length, 2);
+    assert.equal((index.match(/<video muted loop playsinline preload="none"/g) || []).length, archive ? 2 : 0);
+    if (!archive) assert.doesNotMatch(index, /assets\/selected|data-filter="image"/);
     for (const item of selection.items) {
       assert.ok(item.group in selection.filters);
+      if (!pieces.includes(item.id)) continue;
       assert.ok(index.includes(`<h2>${item.title}</h2>`));
       if (item.id === 'short') continue;
+      if (!archive) {
+        assert.ok(index.includes(`src="${item.still}"`));
+        assert.ok(existsSync('.' + item.still));
+        continue;
+      }
       const src = `/assets/selected/${item.id}`;
       assert.ok(index.includes(`src="${src}.webp"`));
       assert.equal(readFileSync(`.${src}.webp`).toString('ascii',8,12),'WEBP');
@@ -70,7 +78,8 @@ for (const lang of ['ko', 'en']) {
       assert.ok(readFileSync('assets/films/' + file).length > 0);
     }
     assert.ok(readFileSync('assets/films/woongdee-poster.webp').length > 0);
-    assert.ok(index.includes('property="og:image" content="https://epispace.kr/assets/selected/drawing.webp"'));
+    const poster = archive ? 'selected/drawing' : 'films/digital-mirror';
+    assert.ok(index.includes(`property="og:image" content="https://epispace.kr/assets/${poster}.webp"`));
     assert.ok(read(page.slice(1)).includes('property="og:image" content="https://epispace.kr/assets/campaigns/tide.webp"'));
   });
   test(`${lang}: every concept has artwork, brief, localized camera handoff and contact`, () => {

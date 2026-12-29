@@ -65,12 +65,33 @@ function media(item, eager, extraClass) {
   return `<img class="${klass}" src="${escapeHtml(src)}" alt="${escapeHtml(item.alt)}" width="1200" height="900" loading="${loading}"${priority}>`;
 }
 
+// The archive cut is local until the complete set of web derivatives ships.
+// Never leave a partial gallery or links to missing videos in a clean checkout.
+function collection(data) {
+  const {items} = data.selection;
+  const folder = path.join(root, 'assets/selected');
+  if (fs.existsSync(folder)) {
+    for (const {id, clip} of items) {
+      if (id === 'short') continue;
+      for (const ext of clip ? ['mp4', 'webp'] : ['webp']) {
+        if (!fs.existsSync(path.join(folder, `${id}.${ext}`))) throw new Error(`Missing ${id}.${ext}`);
+      }
+    }
+    return items;
+  }
+  return items.filter(item => item.id === 'short' || item.still).map(item => ({
+    ...item, clip: false, cover: item.still, alt: item.stillAlt || item.alt,
+  }));
+}
+
 function studio(data) {
   const {film, showcase, selection} = data;
-  const filtersHtml = Object.entries(selection.filters).map(([key, label]) =>
+  const items = collection(data);
+  const filtersHtml = Object.entries(selection.filters).filter(([key]) =>
+    key === 'all' || items.some(item => item.group === key)).map(([key, label]) =>
     `<button type="button" data-filter="${key}" aria-pressed="${key === 'all'}">${escapeHtml(label)}</button>`).join('\n');
-  const worksHtml = selection.items.map(({id, title, tag, alt, group, clip, caption}, i) => {
-    const src = id === 'short' ? `/assets/films/${film.frames[0].file}` : `/assets/selected/${id}.webp`;
+  const worksHtml = items.map(({id, title, tag, alt, group, clip, caption, cover}, i) => {
+    const src = cover || (id === 'short' ? `/assets/films/${film.frames[0].file}` : `/assets/selected/${id}.webp`);
     const href = clip ? `/assets/selected/${id}.mp4` : id === 'short' ? `https://youtu.be/${film.video}` : src;
     const icon = clip || id === 'short' ? '<path fill="currentColor" d="M7 4v12l10-6z"/>' :
       '<path fill="none" stroke="currentColor" stroke-width="1.4" d="M4 16 16 4M5 4h11v11"/>';
@@ -101,7 +122,7 @@ function studio(data) {
       <a class="ar-link" href="${showcase.ar}?campaign=${id}">${escapeHtml(showcase.try)} ↗</a>
     </article>`;
   }).join('\n');
-  return {worksHtml, filtersHtml, stripHtml, workCount: String(selection.items.length).padStart(2, '0'), citiesHtml};
+  return {worksHtml, filtersHtml, stripHtml, workCount: String(items.length).padStart(2, '0'), citiesHtml};
 }
 
 function showcase(data) {
@@ -168,6 +189,11 @@ function prepare(data, detail) {
     meta.title = data.showcase.title;
     meta.description = data.showcase.description;
     view.canonical = 'https://epispace.kr' + data.showcase.url;
+  } else if (!fs.existsSync(path.join(root, meta.ogImage))) {
+    const mirror = data.selection.items.find(item => item.id === 'mirror');
+    meta.ogImage = mirror.still;
+    meta.ogImageAlt = mirror.stillAlt;
+    meta.height = 982;
   }
   view.metaDescriptionJson = JSON.stringify(data.meta.description);
   view.navHtml = data.nav.map((item) => {
