@@ -45,11 +45,11 @@ for (const lang of ['ko', 'en']) {
     const archive = existsSync('assets/selected');
     assert.deepEqual(pieces, archive ? selection.items.map(({id}) => id) : ['short']);
     assert.equal(pieces.filter(id => id === 'short').length, 1);
-    assert.deepEqual(selection.items.map(item => item.id), ['softwake', 'short']);
-    assert.deepEqual(selection.items.filter(item => item.clip).map(item => item.id), ['softwake', 'short']);
-    assert.equal((index.match(/<video muted loop playsinline preload="none"/g) || []).length, archive ? 2 : 0);
+    assert.deepEqual(selection.items.map(item => item.id), ['softwake', 'sixty', 'short', 'drawing', 'mirror', 'hotel', 'flora', 'glass', 'grass']);
+    assert.deepEqual(selection.items.filter(item => item.clip).map(item => item.id), ['softwake', 'sixty', 'short', 'drawing', 'hotel']);
+    assert.equal((index.match(/<video muted loop playsinline preload="none"/g) || []).length, archive ? 5 : 0);
     if (!archive) assert.doesNotMatch(index, /assets\/selected|data-filter="visual"/);
-    assert.doesNotMatch(index, /내그림네그림|My Drawing, Your Drawing|Find your wave|Hotel Meta/);
+    assert.doesNotMatch(index, /SIXTY 제품|Red Claret|After the Shift|돌심/);
     for (const item of selection.items) {
       assert.ok(item.group in selection.filters);
       if (!pieces.includes(item.id)) continue;

@@ -9,7 +9,7 @@
   "emailMailto": "mailto:contact@epispace.kr",
   "meta": {
     "title": "에피스페이스 — AI 영화와 인터랙티브 스튜디오",
-    "description": "AI 영화와 제품 영상, WebAR. 제주와 밴쿠버를 잇는 에피스페이스와 윤수련의 작품을 만나보세요.",
+    "description": "AI 영화, 제품 영상, 드로잉, 전시와 WebAR. 제주와 밴쿠버를 잇는 에피스페이스와 윤수련의 작품을 만나보세요.",
     "ogImage": "/assets/selected/softwake.webp",
     "ogImageAlt": "창가 대리석 위의 민트색 Softwake 쿨링 아이패치"
   },
@@ -350,12 +350,14 @@
   },
   "selection": {
     "title": "주요 작품",
-    "credit": "에피스페이스와 윤수련의 작업",
+    "credit": "에피스페이스와 윤수련의 개인·협업 작업",
     "filter": "작품 분류",
     "filters": {
       "all": "전체",
       "visual": "영상",
-      "film": "영화"
+      "film": "영화",
+      "image": "이미지",
+      "space": "전시"
     },
     "pause": "영상 미리보기 정지",
     "play": "영상 미리보기 재생",
@@ -372,6 +374,16 @@
         "caption": "Softwake cooling eye patches · AI로 만든 스펙 광고. 목록에서는 무음으로 반복되고, 작품을 열면 소리와 함께 재생됩니다."
       },
       {
+        "id": "sixty",
+        "title": "SIXTY",
+        "group": "visual",
+        "clip": true,
+        "play": true,
+        "tag": "AI 제품 영상 · 25초",
+        "alt": "구리 머그잔에 커피가 길게 따라지는 장면",
+        "caption": "SIXTY · 세로형 제품 영상. 목록에서는 무음으로 반복되고, 작품을 열면 소리와 함께 재생됩니다."
+      },
+      {
         "id": "short",
         "title": "WOONGDEE",
         "group": "film",
@@ -380,6 +392,66 @@
         "tag": "AI 애니메이션 · 2026",
         "alt": "비 오는 횡단보도에서 웅덩이 앞에 선 초록 코트, 물에는 그 사람과 거리가 비친다",
         "caption": "Still Here, Unreflected · 윤수련 연출 — 물웅덩이 아래에서 웅디는 사람들이 잊고 간 물건을 지킨다."
+      },
+      {
+        "id": "drawing",
+        "title": "내그림네그림",
+        "group": "film",
+        "clip": true,
+        "play": false,
+        "tag": "AI 영화 · 발췌",
+        "alt": "햇살 드는 교실에서 태블릿을 가리키는 아이와 푸른 새",
+        "caption": "교실에서 아이와 새가 함께 그림을 보는 장면. AI 영화 중 무음 발췌."
+      },
+      {
+        "id": "mirror",
+        "title": "Find your wave",
+        "group": "space",
+        "clip": false,
+        "play": false,
+        "tag": "혼합현실 개인전 · 2023",
+        "alt": "푸른 영상과 흰 조각, 나무 구조물이 있는 전시 전경",
+        "caption": "윤수련 개인전 · 2023 — 푸른 영상과 조각을 한 공간에 놓은 혼합현실 설치."
+      },
+      {
+        "id": "hotel",
+        "title": "Hotel Meta",
+        "group": "space",
+        "clip": true,
+        "play": false,
+        "tag": "VR 전시 · 2022",
+        "alt": "흑백 호텔 메타 전시 포스터 속 종이비행기",
+        "caption": "2022 · 4인 협업 — 윤수련: 총괄 기획, 3D 모델링, 가상 환경 구성."
+      },
+      {
+        "id": "flora",
+        "title": "꽃과 향",
+        "group": "image",
+        "clip": false,
+        "play": false,
+        "tag": "그래픽",
+        "alt": "검은 바탕에 향수병의 자리를 비워 둔 꽃과 잎",
+        "caption": "꽃과 잎 사이의 여백으로 드러나는 향수병의 윤곽."
+      },
+      {
+        "id": "glass",
+        "title": "유리 파편",
+        "group": "image",
+        "clip": false,
+        "play": false,
+        "tag": "영상 스틸 · 2018",
+        "alt": "빛을 받는 투명한 유리 파편",
+        "caption": "2018년 개인전 자료에서 고른 영상 스틸."
+      },
+      {
+        "id": "grass",
+        "title": "잡초",
+        "group": "image",
+        "clip": false,
+        "play": false,
+        "tag": "드로잉",
+        "alt": "흰 바탕에 검정과 연두색 선으로 그린 풀 한 포기",
+        "caption": "검정과 연두색 선으로 그린 잡초 한 포기."
       }
     ]
   }

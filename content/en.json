@@ -9,7 +9,7 @@
   "emailMailto": "mailto:contact@epispace.kr",
   "meta": {
     "title": "Epispace — AI Film & Immersive Creative Studio",
-    "description": "AI films, product films and WebAR by Epispace and Sooryun Yoon, between Jeju and Vancouver.",
+    "description": "AI films, product films, drawings, exhibitions and WebAR by Epispace and Sooryun Yoon, between Jeju and Vancouver.",
     "ogImage": "/assets/selected/softwake.webp",
     "ogImageAlt": "Mint Softwake cooling eye patches on marble by a window"
   },
@@ -350,12 +350,14 @@
   },
   "selection": {
     "title": "Selected work",
-    "credit": "Work by Epispace and Sooryun Yoon",
+    "credit": "Studio, individual and collaborative work by Epispace and Sooryun Yoon",
     "filter": "Filter work",
     "filters": {
       "all": "All",
       "visual": "Visuals",
-      "film": "Film"
+      "film": "Film",
+      "image": "Image",
+      "space": "Exhibitions"
     },
     "pause": "Pause video previews",
     "play": "Play video previews",
@@ -372,6 +374,16 @@
         "caption": "Softwake cooling eye patches · An AI-generated spec ad. The grid loop is silent; opening the work plays it with sound."
       },
       {
+        "id": "sixty",
+        "title": "SIXTY",
+        "group": "visual",
+        "clip": true,
+        "play": true,
+        "tag": "AI product film · 25s",
+        "alt": "Coffee pouring in a long stream into a copper mug",
+        "caption": "SIXTY · A vertical product film. The grid loop is silent; opening the work plays it with sound."
+      },
+      {
         "id": "short",
         "title": "WOONGDEE",
         "group": "film",
@@ -380,6 +392,66 @@
         "tag": "AI animation · 2026",
         "alt": "A green coat at a rainy crossing, with the figure and the street reflected in a puddle",
         "caption": "Still Here, Unreflected · Directed by Sooryun Yoon — Beneath a city puddle, Woongdee looks after the things people leave behind."
+      },
+      {
+        "id": "drawing",
+        "title": "My Drawing, Your Drawing",
+        "group": "film",
+        "clip": true,
+        "play": false,
+        "tag": "AI film · Excerpt",
+        "alt": "A child pointing at a tablet beside a blue and white bird in a sunlit classroom",
+        "caption": "내그림네그림 · A silent excerpt from the AI film."
+      },
+      {
+        "id": "mirror",
+        "title": "Find your wave",
+        "group": "space",
+        "clip": false,
+        "play": false,
+        "tag": "Mixed reality · 2023",
+        "alt": "A blue projection, a white sculpture and a wooden structure in a gallery",
+        "caption": "Solo exhibition by Sooryun Yoon · 2023 — A blue projection and sculpture share the same room."
+      },
+      {
+        "id": "hotel",
+        "title": "Hotel Meta",
+        "group": "space",
+        "clip": true,
+        "play": false,
+        "tag": "VR exhibition · 2022",
+        "alt": "A paper plane on the black and white Hotel Meta poster",
+        "caption": "2022 · Four-person collaboration — Sooryun Yoon: project direction, 3D modelling and virtual environments."
+      },
+      {
+        "id": "flora",
+        "title": "Floral study",
+        "group": "image",
+        "clip": false,
+        "play": false,
+        "tag": "Graphic",
+        "alt": "Flowers and leaves frame the silhouette of a perfume bottle",
+        "caption": "A perfume bottle drawn in the space between blooms."
+      },
+      {
+        "id": "glass",
+        "title": "Glass fragments",
+        "group": "image",
+        "clip": false,
+        "play": false,
+        "tag": "Video still · 2018",
+        "alt": "Light passing through fragments of glass",
+        "caption": "A video still from the 2018 solo exhibition archive."
+      },
+      {
+        "id": "grass",
+        "title": "Weed",
+        "group": "image",
+        "clip": false,
+        "play": false,
+        "tag": "Drawing",
+        "alt": "A single weed drawn in black and green lines on white",
+        "caption": "One plant traced in black and green lines."
       }
     ]
   }
