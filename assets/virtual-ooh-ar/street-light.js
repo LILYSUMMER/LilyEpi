@@ -20,7 +20,10 @@ export function pavement(kind, physical) {
       uniform float time, turn;
       float gaussian(vec2 q) { return exp(-dot(q,q)); }
       void main() {
-        float a = turn + .12 * sin(time * .68);
+        float a = turn;
+        #ifdef BLOOM
+          a += .16 * sin(time * .59 + .78);
+        #endif
         vec2 q = mat2(cos(a), -sin(a), sin(a), cos(a)) * p;
         vec3 ink = vec3(.007,.003,.009);
         float shade;
@@ -37,12 +40,12 @@ export function pavement(kind, physical) {
         #elif defined(RUNWAY)
           vec2 d = max(abs(q)-vec2(.66,.13),vec2(0.));
           shade = .69*gaussian(d/vec2(.28,.19)) + .41*gaussian(p/vec2(1.18,.61));
-          float lane = smoothstep(2.08,3.95,time) * smoothstep(.54,.945,cos(turn));
-          float width = .13 + .24 * p.y;
-          float carpet = (1.-smoothstep(width,width+.16,abs(p.x))) *
-            smoothstep(.4,.98,p.y) * (1.-smoothstep(2.25*lane,2.43*lane+.01,p.y));
+          float lane = smoothstep(2.08,3.95,time) * smoothstep(-.83,-.18,cos(turn));
+          float width = .13 + .24 * q.y;
+          float carpet = (1.-smoothstep(width,width+.16,abs(q.x))) *
+            smoothstep(.4,.98,q.y) * (1.-smoothstep(2.25*lane,2.43*lane+.01,q.y));
           shade += .35 * carpet;
-          ink.r += .16 * smoothstep(.1,.67,p.y) * lane;
+          ink.r += .16 * smoothstep(.1,.67,q.y) * lane;
         #else
           shade = .48 * gaussian(p / vec2(.55,.43));
         #endif

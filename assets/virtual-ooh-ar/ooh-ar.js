@@ -1708,7 +1708,7 @@ async function startAR(useGPS, signal) {
     safeTap.copy(tap);
     if (CAMPAIGNS[adKind]) {
       // Reserve room above the controls for the model's feet and contact shadow.
-      const half = Math.min(camera.aspect > 1 ? .30 : .35, .47 * camera.aspect);
+      const half = adKind === 'runway' ? .32 : Math.min(camera.aspect > 1 ? .30 : .35, .47 * camera.aspect);
       const dockY = $('ad-kinds').getBoundingClientRect().top || innerHeight;
       safeTap.y = Math.max(tap.y, 1 - 2 * Math.max(.47, dockY / innerHeight - half));
     }

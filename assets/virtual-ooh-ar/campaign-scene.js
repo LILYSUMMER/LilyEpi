@@ -140,8 +140,13 @@ export function buildCampaign(kind, {camera, studio, height = 0, grow, physical,
       const horizontal = Math.hypot(eye.x, eye.z);
       const elevation = height - eye.y;
       const distance = Math.hypot(horizontal, elevation);
-      const span = 2 * distance * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
-      const heightLimit = kind === 'runway' ? (grow ? .217 : .268)
+      const field = 2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
+      const span = distance * field;
+      // The near end of the catwalk reaches 2.2 units towards the camera.
+      // Reserve the bottom fifth of a phone for the live controls, accounting
+      // for perspective enlargement as the runway approaches the lens.
+      const runwayLimit = .28 / (1.3 + .28 * 2.2 * field);
+      const heightLimit = kind === 'runway' ? (grow ? runwayLimit : .268)
         : grow && camera.aspect > 1 ? .265 : kind === 'tide' ? .273 : .32;
       const fit = span * Math.min(camera.aspect * (grow ? .815 : .88) / shot.width, heightLimit);
       // Never bill-board toward the viewer as they move past a GPS anchor.

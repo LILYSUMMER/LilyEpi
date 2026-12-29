@@ -8,7 +8,7 @@ export function turnControls(element, ad, enabled, signal, invalidate) {
     return Math.max(1, Math.hypot(a.x - b.x, a.y - b.y));
   };
   element.addEventListener('pointerdown', event => {
-    dragged = false;
+    if (!fingers.size) dragged = false;
     if (!enabled() || event.button !== 0 || fingers.size >= 2) return;
     fingers.set(event.pointerId, {x:event.clientX, y:event.clientY});
     element.setPointerCapture(event.pointerId);
@@ -23,9 +23,10 @@ export function turnControls(element, ad, enabled, signal, invalidate) {
       point.y = event.clientY;
       zoom = Math.max(.52, Math.min(1.55, zoom * spread() / old));
     } else {
-      if (!dragged && Math.abs(dx) < 6) return;
+      if (!dragged && Math.hypot(dx, event.clientY - point.y) < 6) return;
       yaw += dx * 5.2 / element.clientWidth;
       point.x = event.clientX;
+      point.y = event.clientY;
     }
     dragged = true;
     ad.view(yaw, zoom);

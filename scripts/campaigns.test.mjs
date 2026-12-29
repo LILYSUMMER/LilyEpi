@@ -47,6 +47,8 @@ for (const lang of ['ko', 'en']) {
     const localized = portfolio + home.slice(1);
     assert.ok(read(prefix.slice(1) + 'news.html').includes(`href="${localized}work_epispace.html"`));
     for (const html of [index, brief]) {
+      assert.ok(html.includes(`aria-haspopup="dialog" aria-label="${showcase.cinema}"`));
+      assert.ok(html.includes(`data-close aria-label="${showcase.close}"`));
       const studio = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
       assert.equal(studio.founder['@id'], portfolio + '#artist');
       assert.equal(studio.founder.url, localized);
@@ -160,7 +162,7 @@ for (const id of ids) {
       assert.equal(scene.root.visible, false);
       await load;
       const first = pose(.5);
-      for (const time of [1, 1.7, 2.5, 3.2, 4.5, 6]) {
+      for (const time of [1, 1.7, 2.5, 3.2, 4.5, 5.4, 6, 6.45, 7, 9.1, 14.5]) {
         pose(time);
         let faces = 0, draws = 0;
         scene.root.traverseVisible(obj => {
@@ -179,6 +181,10 @@ for (const id of ids) {
       if (mode === 'manual') {
         scene.view(.65, 1.15);
         assert.notDeepEqual(pose(6), last);
+        if (id === 'runway') {
+          scene.view(Math.PI / 2);
+          assert.equal(pose(6).length, last.length, 'the runway and figure remain visible in profile');
+        }
         scene.view(Math.PI);
         const back = pose(6);
         assert.notDeepEqual(back, last);

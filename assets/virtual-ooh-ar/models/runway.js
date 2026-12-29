@@ -624,10 +624,10 @@ function catwalk(group, mat) {
   const positions = [];
   let last, drape;
   return (t, yaw) => {
-    // Keep the far end on the same line of pavement when the bag is turned.
-    // Roll it back through the opening as the zipper turns out of view.
-    carpet.rotation.y = -yaw;
-    const deployed = smooth(cos(yaw), .54, .945);
+    // Cancel the bag's idle sway, but preserve the viewer's turn. Keep the
+    // full runway in profile; reel it back only on the way to the rear view.
+    carpet.rotation.y = -group.rotation.y;
+    const deployed = smooth(cos(yaw), -.83, -.18);
     const length = smooth(t, 2.08, 3.95) * deployed;
     carpet.visible = length > 0;
     if (!carpet.visible) return;
@@ -730,7 +730,7 @@ export function createModel() {
     bag.scale.setScalar(1 - .14 * intro);
     unzip(t);
     lights(t);
-    unfurl(t, yaw + bag.rotation.y);
+    unfurl(t, yaw);
   }
   update(0);
   return { root, update, hit };
