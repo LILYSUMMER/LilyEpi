@@ -421,7 +421,13 @@ function rainTrick(parent, hero, arm, random) {
       varying vec3 n, eye;
       void main() {
         n = normalMatrix * normal;
-        vec4 p = modelViewMatrix * vec4(position, 1.);
+        vec4 p = vec4(position, 1.);
+        // The burst shares this film with the hero bubble. Its beads are
+        // uniformly scaled and translated, so normals need no extra rotation.
+        #ifdef USE_INSTANCING
+          p = instanceMatrix * p;
+        #endif
+        p = modelViewMatrix * p;
         eye = -p.xyz;
         gl_Position = projectionMatrix * p;
       }`,
@@ -438,15 +444,15 @@ function rainTrick(parent, hero, arm, random) {
         float window = smoothstep(.7,.81,-v.x)*smoothstep(-.12,.17,v.y);
         float sun = pow(max(0., dot(v,normalize(vec3(-.52,.65,.6)))),36.);
         float reflected = pow(max(0.,dot(v,normalize(vec3(.63,-.71,-.34)))),14.);
-        float gleam = .78*sun + .46*window + .47*reflected;
-        glass += .25*sky + vec3(1.65,1.5,1.15)*gleam + .6*pow(fringe,5.);
-        gl_FragColor = vec4(glass,min(.97,.068 + .86*fringe*fringe + .11*sky + gleam));
+        float gleam = .72*sun + .28*window + .37*reflected;
+        glass += .12*sky + vec3(1.65,1.5,1.15)*gleam + .38*pow(fringe,5.);
+        gl_FragColor = vec4(glass,min(.92,.04 + .79*fringe*fringe + .055*sky + gleam));
         #include <colorspace_fragment>
       }`,
   });
-  const globe = mesh(parent, new THREE.SphereGeometry(1, 32, 20), film);
+  const globe = mesh(parent, new THREE.SphereGeometry(1, 52, 32), film);
   globe.renderOrder = 4;
-  const shower = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 8, 5), film, 44);
+  const shower = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 12, 8), film, 38);
   shower.frustumCulled = false;
   shower.renderOrder = 4;
   parent.add(shower);

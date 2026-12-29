@@ -256,6 +256,9 @@ html:has(.cinema[open]) { overflow: hidden; }
   .campaign-list img { aspect-ratio: 16 / 9; }
 }
 @media (max-width: 450px) and (max-height: 720px) {
+  .stage > .stage-tools { top: 4.95rem; gap: .36rem; }
+  .stage > .stage-tools button { height: 36px; }
+  .stage > .stage-tools :is([data-motion],[data-replay],[data-expand]):not([hidden]) { width: 36px; }
   .stage { padding-top: 17rem; min-height: 100svh; padding-bottom: 1.2rem; }
   .stage-bottom { gap: 1.15rem; }
   .stage h1 { font-size: 9vw; margin-block: .5rem; }

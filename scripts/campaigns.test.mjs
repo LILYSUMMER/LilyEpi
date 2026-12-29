@@ -167,6 +167,12 @@ for (const id of ids) {
         let faces = 0, draws = 0;
         scene.root.traverseVisible(obj => {
           if (!obj.geometry) return;
+          if (obj.isInstancedMesh) {
+            assert.ok(obj.instanceMatrix.array.every(Number.isFinite), 'instance transformations stay finite');
+            if (obj.material.isShaderMaterial) {
+              assert.match(obj.material.vertexShader, /\binstanceMatrix\b/, 'custom shaders must transform each instance');
+            }
+          }
           if (obj.isMesh) {
             faces += (obj.geometry.index?.count ?? obj.geometry.attributes.position.count)
               * (obj.isInstancedMesh ? obj.count : 1) / 3;

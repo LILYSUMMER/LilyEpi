@@ -554,7 +554,7 @@ function couture(carpet, mat) {
   arm.tube(t => vec(-.008 - .028 * sin(PI * t), -.343 * t, .052 * t ** 4),
     12, t => .023 - .014 * t, 8);
   const fabric = new THREE.MeshPhysicalMaterial({
-    color: 0x180d1e, roughness: .33, sheen: .53, sheenColor: 0xaca6cd, sheenRoughness: .34,
+    color: 0x30214a, roughness: .31, sheen: .74, sheenColor: 0xb3addd, sheenRoughness: .34,
     vertexColors: true,
   });
   gown.mesh(figure, fabric);
@@ -571,7 +571,7 @@ function couture(carpet, mat) {
     const stride = sin(10 * t) * sin(PI * walk);
     const d = .407 * walk;
     figure.position.copy(drape(.024 * stride, .004 + .006 * abs(stride), d));
-    figure.scale.setScalar((.205 + .324 * smooth(d, .042, .305)) * smooth(walk, 0, .09));
+    figure.scale.setScalar((.205 + .497 * smooth(d, .042, .34)) * smooth(walk, 0, .09));
     figure.rotation.set(0, PI * turn + .19 * stride + .33 * walk ** 7, .027 * stride);
     sleeve.rotation.x = -.12 + .4 * stride;
   };

@@ -370,14 +370,14 @@ function orchard(parent, rand) {
       if (mesh === faces) skins.setMatrixAt(i, item.matrix);
     }
 
-    // The leading wheel tumbles out through the lens. Its final arc clears
-    // even a long-lens view; remove it from the batch after the fly-by.
-    const s = THREE.MathUtils.clamp((t - 1) / 1.65, 0, 1);
+    // Keep the near wheel on a glancing arc rather than intersecting the
+    // camera plane. Ease it away for visitors watching from a side angle.
+    const s = THREE.MathUtils.clamp((t - 1) / 1.92, 0, 1);
     faces.count = skins.count = s > 0 && s < 1 ? 3 : 2;
-    item.position.set(.09 - .95 * s + 4.7 * s ** 3, .8 + 1.64 * s - 4.75 * s ** 2,
-      .73 + 3.9 * s ** 1.5);
+    item.position.set(.09 - .82 * s + 4.65 * s ** 3, .8 + 1.22 * s - 4.55 * s ** 2,
+      .73 + 1.55 * ease(s, .04, .93));
     item.rotation.set(.49 + 2.7 * s, -.37 * cos(s * PI), 3.4 * s, 'ZXY');
-    item.scale.setScalar(ease(s, 0, .23) * (.225 + .67 * s ** 2));
+    item.scale.setScalar(ease(s, 0, .28) * (.216 + .47 * s ** 2) * (1 - ease(s, .79, 1)));
     item.updateMatrix();
     faces.setMatrixAt(2, item.matrix);
     skins.setMatrixAt(2, item.matrix);

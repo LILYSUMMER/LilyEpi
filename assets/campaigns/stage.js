@@ -17,7 +17,7 @@ const handoff = new URLSearchParams(location.search).get('campaign');
 let contactSource = ['sign', 'product'].includes(handoff) ? handoff : null;
 let paused = reduced.matches;
 let streetOnly = false;
-let active, layers, frame, last, time;
+let active, layers, frame, last, time, transition;
 let visible = true;
 let aimX = 0, aimY = 0, shiftX = 0, shiftY = 0;
 let selection = 0;
@@ -69,6 +69,7 @@ function select(id) {
   }
   if (id === active) return;
   if (active || ids.includes(location.hash.slice(1))) contactSource = null;
+  const changing = Boolean(active);
   active = id;
   cinema.querySelector('span').textContent = selected.getAttribute('aria-label');
   time = paused ? 6 : 0;
@@ -77,7 +78,11 @@ function select(id) {
   schedule();
   const request = ++selection;
   stage.classList.remove('ready');
-  canvas.hidden = true;
+  // Keep the old frame until it has faded, without rendering two scenes.
+  transition?.cancel();
+  transition = changing && scene.animate && !paused && !reduced.matches
+    ? scene.animate([{opacity:1}, {opacity:0}], {duration:145, fill:'forwards'}) : null;
+  const out = transition?.finished.catch(() => {});
   document.querySelectorAll('[data-scene]').forEach(el => el.hidden = el.dataset.scene !== id);
   for (const tab of tabs) {
     const current = tab.dataset.select === id;
@@ -86,13 +91,17 @@ function select(id) {
       const thumb = tab.querySelector('img');
       // Begin with an empty street. Showing the final poster while the assets
       // load would give away the reveal and make the subject blink out.
-      poster.src = `/assets/campaigns/${id}${paused ? '' : '-street'}.webp`;
       poster.alt = thumb.alt;
     }
   }
   document.querySelectorAll('.lang a').forEach(a => a.hash = id);
   track('concept_view');
-  hero.then(view => selection === request && view?.load(id)).then(draw => {
+  Promise.all([hero, out]).then(([view]) => {
+    if (selection !== request) return;
+    canvas.hidden = true;
+    poster.src = `/assets/campaigns/${id}${paused ? '' : '-street'}.webp`;
+    return view?.load(id);
+  }).then(draw => {
     if (selection !== request) return;
     if (!draw) {
       poster.src = `/assets/campaigns/${id}.webp`;
@@ -104,6 +113,10 @@ function select(id) {
     stage.classList.add('ready');
   }).catch(() => {
     if (selection === request) poster.src = `/assets/campaigns/${id}.webp`;
+  }).finally(() => {
+    if (selection !== request || !transition) return;
+    transition.cancel();
+    transition = scene.animate([{opacity:0}, {opacity:1}], {duration:320, easing:'ease-out'});
   });
 }
 
