@@ -991,14 +991,17 @@ function renderDensity(width, height) {
 /* ---------- 가게 안내 ---------- */
 
 function contactURL(lang) {
-  const home = lang === 'ko' ? '/ko/' : '/';
-  return `${home}?campaign=${adKind}#contact`;
+  const label = { ko: '캠페인 문의', en: 'Campaign inquiry', zh: '广告合作咨询', ja: '広告のご相談' };
+  const name = CAMPAIGNS[adKind]?.name || $('qr-name').textContent;
+  return `mailto:contact@epispace.kr?subject=${encodeURIComponent(`${name} — ${label[lang]}`)}`;
 }
 
 document.querySelectorAll('.station .cta .btn-primary, [data-card="cta"]').forEach(link => {
-  link.addEventListener('click', () => track('ooh_ar_contact', {
-    source: link.closest('#sheet') ? 'sheet' : 'station',
-  }));
+  link.addEventListener('click', () => {
+    const source = link.closest('#sheet') ? 'sheet' : 'station';
+    track('ooh_ar_contact', { source });
+    track('ooh_email_click', { source, page_type: 'ar', language: PAGE_LANG });
+  });
 });
 
 function fillCard(lang) {
@@ -1009,7 +1012,6 @@ function fillCard(lang) {
   sheet.querySelectorAll('[data-card]').forEach((el) => {
     el.textContent = copy[el.dataset.card];
   });
-  // 중국어·일본어 홈페이지는 없어서, 한국어가 아니면 영어 홈페이지의 문의로 보냅니다.
   sheet.querySelector('[data-card="cta"]').href = contactURL(lang);
 }
 

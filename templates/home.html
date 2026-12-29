@@ -45,7 +45,7 @@
         "@type": "Organization",
         "name": "Epispace",
         "url": "{{canonical}}",
-        "email": "contact@epispace.kr",
+        "email": "{{email}}",
         "description": {{{metaDescriptionJson}}}
     }
     </script>
@@ -60,7 +60,7 @@
             </nav>
             <div class="bar-end">
                 <nav class="lang" aria-label="{{langLabel}}">{{{langHtml}}}</nav>
-                <a class="header-cta" href="#contact">{{header.cta}} ↗</a>
+                <a class="header-cta" href="{{projectMailto}}" data-project data-source="header">{{header.cta}} ↗</a>
                 <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" data-menu-button>
                     <span class="visually-hidden">{{menuLabel}}</span>
                     <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2">
@@ -71,7 +71,7 @@
         </div>
         <div class="wrap menu" id="menu" data-menu hidden>
             {{{menuHtml}}}
-            <a href="#contact">{{header.cta}} ↗</a>
+            <a href="{{projectMailto}}" data-project data-source="menu">{{header.cta}} ↗</a>
         </div>
     </header>
 
@@ -172,8 +172,8 @@
                 <h2 id="contact-title">{{cta.title}}</h2>
                 <div class="cta-row">
                     <a class="cta" href="{{showcase.url}}">{{cta.watch}}</a>
-                    <a class="cta cta-line" href="{{demoMailto}}">{{cta.demo}}</a>
-                    <a class="cta cta-line" href="{{emailMailto}}">{{cta.email}}</a>
+                    <a class="cta cta-line" href="{{demoMailto}}" data-source="demo">{{cta.demo}}</a>
+                    <a class="cta cta-line" href="{{emailMailto}}" data-source="contact">{{cta.email}} — {{email}}</a>
                 </div>
                 <p class="reach">{{address}}</p>
             </div>
@@ -182,7 +182,7 @@
 
     <footer class="site-footer">
         <div class="wrap">
-            <p>{{footer}}</p>
+            <p>{{footer}} · <a href="{{emailMailto}}" data-source="footer">{{email}}</a></p>
             <p>{{address}}</p>
             <p>{{legal}}</p>
             <p><a href="https://lilysummer.github.io/Page/">{{creator}} ↗</a></p>

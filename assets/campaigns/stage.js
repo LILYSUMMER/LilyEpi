@@ -19,10 +19,11 @@ let visible = true;
 let aimX = 0, aimY = 0, shiftX = 0, shiftY = 0;
 let selection = 0;
 
-function track(action, concept = active) {
+function track(action, concept = active, source) {
   window.gtag?.('event', `ooh_${action}`, {
     concept_id: concept, page_type: details ? 'brief' : 'home',
     language: document.documentElement.lang,
+    ...(source && { source }),
   });
 }
 
@@ -58,7 +59,12 @@ function controls() {
 }
 
 function select(id) {
-  if (!ids.includes(id) || id === active) return;
+  const selected = tabs.find(tab => tab.dataset.select === id);
+  if (!selected) return;
+  if (details || location.hash === '#' + id || handoff === id) {
+    document.querySelectorAll('[data-project]').forEach(link => link.href = selected.dataset.inquiry);
+  }
+  if (id === active) return;
   if (active || ids.includes(location.hash.slice(1))) contactSource = null;
   active = id;
   time = paused ? 6 : 0;
@@ -153,10 +159,7 @@ document.addEventListener('click', e => {
   const link = e.target.closest('a');
   if (!link) return;
   if (link.dataset.event) track(link.dataset.event);
-  if (link.closest('#contact')) {
-    const source = contactSource || active;
-    if (link.protocol === 'mailto:') track('email_click', source);
-  }
+  if (link.protocol === 'mailto:') track('email_click', contactSource || active, link.dataset.source);
   if (!link.dataset.select && !(details && link.dataset.gallery)) return;
   if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
   e.preventDefault();

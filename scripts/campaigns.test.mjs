@@ -14,11 +14,19 @@ test('public copy excludes rates and phone numbers, not business IDs or email', 
     assert.throws(() => assertPublicCopy(example, 'fixture'), /before publication/);
   }
   assertPublicCopy('Registration 123-45-67890 · mailto:contact@epispace.kr', 'fixture');
+});
+
+test('all inquiry links open the studio inbox without a contact-page detour', () => {
   for (const file of ['index.html', 'ko/index.html', 'campaigns.html', 'en/campaigns.html',
-    'news.html', 'en/news.html']) {
+    'news.html', 'en/news.html', 'virtual-ooh-ar.html', 'en/virtual-ooh-ar.html',
+    'proposal-download.html', 'en/proposal-download.html', 'epispace-landing.html', 'sample.html',
+    'terms.html', 'privacy.html']) {
     const html = read(file);
     assertPublicCopy(html, file);
-    assert.ok(html.includes('mailto:contact@epispace.kr'));
+    assert.doesNotMatch(html, /href="[^"]*#contact"/, file);
+    const links = [...html.matchAll(/(?:href|data-inquiry)="(mailto:[^"]*)"/g)];
+    assert.ok(links.length, file);
+    for (const [, href] of links) assert.equal(new URL(href).pathname, 'contact@epispace.kr', file);
   }
 });
 
@@ -34,12 +42,19 @@ for (const lang of ['ko', 'en']) {
     const brief = read(page.slice(1));
     const ar = read(viewer.slice(1));
     assert.ok(read('sitemap.xml').includes(`<loc>https://epispace.kr${page}</loc>`));
-    assert.ok(ar.includes(`href="${home}#contact"`));
+    assert.equal(ar.match(/href="mailto:contact@epispace\.kr"/g)?.length, 2);
+    for (const html of [index, brief]) {
+      for (const source of ['header', 'menu', 'demo', 'contact', 'footer']) {
+        assert.match(html, new RegExp(`<a [^>]*href="mailto:[^>]*data-source="${source}"`));
+      }
+    }
     for (const {id, name, metric} of showcase.items) {
       assert.ok(index.includes(`href="${page}#${id}"`));
       assert.ok(index.includes(`href="${viewer}?campaign=${id}"`));
       assert.ok(brief.includes(`href="${viewer}?campaign=${id}"`));
-      assert.ok(brief.includes(encodeURIComponent(name)));
+      const inquiry = `mailto:contact@epispace.kr?subject=${encodeURIComponent(name + ' — ' + showcase.request)}`;
+      assert.ok(brief.includes(`href="${inquiry}"`));
+      assert.ok(index.includes(`data-select="${id}" data-inquiry="${inquiry}"`));
       assert.ok(brief.includes(metric));
       assert.ok(ar.includes(`data-ad-kind="${id}"`));
       assert.ok(ar.includes('id="btn-surface"'));

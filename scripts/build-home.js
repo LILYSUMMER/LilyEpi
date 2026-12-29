@@ -75,6 +75,7 @@ function showcase(data, detail) {
     const number = String(index + 1).padStart(2, '0');
     const page = `${s.url}#${id}`;
     const src = `/assets/campaigns/${id}.webp`;
+    const inquiry = `${data.emailMailto}?subject=${encodeURIComponent(item.name + ' — ' + s.request)}`;
     const visibility = `data-scene="${id}"${index ? ' hidden' : ''}`;
     const destination = detail ? `${s.ar}?campaign=${id}` : page;
     fragments.stageHtml += `
@@ -89,7 +90,7 @@ function showcase(data, detail) {
         </div>
       </div>`;
     fragments.reelHtml += `
-      <a href="#${id}" data-select="${id}" aria-label="${name} · ${location}" aria-current="${!index}">
+      <a href="#${id}" data-select="${id}" data-inquiry="${inquiry}" aria-label="${name} · ${location}" aria-current="${!index}">
         <img src="/assets/campaigns/${id}-thumb.webp" alt="${alt}"><span>${number}</span>
       </a>`;
     fragments.galleryHtml += `
@@ -106,7 +107,7 @@ function showcase(data, detail) {
           <dl>${[['idea', idea], ['action', action], ['metric', metric]].map(([key, text]) =>
             `<div><dt>${escapeHtml(s[key])}</dt><dd>${text}</dd></div>`).join('')}</dl>
           <p class="brief-note">${escapeHtml(s.note)}</p>
-          <a class="cta" data-event="inquiry" href="${data.emailMailto}?subject=${encodeURIComponent(item.name + ' — ' + s.request)}">${escapeHtml(s.request)} ↗</a>
+          <a class="cta" data-event="inquiry" data-source="brief" href="${inquiry}">${escapeHtml(s.request)} ↗</a>
         </article>`;
     }
   });
@@ -117,6 +118,8 @@ function showcase(data, detail) {
 function prepare(data, detail) {
   const meta = { ...data.meta };
   const view = { ...data, meta, ...showcase(data, detail),
+    email: data.emailMailto.slice('mailto:'.length),
+    projectMailto: `${data.emailMailto}?subject=${encodeURIComponent(data.header.cta)}`,
     pageClass: detail ? 'showcase' : 'home',
     enUrl: detail ? '/en/campaigns.html' : '/',
     koUrl: detail ? '/campaigns.html' : '/ko/',
