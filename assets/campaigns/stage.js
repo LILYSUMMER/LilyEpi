@@ -71,7 +71,6 @@ function select(id) {
   if (active || ids.includes(location.hash.slice(1))) contactSource = null;
   const changing = Boolean(active);
   active = id;
-  cinema.querySelector('span').textContent = selected.getAttribute('aria-label');
   time = paused ? 6 : 0;
   streetOnly = false;
   layers = null;
@@ -96,10 +95,19 @@ function select(id) {
   }
   document.querySelectorAll('.lang a').forEach(a => a.hash = id);
   track('concept_view');
-  Promise.all([hero, out]).then(([view]) => {
+  Promise.all([hero, out]).then(async ([view]) => {
     if (selection !== request) return;
-    canvas.hidden = true;
     poster.src = `/assets/campaigns/${id}${paused ? '' : '-street'}.webp`;
+    // Reveal the street as soon as it decodes, even if the model or shader
+    // is still loading. Keep the old title through its entire fade-out.
+    await poster.decode().catch(() => {});
+    if (selection !== request) return;
+    cinema.querySelector('span').textContent = selected.getAttribute('aria-label');
+    canvas.hidden = true;
+    if (transition) {
+      transition.cancel();
+      transition = scene.animate([{opacity:0}, {opacity:1}], {duration:320, easing:'ease-out'});
+    }
     return view?.load(id);
   }).then(draw => {
     if (selection !== request) return;
@@ -113,10 +121,6 @@ function select(id) {
     stage.classList.add('ready');
   }).catch(() => {
     if (selection === request) poster.src = `/assets/campaigns/${id}.webp`;
-  }).finally(() => {
-    if (selection !== request || !transition) return;
-    transition.cancel();
-    transition = scene.animate([{opacity:0}, {opacity:1}], {duration:320, easing:'ease-out'});
   });
 }
 
