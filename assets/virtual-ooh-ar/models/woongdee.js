@@ -412,6 +412,75 @@ function puddle(parent, hero, arms, eyes) {
   };
 }
 
+// A drop rises from the puddle into the outstretched paw. Woongdee balances
+// it for a beat, then flicks it into a shower and follows it with both eyes.
+function rainTrick(parent, hero, arm, random) {
+  const film = new THREE.ShaderMaterial({
+    transparent:true, depthWrite:false,
+    vertexShader: `
+      varying vec3 n, eye;
+      void main() {
+        n = normalMatrix * normal;
+        vec4 p = modelViewMatrix * vec4(position, 1.);
+        eye = -p.xyz;
+        gl_Position = projectionMatrix * p;
+      }`,
+    fragmentShader: `
+      varying vec3 n, eye;
+      void main() {
+        vec3 normal = normalize(n);
+        float facing = clamp(dot(normal,normalize(eye)),0.,1.);
+        vec3 v = reflect(-normalize(eye), normal);
+        float fringe = 1.-facing;
+        vec3 tint = .56+.42*cos(vec3(1.2,3.1,5.2)+facing*12.+normal.y*2.);
+        vec3 glass = mix(vec3(.10,.56,.96), tint, .69);
+        float sky = smoothstep(.11,.61,v.y);
+        float window = smoothstep(.7,.81,-v.x)*smoothstep(-.12,.17,v.y);
+        float sun = pow(max(0., dot(v,normalize(vec3(-.52,.65,.6)))),36.);
+        float reflected = pow(max(0.,dot(v,normalize(vec3(.63,-.71,-.34)))),14.);
+        float gleam = .78*sun + .46*window + .47*reflected;
+        glass += .25*sky + vec3(1.65,1.5,1.15)*gleam + .6*pow(fringe,5.);
+        gl_FragColor = vec4(glass,min(.97,.068 + .86*fringe*fringe + .11*sky + gleam));
+        #include <colorspace_fragment>
+      }`,
+  });
+  const globe = mesh(parent, new THREE.SphereGeometry(1, 32, 20), film);
+  globe.renderOrder = 4;
+  const shower = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 8, 5), film, 44);
+  shower.frustumCulled = false;
+  shower.renderOrder = 4;
+  parent.add(shower);
+  const samples = Array.from({length:shower.count}, () =>
+    ({angle:random()*TAU, speed:.35+random()*.61, size:.025+random()**2*.078, depth:random()-.5}));
+  const drop = new THREE.Object3D();
+  const palm = point();
+  return phase => {
+    const lift = smoothstep(phase, .3, 1.53);
+    const throwUp = smoothstep(phase, 2.53, 3.32);
+    const pop = smoothstep(phase, 3.32, 3.41);
+    hero.updateMatrix();
+    arm.updateMatrix();
+    palm.set(0,.506,0).applyMatrix4(arm.matrix).applyMatrix4(hero.matrix);
+    globe.position.set(palm.x - .094, -.88 + lift*(palm.y + 1.22), palm.z);
+    globe.position.x -= .25 * throwUp;
+    globe.position.y += .94 * throwUp + .022 * sin(phase*5);
+    globe.visible = lift > 0 && pop < 1;
+    globe.scale.setScalar(.245 * lift * (1 - pop) * (1 + .04*sin(phase*6)));
+    shower.visible = phase > 3.3 && phase < 4.98;
+    if (!shower.visible) return;
+    samples.forEach(({angle, speed, size, depth}, i) => {
+      const age = clamp((phase - 3.3)/(1.06 + .54*speed), 0, 1);
+      const radius = .19 + speed*age;
+      drop.position.set(-.98+radius*cos(angle), .89+radius*sin(angle)+.54*age-2.26*age*age,
+        .87+depth*age*1.73);
+      drop.scale.setScalar(size * sin(PI*age)**.65);
+      drop.updateMatrix();
+      shower.setMatrixAt(i, drop.matrix);
+    });
+    shower.instanceMatrix.needsUpdate = true;
+  };
+}
+
 export function createModel() {
   const root = new THREE.Group(), hero = new THREE.Group();
   root.add(hero);
@@ -421,40 +490,50 @@ export function createModel() {
   const { mouth, eyes } = expression(hero);
   const { crown, shell } = splashCrown(hero);
   const ripple = puddle(root, hero, arms, eyes);
+  const bubbles = rainTrick(root, hero, arms[0], random);
 
   function update(t) {
+    const phase = Math.max(0,t-3.1) % 7.6;
+    const balance = smoothstep(phase,.48,1.58) - smoothstep(phase,3.15,4.05);
+    const toss = bell((phase-2.77)/.23);
+    const lookUp = smoothstep(phase,2.35,3.24) - smoothstep(phase,3.65,4.63);
     const rise = smoothstep(t, .33, 1.35), stretch = bell((t - 1.28) / .21);
     const peek = smoothstep(t, .95, 1.62) - smoothstep(t, 1.84, 2.55);
     const reach = bell((t - 2.88) / .54), hello = smoothstep(t, 1.78, 2.78);
-    const wave = sin((t - 2.35) * 9) * bell((t - 2.95) / .76);
+    const wave = sin((t - 2.35) * 9) * bell((t - 2.95) / .76) +
+      sin(phase*9) * bell((phase-5.95)/.7);
     const breath = sin(t * 1.8);
     const height = .01 + .99 * rise + .108 * stretch - .064 * bell((t - 1.64) / .19) + .01 * breath * rise;
     const width = .17 + .83 * smoothstep(t, .27, 1.04) - .044 * stretch;
     hero.visible = t > .33;
     hero.scale.set(width, height, width);
     hero.position.set(0, -.944 * (1 - height), .084 * reach);
-    hero.rotation.set(-.06 - .127 * peek + .1 * reach, -.095 * peek + .028 * sin(t * .82),
+    hero.rotation.set(-.06 - .127 * peek + .1 * reach - .18*lookUp, -.095 * peek + .028 * sin(t * .82) - .16*balance,
       -.092 * hello - .093 * reach + .018 * breath);
     arms[0].rotation.set(1.97 - .55 * hello - .17 * reach, -.19 + .74 * hello - .47 * reach, .34 - .54 * hello, 'YXZ');
+    arms[0].rotation.y -= 1.14*balance;
+    arms[0].rotation.x -= .33*toss;
     arms[0].scale.y = 1 + .17 * hello + .06 * reach;
     arms[1].rotation.set(2.08 - 1.67 * hello + .15 * reach, .14, -.51 - .12 * hello - .33 * wave + .036 * breath, 'YXZ');
     crown.scale.y = .22 + .78 * smoothstep(t, .75, 1.49) + .15 * bell((t - 1.53) / .17) + .032 * sin(t * 2.6);
     crown.rotation.z = .026 * sin(t * 2.35) + .084 * wave;
-    mouth.scale.y = 1 + .67 * peek - .36 * reach + .052 * breath;
+    mouth.scale.y = 1 + .67 * peek - .36 * reach + .052 * breath + .92*lookUp;
     const blink = bell(((t + .21) % 5.24 - 4.89) / .083);
     for (const { socket, iris, wink, brow, side } of eyes) {
-      const close = side === 1 ? bell((t - 2.92) / .19) : 0;
+      const close = side === 1 ? bell((t - 2.92) / .19) + bell((phase-5.91)/.15) : 0;
       const openness = 1 - Math.max(close, blink);
       socket.scale.y = Math.max(.025, openness);
       socket.visible = openness > .22;
       wink.visible = !socket.visible;
-      iris.position.set(-side * .014 - .009 * peek + .003 * sin(t), .004 + .017 * peek, .014);
+      iris.position.set(-side * .014 - .009 * peek + .003 * sin(t) - .02*balance,
+        .004 + .017 * peek + .021*lookUp - .01*balance, .014);
       iris.rotation.set(-5.8 * iris.position.y, 5.8 * iris.position.x, 0);
       brow.rotation.z = -side * (.17 + .122 * peek - .11 * close);
       brow.position.y = .297 + .016 * peek - .029 * close + .003 * breath;
       brow.position.z = .547 - .01 * peek + .012 * close;
     }
     ripple(t, rise);
+    bubbles(phase);
   }
   update(0);
   return { root, update, hit: [body, ...arms, shell] };
