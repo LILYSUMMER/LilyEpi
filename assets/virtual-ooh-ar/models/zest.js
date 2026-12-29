@@ -494,9 +494,15 @@ export function createModel() {
   const pack = new THREE.Group();
   root.add(pack);
   const { hit, animate } = canister(pack, rand);
-  const citrus = orchard(root, rand);
-  const fizz = soda(root, rand);
-  function update(t) {
+  const fruit = new THREE.Group(), spray = new THREE.Group();
+  root.add(fruit, spray);
+  const citrus = orchard(fruit, rand);
+  const fizz = soda(spray, rand);
+  function update(t, yaw = 0) {
+    // The user grips the can, not the airborne juice. Each layer keeps its
+    // own arc, with a little swirl imparted by the turning pack.
+    fruit.rotation.y = -yaw + .38 * sin(yaw) + .13 * sin(t * 1.06);
+    spray.rotation.y = -yaw + .16 * sin(yaw) + .09 * sin(t * 1.87);
     const enter = ease(t, 0, .74);
     const lift = ease(t, .14, .87);
     const recoil = ease(t, .98, 1.17);

@@ -451,8 +451,12 @@ function catwalk(group, mat) {
   const lamp = new THREE.Object3D(), light = new THREE.Color();
   const positions = [];
   let last;
-  return t => {
-    const length = smooth(t, 2.08, 3.95);
+  return (t, yaw) => {
+    // Keep the far end on the same line of pavement when the bag is turned.
+    // Roll it back through the opening as the zipper turns out of view.
+    carpet.rotation.y = -yaw;
+    const deployed = smooth(cos(yaw), .54, .945);
+    const length = smooth(t, 2.08, 3.95) * deployed;
     carpet.visible = length > 0;
     if (!carpet.visible) return;
     if (length !== last) {
@@ -488,7 +492,7 @@ function catwalk(group, mat) {
     }
     for (let i = 0; i < pairs * 2; i++) {
       const j = Math.floor(i / 2);
-      const on = smooth(t - .114 * j, 2.68, 2.84);
+      const on = smooth(t - .114 * j, 2.68, 2.84) * smooth(length, .091 + .087 * j, .13 + .087 * j);
       const pulse = (.5 + .5 * cos(4 * t - .77 * j)) ** 8;
       lamp.position.copy(positions[i]);
       lamp.scale.setScalar(on * (.72 + .037 * j));
@@ -534,13 +538,13 @@ export function createModel() {
   hit.push(handles(bag, mat));
   const unzip = zipper(bag, mat, moving);
   const unfurl = catwalk(bag, mat);
-  function update(t) {
+  function update(t, yaw = 0) {
     const intro = 1 - smooth(t, 0, .93);
     bag.rotation.y = -.52 * intro + .10 * sin(.85 * t);
     bag.position.y = .155 * intro + .009 * sin(1.57 * t);
     bag.scale.setScalar(1 - .14 * intro);
     unzip(t);
-    unfurl(t);
+    unfurl(t, yaw + bag.rotation.y);
   }
   update(0);
   return { root, update, hit };

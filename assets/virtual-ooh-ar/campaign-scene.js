@@ -151,7 +151,7 @@ export function buildCampaign(kind, {camera, height = 0, grow, physical, onLoad,
       frame.position.y = height;
       frame.scale.setScalar((grow ? Math.min(fit, 19 / shot.width) : fit) * magnification);
     }
-    model.update(age);
+    model.update(age, turntable.rotation.y);
     shadow.material.opacity = (kind === 'tide' ? .18 : .95) * THREE.MathUtils.smoothstep(age, .12, 1.8);
     ready = age > .7;
   }

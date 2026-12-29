@@ -114,6 +114,16 @@ for (const id of ids) {
       }
       const last = pose(6);
       assert.equal(scene.ready(), true);
+      if (mode === 'manual') {
+        scene.view(.65, 1.15);
+        assert.notDeepEqual(pose(6), last);
+        scene.view(Math.PI);
+        const back = pose(6);
+        assert.notDeepEqual(back, last);
+        if (id === 'runway') assert.ok(back.length < last.length, 'catwalk rolls up behind the bag');
+        scene.view(0);
+        assert.deepEqual(pose(6), last, 'turning back restores the original composition');
+      }
       assert.ok(scene.hit.some(obj => {
         obj.geometry.computeBoundingBox();
         return Math.min(...obj.geometry.boundingBox.getSize(new THREE.Vector3())) > .1;

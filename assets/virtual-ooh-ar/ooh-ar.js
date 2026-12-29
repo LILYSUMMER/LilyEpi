@@ -1743,11 +1743,12 @@ async function startAR(useGPS, signal) {
     clearTimeout(statusTimer);
     if (!key) {
       status.classList.add('is-off');
+      status.textContent = '';
       return;
     }
     status.textContent = status.dataset[key].replace(/\{(\w+)\}/g, (_, name) => values[name] ?? '');
     status.classList.remove('is-off');
-    if (!sticky) statusTimer = setTimeout(() => status.classList.add('is-off'), 6000);
+    if (!sticky) statusTimer = setTimeout(() => say(null), 6000);
   }
 
   say('waiting', {}, true);
