@@ -17,19 +17,32 @@ function paint(width, height, draw) {
 
 function stationery(ctx, w, h) {
   const paper = ctx.createLinearGradient(0, 0, w, h);
-  paper.addColorStop(0, '#fff7eb');
-  paper.addColorStop(1, '#f4d7c9');
+  paper.addColorStop(0, '#fffdf4');
+  paper.addColorStop(1, '#f8e6d7');
   ctx.fillStyle = paper;
   ctx.fillRect(0, 0, w, h);
   ctx.strokeStyle = '#bb8954';
-  ctx.lineWidth = 5;
+  ctx.lineWidth = 9;
   ctx.strokeRect(3, 3, w - 6, h - 6);
-  ctx.lineWidth = 1.5;
-  ctx.strokeRect(15, 15, w - 30, h - 30);
-  ctx.fillStyle = '#321c1c';
+  ctx.lineWidth = 3;
+  ctx.strokeRect(21, 21, w - 42, h - 42);
+  ctx.save();
+  ctx.translate(w / 2, h * .21);
+  ctx.lineWidth = 4;
+  for (let i = 0; i < 8; i++) {
+    ctx.rotate(PI / 4);
+    ctx.beginPath();
+    ctx.ellipse(0, -25, 13, 26, 0, 0, tau);
+    ctx.stroke();
+  }
+  ctx.restore();
+  ctx.fillStyle = '#30131b';
   ctx.textAlign = 'center';
-  ctx.font = '154px "Times New Roman", "Liberation Serif", serif';
-  ctx.fillText('ÉCLOS', w / 2, h * .645, w * .81);
+  ctx.font = '166px "Times New Roman", "Liberation Serif", serif';
+  ctx.fillText('ÉCLOS', w / 2, h * .63, w * .83);
+  ctx.fillStyle = '#784331';
+  ctx.font = '29px sans-serif';
+  ctx.fillText('E A U   D E   P A R F U M', w / 2, h * .823);
 }
 
 // Bake the transmitted light, not the reflections. The bright caustic sits just
@@ -179,8 +192,8 @@ function flacon(root, hit) {
     roughness: .095, metalness: .48, transparent: true, opacity: .91, envMapIntensity: .72,
   }));
   perfume.renderOrder = 3;
-  const plaque = add(new THREE.BoxGeometry(.535, .445, .008), new THREE.MeshStandardMaterial({
-    map: paint(640, 532, stationery), roughness: .62, color: 0xf1e9e5,
+  const plaque = add(new THREE.BoxGeometry(.57, .474, .008), new THREE.MeshStandardMaterial({
+    map: paint(640, 532, stationery), roughness: .72, color: 0xf6f1ed,
   }));
   plaque.position.set(0, -.14, .402);
   plaque.rotation.x = Math.atan(.108 / 1.119);
@@ -221,50 +234,65 @@ function flacon(root, hit) {
   return press;
 }
 
-// Individual scalloped, cupped petals share one indexed mesh per corolla.
-// The second surface is the folded bud. Both normals and positions morph,
-// so even a scrubbed reveal needs no per-frame vertex uploads.
-function corolla(random, loose = false) {
-  const points = [], folded = [], colors = [], indices = [];
-  // count, root radius, lip radius, height, half width
-  const whorls = loose ? [[1, 0, 1, .17, .42]] : [
-    [9, .15, .99, .20, .49], [9, .14, .89, .42, .465],
-    [8, .12, .73, .56, .415], [8, .09, .535, .61, .36],
-    [7, .07, .373, .66, .285], [6, .04, .207, .69, .18], [4, 0, .073, .72, .125],
-  ];
-  const U = 14, V = 7;
-  whorls.forEach(([count, base, radius, height, width], layer) => {
+// A single piece of silk, mapped from the throat to the scalloped edge.
+// The fibres fan out with the surface, including when it folds into a bud.
+function fibres(ctx, w, h) {
+  ctx.fillStyle = '#fffafa';
+  ctx.fillRect(0, 0, w, h);
+  for (let i = 0; i < 67; i++) {
+    const x = w * i / 66;
+    ctx.strokeStyle = i % 5 ? '#b43c650d' : '#b63c6222';
+    ctx.lineWidth = i % 5 ? 1 : 3;
+    ctx.beginPath();
+    ctx.moveTo(x, 0);
+    ctx.bezierCurveTo(x + 9 * sin(i), h * .32, x - 7, h * .65, w * .2 + x * .6, h);
+    ctx.stroke();
+  }
+}
+
+// Number, spread, lift, half-width. Wide guard petals turn outwards first,
+// followed by an upright, tightly pleated centre.
+const guards = [[7, 1, .18, .56], [8, .86, .39, .52], [8, .70, .53, .43]];
+const heart = [[8, .54, .58, .35], [8, .41, .61, .28], [7, .27, .6, .205], [5, .14, .58, .14]];
+function petals(random, whorls, blush) {
+  const points = [], folded = [], colors = [], indices = [], uv = [];
+  const loose = !whorls, inner = whorls === heart;
+  const U = 14, V = 8;
+  (whorls ?? [[1, 1, .24, .49]]).forEach(([count, radius, height, width], layer) => {
     for (let p = 0; p < count; p++) {
       const start = points.length / 3;
-      const angle = (p + random() * .32) * tau / count + layer * 2.4;
-      const twist = -.11 + random() * .48;
-      const extent = radius * (.89 + random() * .23);
-      const rise = height + (random() - .5) * .22;
-      const blush = random();
-      const foot = new THREE.Color(loose ? 0xcd5461 : 0x670e25);
-      const middle = new THREE.Color(0xb02b43).lerp(new THREE.Color(0xf6746f), blush);
-      const lip = new THREE.Color(0xf18c80).lerp(new THREE.Color(0xffd4bd), blush);
+      const angle = loose ? 0 : (p + random() * .32) * tau / count + layer * 2.4;
+      const twist = -.19 + random() * .61;
+      const extent = radius * (.88 + random() * .22);
+      const rise = height + (random() - .5) * (inner ? .19 : .29);
+      const tilt = (random() - .5) * .67, phase = random() * tau;
+      const light = blush * .6 + random() * .4;
+      const foot = new THREE.Color(loose ? 0xc52255 : 0x56051d);
+      const middle = new THREE.Color(0xbf1144).lerp(new THREE.Color(0xff8596), light ** 2);
+      const lip = new THREE.Color(0xff7793).lerp(new THREE.Color(0xffe4d2), light);
       for (let v = 0; v <= V; v++) {
-        const t = v / V;
+        const t = sin(v / V * PI / 2);
         const arc = angle + twist * t;
         for (let u = 0; u <= U; u++) {
-          // Sample an elliptical lip more densely as it rolls around the
-          // corners, with a shallow dimple between the two rounded lobes.
           const theta = (u / U - .5) * PI, s = sin(theta);
-          const edge = sin(5 * s + angle) + .48 * cos(9 * s - t * 3);
-          const tip = t * (.66 + .34 * cos(theta) + t * t * (.028 * edge - .048 * Math.exp(-25 * s * s)));
-          const span = width * s * (.07 + .93 * sin(t * 1.79) ** .82);
+          const edge = sin(7 * s + phase) + .56 * cos(13 * s - t * 3 + angle);
+          const tip = t * (.62 + .38 * cos(theta) + t * t * (.06 * edge - .076 * Math.exp(-26 * s * s)));
+          const span = width * s * (.05 + .95 * sin(t * 1.97) ** .86);
           const bow = sin(tip * PI);
-          const r = base + (extent - base) * tip + .118 * bow - .052 * s * s * t;
-          const z = rise * tip + t * width * (.31 * s * s + .12 * s + .055 * edge) - .126 * bow;
+          const r = extent * tip + (inner ? .122 : .07) * bow - .16 * s * s * t * width;
+          // Cup the sides and turn the very last fold back over the edge.
+          const fold = .38 * s * s + tilt * s + (inner ? .21 : .11) * edge;
+          const z = rise * tip + width * (t * fold - .27 * bow - .14 * t ** 9);
           points.push(r * cos(arc) - span * sin(arc), r * sin(arc) + span * cos(arc), z);
+          uv.push(u / U, t);
           if (!loose) {
-            const bud = base + extent * (.26 * bow + .14 * tip);
+            const bud = extent * (.30 * bow + .14 * tip);
             folded.push(bud * cos(arc) - .54 * span * sin(arc),
               bud * sin(arc) + .54 * span * cos(arc), tip * (.78 + .12 * rise) + z * .22);
           }
-          const color = foot.clone().lerp(middle, smooth(t, .05, .79))
-            .lerp(lip, smooth(t, .66, 1) * (.76 - .055 * layer));
+          const color = foot.clone().lerp(middle, smooth(t, .17, .82))
+            .lerp(lip, smooth(t, .69, 1) * (.82 + .13 * sin(phase + 4 * s)))
+            .multiplyScalar(.86 + .12 * edge + .17 * s * s + .42 * smooth(t, .965, 1));
           colors.push(color.r, color.g, color.b);
           if (u && v) {
             const i = start + v * (U + 1) + u;
@@ -284,9 +312,140 @@ function corolla(random, loose = false) {
     geometry.deleteAttribute('normal');
   }
   geometry.setAttribute('position', new THREE.Float32BufferAttribute(points, 3));
+  geometry.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
   geometry.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
   geometry.computeVertexNormals();
   return geometry;
+}
+
+// Leave the tips just proud of the innermost folds, so a few tiny flecks
+// of pollen catch the key light as the corolla turns.
+function stamens(flowers) {
+  const filament = new THREE.LatheGeometry([
+    [.004, 0], [.005, .17], [.019, .19], [.016, .216], [0, .229],
+  ].map(([r, y]) => new THREE.Vector2(r, y)), 5);
+  const gold = new THREE.MeshStandardMaterial({
+    color: 0xffb654, emissive: 0x873b08, roughness: .35, metalness: .49,
+  });
+  const stem = new THREE.Object3D();
+  for (const { bloom } of flowers) {
+    const cluster = new THREE.InstancedMesh(filament, gold, 18);
+    for (let i = 0; i < cluster.count; i++) {
+      const angle = 2.4 * i, radius = .024 * Math.sqrt(i);
+      stem.position.set(radius * cos(angle), radius * sin(angle), 0);
+      stem.rotation.set(PI / 2, 0, .18 * sin(angle));
+      stem.scale.y = .92 + .16 * cos(1.7 * i);
+      stem.updateMatrix();
+      cluster.setMatrixAt(i, stem.matrix);
+    }
+    cluster.position.z = .423;
+    bloom.add(cluster);
+  }
+}
+
+const period = 5.05;
+
+// Render the whole spray, from the diffuse vapour to the pin-sharp flares,
+// in one draw. Expand each quad in eye space so it works from either XR eye.
+function atomizer(root, random) {
+  const path = new THREE.CatmullRomCurve3([
+    [.31, .768, .19], [.77, .87, .41], [1.12, .58, .26],
+    [.83, .24, .42], [.12, .50, -.56], [-.61, .65, -.47],
+    [-1.16, .28, .1], [-.92, -.31, .57], [-.37, -.58, .79],
+    [.42, -.70, .77], [1.08, -.34, .34], [.99, .07, -.1],
+  ].map(p => new THREE.Vector3(...p)));
+  const glints = [[-.31, .88, .13], [.206, .576, .086], [-.52, .262, .346],
+    [.57, .233, .283], [-.4, -.899, .26], [.37, -.955, .2]];
+  const count = 472;
+  const spray = new THREE.InstancedMesh(new THREE.PlaneGeometry(), new THREE.ShaderMaterial({
+    blending: THREE.AdditiveBlending, transparent: true, depthWrite: false,
+    vertexShader: `
+      varying vec2 offset;
+      varying float sparkle;
+      void main() {
+        offset = 2.0 * position.xy;
+        sparkle = instanceMatrix[1].y;
+        vec4 centre = modelViewMatrix * instanceMatrix[3];
+        centre.xy += position.xy * instanceMatrix[0].x * length(modelViewMatrix[0].xyz);
+        gl_Position = projectionMatrix * centre;
+      }`,
+    fragmentShader: `
+      varying vec2 offset;
+      varying float sparkle;
+      void main() {
+        float r = max(0.0, 1.0 - length(offset));
+        float rays = pow(max(0.0, 1.0 - min(abs(offset.x), abs(offset.y))), 48.0);
+        float light = mix(.029 * r*r, .34 * r*r*r + pow(r, 12.0) + rays * r*r, sparkle);
+        gl_FragColor = vec4(1.0, .84, .62, light);
+      }`,
+  }), count + glints.length);
+  spray.renderOrder = 5;
+  spray.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+  spray.frustumCulled = false;
+  root.add(spray);
+  const droplets = Array.from({ length: count }, (_, i) => {
+    const u = i / count;
+    return { centre: path.getPoint(u), phase: random() * tau, start: .28 + u * 2.28,
+      size: i % 7 ? .044 + random() ** 5 * .16 : .34, scatter: random() * Math.min(.24, u * 2) };
+  });
+  const matrix = new THREE.Matrix4();
+  function light(i, x, y, z, diameter, sparkle) {
+    matrix.makeScale(diameter, sparkle, 1).setPosition(x, y, z);
+    spray.setMatrixAt(i, matrix);
+  }
+  return t => {
+    droplets.forEach(({ centre, phase, start, size, scatter }, i) => {
+      const age = (t - start + period) % period;
+      const angle = phase + age * 1.6;
+      const spread = scatter * (.37 + age * .79);
+      const fade = smooth(age, 0, .11) * (1 - smooth(age, .38, 1.89));
+      const shimmer = i % 7 ? .61 + .39 * sin(angle * 4) : 1;
+      light(i, centre.x + spread * sin(phase), centre.y + spread * cos(angle) + .063 * age,
+        centre.z + spread * sin(angle), size * fade * shimmer, i % 7 ? 1 : 0);
+    });
+    glints.forEach(([x, y, z], i) => {
+      light(count + i, x, y, z, .39 * Math.max(0, cos(2.4 * t - i * 2.37)) ** 8, 1);
+    });
+    spray.instanceMatrix.needsUpdate = true;
+  };
+}
+
+function petalSweep(root, random, silk) {
+  const loose = new THREE.InstancedMesh(petals(random, null, .55), silk, 22);
+  loose.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+  loose.frustumCulled = false;
+  root.add(loose);
+  // An updraft carries the nearest petals across the heel, then lifts them
+  // around the right shoulder. The lighter ones drift down behind the arc.
+  const arc = new THREE.CatmullRomCurve3([
+    [-.42, .88, -.66], [-1.03, .59, -.21], [-1.07, -.25, .48],
+    [-.71, -.71, .75], [.06, -.8, .86], [.81, -.64, .77],
+    [1.07, -.11, .48], [1.01, .66, .17], [.25, 1.09, -.38],
+  ].map(p => new THREE.Vector3(...p)));
+  const drift = Array.from({ length: loose.count }, (_, i) => ({
+    phase: (i + random() * .61) / 11, size: .12 + random() * .18, depth: random() - .5,
+  }));
+  const dummy = new THREE.Object3D();
+  return t => {
+    loose.visible = t > .84;
+    drift.forEach(({ phase, size, depth }, i) => {
+      const near = i < 11, life = (phase + t * (near ? .14 : .092)) % 1;
+      const a = tau * life + phase * 21;
+      if (near) {
+        arc.getPoint(life, dummy.position);
+        dummy.position.z += depth * .29;
+        dummy.position.y += .068 * sin(a * 2);
+      } else {
+        dummy.position.set((i % 2 ? -1 : 1) * (.91 + .28 * sin(a)), 1.31 - life * 2.3, depth - .17);
+      }
+      const scale = size * smooth(t, .84 + phase, 2.36 + phase) * smooth(Math.min(life, 1 - life), 0, .125);
+      dummy.rotation.set(a * 1.5, a * .72, near ? .64 * sin(a) : a);
+      dummy.scale.setScalar(scale * (near ? 1 : .57));
+      dummy.updateMatrix();
+      loose.setMatrixAt(i, dummy.matrix);
+    });
+    loose.instanceMatrix.needsUpdate = true;
+  };
 }
 
 export function createModel() {
@@ -295,79 +454,45 @@ export function createModel() {
   let seed = 417;
   const random = () => ((seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296);
   const silk = new THREE.MeshStandardMaterial({
-    vertexColors: true, side: THREE.DoubleSide, roughness: .78, emissive: 0x32060a, envMapIntensity: .68,
+    map: paint(256, 256, fibres), vertexColors: true, side: THREE.DoubleSide,
+    roughness: .65, emissive: 0x390417, envMapIntensity: .56,
   });
+  // The perfume sits in a diagonal bank of blooms. Anchor each by its
+  // throat, burying the guards behind the glass and tilting the last one up.
   const flowers = [
-    [.89, .53, -.12, .406, .73, -.64, -.31],
-    [-.91, -.045, .015, .494, 1.42, .53, -.37],
-    [.844, -.646, .14, .359, 2.16, -.42, -.56],
-  ].map(([x, y, z, size, start, yaw, pitch]) => {
-    const mesh = new THREE.Mesh(corolla(random), silk);
-    mesh.position.set(x, y, z);
-    root.add(mesh);
-    return { mesh, size, y, start, yaw, pitch };
+    [.57, .359, -.47, .695, .59, .43, -.30, .94],
+    [-.607, -.175, -.394, .73, 1.37, -.56, -.51, .39],
+    [.614, -.708, .115, .55, 2.12, .22, -1.15, .71],
+  ].map(([x, y, z, size, start, yaw, pitch, blush]) => {
+    const bloom = new THREE.Group();
+    bloom.position.set(x, y, z);
+    root.add(bloom);
+    const layers = [guards, heart].map(rows => new THREE.Mesh(petals(random, rows, blush), silk));
+    bloom.add(...layers);
+    return { bloom, layers, size, y, start, yaw, pitch };
   });
-  const path = new THREE.CatmullRomCurve3([
-    [.31, .765, .19], [.79, .84, .38], [.97, .57, .01],
-    [.53, .346, -.55], [-.4, .252, -.55], [-.94, -.032, .004],
-    [-.63, -.455, .55], [.27, -.61, .68], [.87, -.604, .152],
-  ].map(p => new THREE.Vector3(...p)));
-  const spray = new THREE.InstancedMesh(new THREE.OctahedronGeometry(1),
-    new THREE.MeshBasicMaterial({ color: 0xffeed5, transparent: true, depthWrite: false, opacity: .8 }), 352);
-  spray.renderOrder = 5;
-  const loose = new THREE.InstancedMesh(corolla(random, true), silk, 16);
-  for (const mesh of [spray, loose]) {
-    mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
-    mesh.frustumCulled = false;
-    root.add(mesh);
-  }
-  const dummy = new THREE.Object3D();
-  const droplets = Array.from({ length: spray.count }, (_, i) => {
-    const u = i / (spray.count - 1);
-    return { position: path.getPoint(u), phase: random() * tau, time: .29 + u * 1.95,
-      radius: .0035 + random() ** 2 * .011, scatter: random() * Math.min(.105, u * .99) };
-  });
-  const petals = Array.from({ length: loose.count }, (_, i) => ({
-    side: i % 2 ? -1 : 1, phase: random(), distance: .60 + .63 * random(),
-    depth: random() - .55, size: .065 + random() * .115, drift: .081 + random() * .093,
-  }));
+  stamens(flowers);
+  const spray = atomizer(root, random);
+  const sweep = petalSweep(root, random, silk);
   function update(t) {
     root.rotation.y = .16 * sin(t * .59 + .78);
-    press.position.y = -.049 * (smooth(t, .11, .32) - smooth(t, .45, .76));
-    for (const { mesh, start, size, y, yaw, pitch } of flowers) {
+    const pulse = t % period;
+    press.position.y = -.049 * (smooth(pulse, .11, .32) - smooth(pulse, .45, .76));
+    for (const { bloom, layers, start, size, y, yaw, pitch } of flowers) {
       const age = t - start;
-      mesh.visible = age > 0;
-      mesh.scale.setScalar(size * smooth(age, 0, 1.04));
-      mesh.morphTargetInfluences[0] = 1 - smooth(age, .16, 1.69);
-      mesh.rotation.set(pitch + .045 * sin(t * .59 + y), yaw, .38 * smooth(age, 0, 1.72) + .047 * sin(t * .53));
-      mesh.position.y = y + .025 * sin(t * .83 + start);
-    }
-    spray.visible = t > .29 && t < 3.3;
-    if (spray.visible) {
-      droplets.forEach(({ position, time, phase, radius, scatter }, i) => {
-        const age = t - time, angle = phase + age * 2.4;
-        const spread = scatter * (.7 + age);
-        dummy.position.set(position.x + spread * sin(phase), position.y + spread * cos(angle) + .06 * age,
-          position.z + spread * sin(angle));
-        dummy.scale.setScalar(radius * smooth(age, 0, .065) * (1 - smooth(age, .16, 1.03)));
-        dummy.rotation.set(angle, phase, age);
-        dummy.updateMatrix();
-        spray.setMatrixAt(i, dummy.matrix);
+      bloom.visible = age > 0;
+      bloom.scale.setScalar(size * smooth(age, 0, .94));
+      bloom.rotation.set(pitch + .058 * sin(t * .91 + y), yaw + .07 * sin(age), .48 * smooth(age, 0, 1.74));
+      bloom.position.y = y + .02 * sin(t * .83 + start);
+      layers.forEach((mesh, i) => {
+        const opening = age - i * .35;
+        const flutter = .5 + .5 * cos(tau * opening / period);
+        mesh.morphTargetInfluences[0] = 1 - smooth(opening, .18, 1.73) * (1 - .125 * flutter ** 3);
+        mesh.rotation.z = .105 * sin(opening * 1.33 + i);
       });
-      spray.instanceMatrix.needsUpdate = true;
     }
-    loose.visible = t > 1;
-    petals.forEach(({ side, phase, distance, depth, size, drift }, i) => {
-      const life = (phase + Math.max(t, 0) * drift) % 1;
-      const a = tau * life + phase * 13;
-      const scale = size * smooth(t, 1 + phase, 2.8 + phase) * smooth(Math.min(life, 1 - life), 0, .16);
-      dummy.position.set(side * (distance + .17 * sin(a)), 1.23 - life * 2.42, depth + .23 * cos(a));
-      dummy.rotation.set(a * 1.2, a * .69, a * 1.47);
-      dummy.scale.setScalar(scale);
-      dummy.updateMatrix();
-      loose.setMatrixAt(i, dummy.matrix);
-    });
-    loose.instanceMatrix.needsUpdate = true;
+    spray(t);
+    sweep(t);
   }
   update(0);
   return { root, update, hit };
