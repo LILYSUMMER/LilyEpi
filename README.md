@@ -10,13 +10,27 @@
 `http://127.0.0.1:4392/ko/`에서 썸네일, 좌우 방향키 또는 스와이프로 캠페인을 전환합니다.
 카메라 체험에는 HTTPS 또는 루프백 보안 컨텍스트가 필요합니다. QR은 배포 도메인으로 연결됩니다.
 
-- `#tide`, `#zest`, `#bloom`, `#runway`, `#woongdee`는 집행 실적이 아닌 독립 콘셉트입니다. `assets/virtual-ooh-ar/campaign-scene.js`와 `campaign-effects.js`가 공통 연출을 담당합니다. 홈·기획 페이지의 `assets/campaigns/hero.js`는 정사영 카메라와 거리 이미지를, AR은 원근 카메라와 실제 영상 또는 미리보기 배경을 사용합니다. WebGL 미지원 시에는 포스터가 남습니다.
+- `#tide`, `#zest`, `#bloom`, `#runway`, `#woongdee`는 집행 실적이 아닌 독립 콘셉트입니다. 홈·기획 페이지·카메라 모두 `assets/virtual-ooh-ar/campaign-scene.js`와 `models/`의 입체 모델, 조명과 시간축을 공유합니다. 거리 배경과 정적 포스터를 제외한 주인공은 실제 3D입니다. WebGL 미지원 시에는 포스터가 남습니다.
 - `virtual-ooh-ar.html?campaign=zest`와 같이 열면 해당 장면부터 시작합니다. 기존 `sign`, `product`도 유지됩니다. `&view=ar` 또는 `&view=desk`로 레이아웃을 지정할 수 있습니다.
 - 기본 모드는 GPS 없이 탭한 방향에 연출을 띄웁니다. 기기 회전은 반영하지만 이동 거리나 벽·바닥을 측정하지 않습니다. 동작 센서 없이 시작하면 화면 고정 방식입니다. 별도 GPS 버튼만 위치 권한을 요청합니다. 실제 배포 전 iOS Safari와 Android Chrome에서 카메라 허용/거부, 회전·재배치·재생, 종료 시 카메라 해제를 확인합니다.
-- `npm test`는 한·영 링크와 미디어, QR 14개, 웹과 AR의 장면별 변환 및 재생 일치를 확인합니다.
-- GA4의 `ooh_concept_view`, `ooh_replay`, `ooh_explore`, `ooh_ar`, `ooh_inquiry`는 각각 콘셉트 표시, 연출 재생, 기획 페이지 이동, AR 페이지 이동, 메일 링크 클릭입니다. 메일 클릭은 접수 건수가 아닙니다. `concept_id`로 소재를 구분합니다. `ooh_ar_shown`의 `mode`는 `manual`(방향 배치), `fixed`(화면 고정), `onsite`(현장), `ahead`(현장 외)로 나뉩니다. `spot`은 현장 모드에서만 기록합니다. `ooh_ar_reposition`, `ooh_ar_replay`, `ooh_ar_sheet`는 각각 다시 배치, 다시 재생, 상세 열람입니다.
+- 카메라 페이지의 미리보기는 드래그·좌우 방향키, 배치 후에는 드래그·핀치로 제품을 돌리거나 크기를 조절합니다. WebXR `immersive-ar` 지원 기기에는 5개 작품에 한해 별도 바닥 배치 버튼이 나타납니다. `hit-test`를 허용하면 실제 수평면을 찾아 링이 표시됩니다. 탭해서 놓고 걸어 보세요. 다음 탭은 이동입니다. 세션 간 저장, 건물 인식이나 실측 깊이 가림은 하지 않습니다.
+- `npm test`는 한·영 링크와 미디어, QR 14개, 웹과 AR의 재생 일치, 입체 클릭 영역, 실제 크기 모드의 위치 고정, 장면별 삼각형과 렌더 객체 예산을 확인합니다.
+- GA4의 `ooh_concept_view`, `ooh_replay`, `ooh_explore`, `ooh_ar`, `ooh_inquiry`는 각각 콘셉트 표시, 연출 재생, 기획 페이지 이동, AR 페이지 이동, 메일 링크 클릭입니다. 메일 클릭은 접수 건수가 아닙니다. `concept_id`로 소재를 구분합니다. `ooh_ar_shown`의 `mode`는 `manual`(방향 배치), `fixed`(화면 고정), `surface`(WebXR 바닥), `onsite`(현장), `ahead`(현장 외)로 나뉩니다. `spot`은 현장 모드에서만 기록합니다. `ooh_ar_reposition`, `ooh_ar_replay`, `ooh_ar_sheet`는 각각 다시 배치, 다시 재생, 상세 열람입니다.
 - AR 문의 링크는 `?campaign=woongdee#contact`처럼 선택한 소재를 전달합니다. `ooh_ar_contact`(상세 카드 `sheet` 또는 PC `station`에서 이동) → `ooh_email_click` / `ooh_phone_click`(문의 수단 선택)을 `concept_id`로 비교합니다. 좌표나 카메라 프레임은 이벤트에 넣지 않습니다.
 
+### 연출 기준과 모바일 예산
+
+[자크뮈스의 거리 연출 제작기](https://www.papermag.com/jacquemus-purse-cars)에서 실제 거리와 반사·그림자의 관계를, [메이블린 사례](https://www.marketingbrew.com/stories/2023/10/26/why-some-brands-are-embracing-fake-out-of-home)에서 제품의 쓰임이 장면의 원인이 되는 방식을 참고했습니다. [디스트릭트 인터뷰](https://ifdesign.com/en/if-magazine/interview-digital-public-art-by-dstrict)는 고래와 물을 한 흐름으로 읽히게 하는 동작의 참고 자료입니다. 고정 전광판 착시를 그대로 쓰지 않고 관객이 돌려 볼 수 있는 입체로 설계했습니다.
+
+| 장면 | 도입 → 기억할 순간 | 캠페인 참여 제안 |
+|---|---|---|
+| High Tide | 원경의 푸른 점 → 가까이 몸을 트는 고래의 발광 무늬와 꼬리 | 축제 상영 일정 |
+| GYULBIT | 금속 탭 → 반동과 렌즈를 스치는 감귤, 로고를 감싸는 과즙 | 매장 시음 |
+| ÉCLOS | 분사구 → 안개가 지나간 궤적을 따라 열리는 꽃봉오리 | 시향 예약 |
+| FOLD | 지퍼의 이동 → 가방에서 관객 앞으로 풀리는 원단과 조명 | 피팅 예약 |
+| WOONGDEE | 수면 파문 → 솟아올라 윙크하고 손 흔드는 웅디 | 골목별 포토 스탬프 |
+
+선택한 모듈만 로드하고 전환 시 형상·재질·텍스처와 인스턴스 버퍼를 해제합니다. 제품 표면과 라벨용 텍스처는 최대 1024px, 웹 미리보기는 최대 210만 픽셀, 일반 카메라 오버레이는 최대 165만 픽셀입니다. 입자·방울·지퍼 등 반복 형상은 묶어 그리고, 웅디의 반사는 전체 장면을 다시 그리지 않고 수면에서 계산합니다. 모바일 성능은 실기기에서 최초 로딩과 반복 전환 후 프레임 시간·발열·화면 회전까지 따로 확인해야 합니다. 정적 시연 영상의 프레임률은 기기 성능 지표가 아닙니다.
 
 앱 설치 없이 브라우저에서 바로 즐기는 Jeju AR 여행, Epispace의 랜딩 페이지입니다.
 
