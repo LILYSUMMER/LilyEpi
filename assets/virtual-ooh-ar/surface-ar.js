@@ -18,9 +18,15 @@ export async function startSurface({ signal, kind, lang, onExit, onPlaced, onErr
   close.textContent = ko ? '닫기' : 'Exit AR';
   close.addEventListener('beforexrselect', event => event.preventDefault());
   close.onclick = () => finish();
-  overlay.append(hint, close);
+  const replay = document.createElement('button');
+  replay.style.cssText = pill + 'top:max(16px,env(safe-area-inset-top));left:16px;pointer-events:auto;border:0';
+  replay.textContent = ko ? '다시 재생' : 'Replay';
+  replay.hidden = true;
+  replay.addEventListener('beforexrselect', event => event.preventDefault());
+  replay.onclick = () => { if (placed && !done) campaign.show(t); };
+  overlay.append(hint, close, replay);
 
-  let session, renderer, source, campaign, reticle, disposeLights;
+  let session, renderer, source, campaign, reticle, studio;
   let done = false, loaded = false, placed = false, t = 0;
   const abort = () => finish();
   const end = () => finish(null, true);
@@ -43,7 +49,7 @@ export async function startSurface({ signal, kind, lang, onExit, onPlaced, onErr
     reticle?.geometry.dispose();
     reticle?.material.dispose();
     campaign?.dispose();
-    disposeLights?.();
+    studio?.dispose();
     renderer?.dispose();
     renderer?.forceContextLoss();
     if (signal.aborted) return;
@@ -55,12 +61,19 @@ export async function startSurface({ signal, kind, lang, onExit, onPlaced, onErr
   function select() {
     if (!reticle.visible || !loaded || done) return;
     const { root } = campaign;
-    const scale = 1.2 / (kind === 'tide' ? 5 : 2);
+    // A far-away hit on a plaza should read as outdoor media, not a toy.
+    // Measure the available frustum only on placement: approaching the
+    // installation later must not shrink it or make it turn to follow us.
+    const distance = camera.position.distanceTo(reticle.position);
+    const projection = camera.projectionMatrix.elements;
+    const span = 2 * distance / Math.max(projection[0], projection[5]);
+    const scale = THREE.MathUtils.clamp(span * .72, .42, 12) / (kind === 'tide' ? 5.25 : 2.6);
     root.scale.setScalar(scale);
     root.position.copy(reticle.position);
     root.position.y += scale * (kind === 'tide' ? 1.4 : 1);
     root.rotation.y = Math.atan2(camera.position.x - root.position.x, camera.position.z - root.position.z);
     placed = true;
+    replay.hidden = false;
     campaign.show(t);
     onPlaced?.();
   }
@@ -91,9 +104,9 @@ export async function startSurface({ signal, kind, lang, onExit, onPlaced, onErr
     if (done) return source.cancel();
 
     const scene = new THREE.Scene();
-    disposeLights = lightStudio(scene);
+    studio = lightStudio(scene);
     campaign = buildCampaign(kind, {
-      camera, height: 0, physical: true, onError: fail, onLoad: () => { loaded = true; },
+      camera, studio, height: 0, physical: true, onError: fail, onLoad: () => { loaded = true; },
     });
     if (done) return;
     campaign.root.visible = false;

@@ -9,7 +9,7 @@ export function createHero(canvas) {
   if (!context) return null;
   const renderer = new THREE.WebGLRenderer({canvas, context, ...options});
   const scene = new THREE.Scene();
-  lightStudio(scene);
+  const studio = lightStudio(scene);
   const camera = new THREE.PerspectiveCamera(40, 1, .1, 150);
   camera.position.z = 26;
   let active;
@@ -21,7 +21,7 @@ export function createHero(canvas) {
     street.src = `/assets/campaigns/${id}-street.webp`;
     let campaign;
     const art = new Promise((onLoad, onError) => {
-      campaign = buildCampaign(id, {camera, height: 0, onError, onLoad});
+      campaign = buildCampaign(id, {camera, studio, height: 0, onError, onLoad});
       active = campaign;
     });
     await Promise.all([art, street.decode()]);
@@ -35,21 +35,25 @@ export function createHero(canvas) {
       if (!w || !h) return;
       renderer.setViewport(0, 0, w, h);
       const narrow = w < h * 1.1;
-      const cx = narrow ? (whale ? .478 : .5) : whale ? .52 : id === 'bloom' ? .615 : .639;
-      const cy = narrow ? .368 : whale ? .418 : .464;
+      const cx = narrow ? .5 : whale ? .53 : id === 'bloom' ? .615 : .639;
+      const cy = narrow ? .368 : whale ? .413 : .464;
+      // Ease out of the detail shot to the full composition. Keep the
+      // camera in WebAR entirely in the visitor's hands.
+      const reveal = 1 - THREE.MathUtils.smoothstep(time, .25, 3.65);
+      const dolly = whale ? 1 : 1 + reveal * (id === 'bloom' ? .26 : .135);
       // Shift the lens rather than skew the model towards an off-axis camera.
       camera.setViewOffset(w, h, w * (.5 - cx - x * .013), h * (.5 - cy - y * .01), w, h);
-      const scale = narrow ? (whale ? .985 : Math.min(.91, .45 / camera.aspect + .16))
-        : (id === 'bloom' || id === 'runway' || whale) ? .805 : .86;
-      campaign.view(x * (whale || id === 'zest' || id === 'runway' ? .23 : .48), scale);
-      campaign.root.rotation.z = narrow && whale ? -.31 : 0;
+      const scale = narrow ? (whale ? .91 : Math.min(.91, .45 / camera.aspect + .16))
+        : whale ? .74 : id === 'bloom' || id === 'runway' ? .805 : .86;
+      campaign.view(x * (whale || id === 'zest' || id === 'runway' ? .23 : .48), scale * dolly);
+      campaign.root.rotation.z = narrow && whale ? -.27 : 0;
       campaign.update(time, camera.position);
       campaign.root.visible = !compare;
-      const streetZoom = narrow && !whale ? (id === 'zest' ? 1.83 : 1.33) : 1;
+      const streetZoom = narrow && !whale ? (id === 'zest' ? 1.12 : 1.33) : 1;
       const visible = Math.min(1, camera.aspect * 9 / (16 * streetZoom));
       const focalX = narrow ? (focus[id] - visible / 2) / (1 - visible) : .5;
       canvas.style.backgroundSize = streetZoom > 1 ? `auto ${streetZoom * 100}%` : 'cover';
-      canvas.style.backgroundPosition = `${focalX * 100 - x * 1.5}% ${narrow ? 100 : 58 - y * 3}%`;
+      canvas.style.backgroundPosition = whale ? 'center' : `${focalX * 100 - x * 1.5}% ${narrow ? 100 : 58 - y * 3}%`;
       renderer.render(scene, camera);
     };
   }

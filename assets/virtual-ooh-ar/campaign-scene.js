@@ -1,13 +1,15 @@
 import * as THREE from 'three';
+import { lightCues } from './lighting.js';
+import { pavement, waterLight } from './street-light.js';
 
 // Connected to the same clock in the hero, phone preview, camera and WebXR.
 // Only the selected model's geometry, procedural maps and animation are built.
 const shots = {
-  tide:     { load: () => import('./models/tide.js'),    width: 5.25, tilt: -.06, shadow: 2.5 },
-  zest:     { load: () => import('./models/zest.js'),     width: 2.52, tilt: .11, shadow: 1.17 },
-  bloom:    { load: () => import('./models/bloom.js'),    width: 2.59, tilt: .07, shadow: 1.2 },
-  runway:   { load: () => import('./models/runway.js'),   width: 2.6, tilt: .12, shadow: 1.79 },
-  woongdee: { load: () => import('./models/woongdee.js'), width: 2.4, tilt: .06, shadow: 1.45 },
+  tide:     { load: () => import('./models/tide.js'),    width: 5.25, tilt: -.06 },
+  zest:     { load: () => import('./models/zest.js'),     width: 2.52, tilt: .11 },
+  bloom:    { load: () => import('./models/bloom.js'),    width: 2.59, tilt: .07 },
+  runway:   { load: () => import('./models/runway.js'),   width: 2.6, tilt: .12 },
+  woongdee: { load: () => import('./models/woongdee.js'), width: 2.4, tilt: .06 },
 };
 
 export function seeded(seed) {
@@ -37,7 +39,7 @@ export function glowTexture(rgb) {
 
 // An invisible HDR light rig. Three prefilters it once, so glass, polished
 // metal and satin leather reflect the same long windows at different roughnesses.
-export function lightStudio(scene) {
+export function lightStudio(scene, video) {
   const w = 256, h = 128;
   const pixels = new Uint16Array(w * h * 4);
   const half = THREE.DataUtils.toHalfFloat;
@@ -69,11 +71,11 @@ export function lightStudio(scene) {
   const rim = new THREE.DirectionalLight(0xc6ebff, 1.55);
   rim.position.set(3, 2, -4);
   scene.add(key, sky, rim);
-  return () => {
+  return { cue: lightCues(key, rim, sky, video), dispose() {
     scene.remove(key, sky, rim);
     scene.environment = null;
     hdr.dispose();
-  };
+  }};
 }
 
 function dropResources(root, textures) {
@@ -91,22 +93,24 @@ function dropResources(root, textures) {
   textures.forEach(tex => tex.dispose());
 }
 
-export function buildCampaign(kind, {camera, height = 0, grow, physical, onLoad, onError}) {
+export function buildCampaign(kind, {camera, studio, height = 0, grow, physical, onLoad, onError}) {
   const shot = shots[kind];
   const root = new THREE.Group(), frame = new THREE.Group(), turntable = new THREE.Group();
   root.add(frame);
   frame.add(turntable);
   root.visible = false;
-  const textures = new Set(), pending = [];
-  let model, shadow, loaded = false, disposed = false;
+  const textures = new Set(), maps = new Map(), pending = [];
+  let model, street, loaded = false, disposed = false;
   let start = null, ready = false, bearing = null, magnification = 1;
 
   function load(name) {
+    if (maps.has(name)) return maps.get(name);
     let texture;
     pending.push(new Promise((resolve, reject) => {
       texture = new THREE.TextureLoader().load(`/assets/virtual-ooh-ar/models/${name}.webp`, resolve, undefined, reject);
       textures.add(texture);
     }));
+    maps.set(name, texture);
     return texture;
   }
 
@@ -114,15 +118,9 @@ export function buildCampaign(kind, {camera, height = 0, grow, physical, onLoad,
     if (disposed) return;
     model = module.createModel({load, random:seeded(126)});
     turntable.add(model.root);
-    // A depth-tested, feathered contact patch follows the model's ground plane.
-    shadow = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({
-      map: glowTexture('0,4,11'), transparent:true, depthWrite:false, toneMapped:false,
-    }));
-    shadow.rotation.x = -Math.PI / 2;
-    shadow.position.y = kind === 'tide' ? -1.4 : -1;
-    shadow.scale.set(shot.shadow * 2.55, shot.shadow * 1.96, 1);
-    shadow.renderOrder = -5;
-    turntable.add(shadow);
+    // Street stays put when a visitor spins the product.
+    street = kind === 'tide' ? waterLight(!grow && !physical, load('ocean')) : pavement(kind, physical);
+    if (street) frame.add(street.root);
     await Promise.all(pending);
     if (disposed) return;
     loaded = true;
@@ -152,7 +150,8 @@ export function buildCampaign(kind, {camera, height = 0, grow, physical, onLoad,
       frame.scale.setScalar((grow ? Math.min(fit, 19 / shot.width) : fit) * magnification);
     }
     model.update(age, turntable.rotation.y);
-    shadow.material.opacity = (kind === 'tide' ? .18 : .95) * THREE.MathUtils.smoothstep(age, .12, 1.8);
+    street?.update(age, turntable.rotation.y, camera);
+    studio?.cue(kind, age);
     ready = age > .7;
   }
 

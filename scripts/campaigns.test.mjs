@@ -98,7 +98,27 @@ test('all fourteen campaign/language pairs produce distinct QR matrices with a q
 
 register('./three-loader.mjs', import.meta.url);
 const THREE = await import('three');
-const {buildCampaign} = await import('../assets/virtual-ooh-ar/campaign-scene.js');
+const {buildCampaign, lightStudio} = await import('../assets/virtual-ooh-ar/campaign-scene.js');
+const {measureLight} = await import('../assets/virtual-ooh-ar/lighting.js');
+
+test('camera light meter adapts within bounds and falls back without changing the camera', () => {
+  const dark = measureLight([0,0,0,255]);
+  const glare = measureLight([255,255,255,255]);
+  assert.equal(dark.tint, 0);
+  assert.ok(dark.gain >= .6 && glare.gain <= 1.25);
+  assert.ok(measureLight([170,140,120,255]).tint > 0);
+  assert.ok(measureLight([120,140,170,255]).tint < 0);
+  const scene = new THREE.Scene();
+  const studio = lightStudio(scene);
+  studio.cue('tide', 1.65);
+  const key = scene.children[0];
+  assert.ok(key.color.b > key.color.r);
+  studio.cue('bloom', 1.65);
+  assert.ok(key.color.r > key.color.b);
+  studio.dispose();
+  assert.equal(scene.children.length, 0);
+  assert.equal(scene.environment, null);
+});
 
 for (const id of ids) {
   test(`${id}: replay, volumetric geometry, mobile budget and physical placement`, async t => {
@@ -126,9 +146,10 @@ for (const id of ids) {
       const pose = time => {
         scene.update(time, camera.position);
         const state = [];
-        const frame = scene.root.children[0];
-        frame.traverseVisible(obj => {
-          if (obj === frame) return;
+        // The plate and camera have different street receivers. Only the
+        // animated subject and its turntable must match across all modes.
+        const turntable = scene.root.children[0].children[0];
+        turntable.traverseVisible(obj => {
           state.push(...obj.position, ...obj.scale, ...obj.quaternion, obj.material?.opacity ?? 1);
           if (obj.morphTargetInfluences) state.push(...obj.morphTargetInfluences);
         });

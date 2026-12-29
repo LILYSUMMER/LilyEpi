@@ -933,6 +933,7 @@ function buildShowcase(options) {
   const root = new THREE.Group();
   const items = {};
   function getItem(kind) {
+    if (!CAMPAIGNS[kind]) options.studio.cue('neutral', 0);
     if (items[kind]) return items[kind];
     const item = kind === 'sign' ? buildAd(options) : kind === 'product' ? buildProduct(options)
       : buildCampaign(kind, { ...options, height: CUP.center });
@@ -1661,15 +1662,15 @@ async function startAR(useGPS, signal) {
   renderer.setClearColor(0, 0);
   ar.appendChild(renderer.domElement);
   const scene = new THREE.Scene();
-  const releaseStudio = lightStudio(scene);
-  signal.addEventListener('abort', releaseStudio);
+  const studio = lightStudio(scene, video);
+  signal.addEventListener('abort', studio.dispose);
   const camera = new THREE.PerspectiveCamera(60, 1, 0.1, 5000);
   camera.position.set(0, EYE, 0);
   const sky = skyUniforms();
   sky.uNearFar.value.set(camera.near, camera.far);
   const failed = new Set();
   const ad = buildShowcase({
-    grow: true, ghost: useGPS, sky: useGPS ? sky : null, camera,
+    grow: true, ghost: useGPS, sky: useGPS ? sky : null, camera, studio,
     onError: (kind) => {
       failed.add(kind);
       if (!signal.aborted && kind === adKind) showError('artwork');
@@ -2173,13 +2174,13 @@ function startPreview(stage) {
 
   const scene = new THREE.Scene();
   scene.fog = new THREE.Fog(0xdce9f5, 70, 260);
-  lightStudio(scene);
+  const studio = lightStudio(scene);
   let street;
   const camera = new THREE.PerspectiveCamera(48, 1, 0.1, 600);
   const failed = new Set();
   let dirty = true;
   const invalidate = () => { dirty = true; };
-  const ad = buildShowcase({ grow: false, camera, onLoad: invalidate,
+  const ad = buildShowcase({ grow: false, camera, studio, onLoad: invalidate,
     onError: (kind) => { failed.add(kind); invalidate(); } });
   const resetView = turnControls(stage, ad, () => CAMPAIGNS[adKind], undefined, invalidate);
   liveAds.add(ad);
