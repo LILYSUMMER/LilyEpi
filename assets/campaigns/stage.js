@@ -76,7 +76,7 @@ function select(id) {
       const thumb = tab.querySelector('img');
       // Begin with an empty street. Showing the final poster while the assets
       // load would give away the reveal and make the subject blink out.
-      poster.src = paused ? thumb.src : `/assets/campaigns/${id}-street.webp`;
+      poster.src = `/assets/campaigns/${id}${paused ? '' : '-street'}.webp`;
       poster.alt = thumb.alt;
     }
   }

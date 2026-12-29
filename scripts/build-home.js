@@ -87,7 +87,7 @@ function showcase(data, detail) {
       </div>`;
     fragments.reelHtml += `
       <a href="#${id}" data-select="${id}" aria-label="${name} · ${location}" aria-current="${!index}">
-        <img src="${src}" alt="${alt}"><span>${number}</span>
+        <img src="/assets/campaigns/${id}-thumb.webp" alt="${alt}"><span>${number}</span>
       </a>`;
     fragments.galleryHtml += `
       <a href="${page}" data-gallery="${id}">

@@ -28,9 +28,13 @@ for (const lang of ['ko', 'en']) {
       assert.ok(brief.includes(metric));
       assert.ok(ar.includes(`data-ad-kind="${id}"`));
       assert.ok(ar.includes('id="btn-surface"'));
-      for (const layer of ['', '-street']) {
+      const thumb = `/assets/campaigns/${id}-thumb.webp`;
+      assert.ok(index.includes(thumb) && brief.includes(thumb));
+      assert.ok(read('assets/virtual-ooh-ar/ooh-ar.css').includes(thumb));
+      for (const layer of ['', '-street', '-thumb']) {
         const bytes = readFileSync(`assets/campaigns/${id}${layer}.webp`);
         assert.equal(bytes.toString('ascii', 8, 12), 'WEBP');
+        if (layer === '-thumb') assert.ok(bytes.length < 32000);
       }
     }
   });
