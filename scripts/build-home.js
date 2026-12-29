@@ -1,12 +1,15 @@
 #!/usr/bin/env node
 const fs = require('fs');
 const path = require('path');
+const { assertPublicCopy } = require('./public-copy');
 
 const root = path.join(__dirname, '..');
 const template = fs.readFileSync(path.join(root, 'templates/home.html'), 'utf8');
 
 function readJson(name) {
-  return JSON.parse(fs.readFileSync(path.join(root, 'content', name), 'utf8'));
+  const source = fs.readFileSync(path.join(root, 'content', name), 'utf8');
+  assertPublicCopy(source, name);
+  return JSON.parse(source);
 }
 
 function keyPaths(value, prefix) {
@@ -161,7 +164,6 @@ function prepare(data, detail) {
   <div>
     <h3${item.id === 'starter' ? ' id="starter-title"' : ''}>${escapeHtml(item.title)}</h3>
     <ul>${item.includes.map((line) => `<li>${escapeHtml(line)}</li>`).join('')}</ul>
-    <p class="price">${escapeHtml(item.price)}</p>
   </div>
 </article>`).join('\n');
   view.proofHtml = data.proof.map((line) => `<li>${escapeHtml(line)}</li>`).join('\n');
@@ -190,24 +192,20 @@ function render(tpl, data) {
     });
 }
 
-const ALLOWED_DOLLARS = new Set(['4800', '18000', '200', '4,800', '18,000']);
-
 function assertCopy(html, file) {
   const banned = html.match(/유미|yumi|Yuni|윤슬|Yunseul/i);
   if (banned) throw new Error(file + ' contains banned name: ' + banned[0]);
-  const dollars = html.match(/\$\s?[\d,]+/g) || [];
-  dollars.forEach((token) => {
-    const num = token.replace('$', '').trim();
-    if (!ALLOWED_DOLLARS.has(num)) throw new Error(file + ' has an unlisted amount: ' + token);
-  });
-  const tels = html.match(/tel:[^"']+/g) || [];
-  if (tels.some((item) => item !== 'tel:+821085133668')) throw new Error(file + ' contains an unexpected tel link');
+  assertPublicCopy(html, file);
 }
 
 function main() {
   const en = readJson('en.json');
   const ko = readJson('ko.json');
   assertSameKeys(en, ko);
+  for (const file of ['news.html', 'en/news.html', 'epispace-landing.html', 'ar.html',
+    'proposal-download.html', 'en/proposal-download.html', 'assets/epispace-business-proposal.pdf']) {
+    assertPublicCopy(fs.readFileSync(path.join(root, file), 'utf8'), file);
+  }
   const pages = [
     ['index.html', en],
     ['ko/index.html', ko],

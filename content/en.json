@@ -34,7 +34,7 @@
     },
     {
       "href": "#offer",
-      "label": "Pricing"
+      "label": "Formats"
     }
   ],
   "langs": [
@@ -168,8 +168,8 @@
       "ratioNote": "1:1"
     }
   ],
-  "offerHeading": "Packages & pricing",
-  "offerLead": "Single virtual outdoor campaigns are quoted separately based on the location, product model and format.",
+  "offerHeading": "Ways to work together",
+  "offerLead": "From walking tours to one-day pop-ups, we tailor the film and AR experience to your location and schedule.",
   "bundles": [
     {
       "id": "starter",
@@ -179,8 +179,7 @@
         "WebAR story-trail pilot (5 stops, 6 weeks)",
         "Short-form video set for the district’s channels",
         "Character option available"
-      ],
-      "price": "CAD $4,800 · Full trails from CAD $18,000"
+      ]
     },
     {
       "id": "event",
@@ -189,8 +188,7 @@
       "includes": [
         "AR photo zone + on-site missions",
         "Event recap video"
-      ],
-      "price": "Custom quote"
+      ]
     },
     {
       "id": "partner",
@@ -198,11 +196,9 @@
       "title": "Monthly partner",
       "includes": [
         "Monthly video + seasonal AR + quarterly roadmap"
-      ],
-      "price": "Custom quote"
+      ]
     }
   ],
-  "priceAnchor": "Pilots CAD $4,800 · Full trails from CAD $18,000 · Single shorts from CAD $200",
   "proofHeading": "Highlights",
   "proof": [
     "Korea Tourism Organization tourism-venture program (2025)",
@@ -219,7 +215,7 @@
     },
     {
       "title": "Pilot small",
-      "body": "Minimal deposit. We prove it with a working draft."
+      "body": "We test the experience at one location and see how visitors respond."
     },
     {
       "title": "Scale what worked",
@@ -233,8 +229,6 @@
     "email": "Email — contact@epispace.kr"
   },
   "footer": "Epispace — local marketing firm · Jeju → Vancouver · contact@epispace.kr",
-  "phone": "010-8513-3668",
-  "phoneHref": "tel:+821085133668",
   "address": "302-D, 3F, 86 Jungjeong-ro, Seogwipo, Jeju",
   "legal": "Sooryeon Yoon · Korean business registration 308-16-32557",
   "showcase": {

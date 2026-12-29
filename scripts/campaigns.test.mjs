@@ -3,9 +3,24 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { register } from 'node:module';
 import { drawQR } from '../assets/virtual-ooh-ar/campaign-qr.js';
+import { assertPublicCopy } from './public-copy.js';
 
 const read = file => readFileSync(new URL('../' + file, import.meta.url), 'utf8');
 const ids = ['tide', 'zest', 'bloom', 'runway', 'woongdee'];
+
+test('public copy excludes rates and phone numbers, not business IDs or email', () => {
+  for (const example of ['CAD $1,234', '30만 원', '₩300,000', 'Custom quote', '비용',
+    '010-0000-0000', '+82 10 0000 0000', 'tel:1234', '"telephone": "hidden"']) {
+    assert.throws(() => assertPublicCopy(example, 'fixture'), /before publication/);
+  }
+  assertPublicCopy('Registration 123-45-67890 · mailto:contact@epispace.kr', 'fixture');
+  for (const file of ['index.html', 'ko/index.html', 'campaigns.html', 'en/campaigns.html',
+    'news.html', 'en/news.html']) {
+    const html = read(file);
+    assertPublicCopy(html, file);
+    assert.ok(html.includes('mailto:contact@epispace.kr'));
+  }
+});
 
 for (const lang of ['ko', 'en']) {
   const prefix = lang === 'en' ? '/en/' : '/';

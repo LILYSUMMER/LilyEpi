@@ -1,6 +1,7 @@
 # Epispace - 제주 Web-AR 관광 솔루션
 
 홈 문구는 `content/en.json`과 `content/ko.json`만 고칩니다. 두 파일의 키는 같아야 합니다.
+공개 페이지에 가격이나 전화번호를 노출하지 않습니다. 문의는 이메일로 연결합니다. `npm run build`가 한영 원본과 생성 페이지, 뉴스, 기존 랜딩 및 제안서의 공개 문구를 검사합니다.
 로컬에서는 `npm run build`로 한·영 홈과 광고 페이지(`campaigns.html`, `en/campaigns.html`)를 함께 만듭니다.
 `main`에 push하면 GitHub Action이 같은 빌드를 돌려 결과를 커밋합니다.
 
@@ -16,7 +17,7 @@
 - 카메라 페이지의 미리보기는 드래그·좌우 방향키, 배치 후에는 드래그·핀치로 제품을 돌리거나 크기를 조절합니다. WebXR `immersive-ar` 지원 기기에는 5개 작품에 한해 별도 바닥 배치 버튼이 나타납니다. `hit-test`를 허용하면 실제 수평면을 찾아 링이 표시됩니다. 탭해서 놓고 걸어 보세요. 다음 탭은 이동입니다. 세션 간 저장, 건물 인식이나 실측 깊이 가림은 하지 않습니다.
 - `npm test`는 한·영 링크와 미디어, QR 14개, 웹과 AR의 재생 일치, 입체 클릭 영역, 실제 크기 모드의 위치 고정, 장면별 삼각형과 렌더 객체 예산을 확인합니다.
 - GA4의 `ooh_concept_view`, `ooh_replay`, `ooh_explore`, `ooh_ar`, `ooh_inquiry`는 각각 콘셉트 표시, 연출 재생, 기획 페이지 이동, AR 페이지 이동, 메일 링크 클릭입니다. 메일 클릭은 접수 건수가 아닙니다. `concept_id`로 소재를 구분합니다. `ooh_ar_shown`의 `mode`는 `manual`(방향 배치), `fixed`(화면 고정), `surface`(WebXR 바닥), `onsite`(현장), `ahead`(현장 외)로 나뉩니다. `spot`은 현장 모드에서만 기록합니다. `ooh_ar_reposition`, `ooh_ar_replay`, `ooh_ar_sheet`는 각각 다시 배치, 다시 재생, 상세 열람입니다.
-- AR 문의 링크는 `?campaign=woongdee#contact`처럼 선택한 소재를 전달합니다. `ooh_ar_contact`(상세 카드 `sheet` 또는 PC `station`에서 이동) → `ooh_email_click` / `ooh_phone_click`(문의 수단 선택)을 `concept_id`로 비교합니다. 좌표나 카메라 프레임은 이벤트에 넣지 않습니다.
+- AR 문의 링크는 `?campaign=woongdee#contact`처럼 선택한 소재를 전달합니다. `ooh_ar_contact`(상세 카드 `sheet` 또는 PC `station`에서 이동) → `ooh_email_click`(이메일 문의 클릭)을 `concept_id`로 비교합니다. 좌표나 카메라 프레임은 이벤트에 넣지 않습니다.
 
 ### 연출 기준과 모바일 예산
 

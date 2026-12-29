@@ -156,7 +156,6 @@ document.addEventListener('click', e => {
   if (link.closest('#contact')) {
     const source = contactSource || active;
     if (link.protocol === 'mailto:') track('email_click', source);
-    if (link.protocol === 'tel:') track('phone_click', source);
   }
   if (!link.dataset.select && !(details && link.dataset.gallery)) return;
   if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
