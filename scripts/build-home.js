@@ -119,6 +119,7 @@ function prepare(data, detail) {
   const meta = { ...data.meta };
   const view = { ...data, meta, ...showcase(data, detail),
     email: data.emailMailto.slice('mailto:'.length),
+    portfolioUrl: 'https://lilysummer.github.io/Page/' + (data.lang === 'ko' ? 'ko/' : ''),
     projectMailto: `${data.emailMailto}?subject=${encodeURIComponent(data.header.cta)}`,
     pageClass: detail ? 'showcase' : 'home',
     enUrl: detail ? '/en/campaigns.html' : '/',
@@ -129,7 +130,7 @@ function prepare(data, detail) {
     meta.description = data.showcase.description;
     view.canonical = 'https://epispace.kr' + data.showcase.url;
   }
-  view.metaDescriptionJson = JSON.stringify(meta.description);
+  view.metaDescriptionJson = JSON.stringify(data.meta.description);
   view.navHtml = data.nav.map((item) => {
     const href = detail && item.href.startsWith('#') ? data.header.logoHref + item.href : item.href;
     return `<a href="${escapeHtml(href)}">${escapeHtml(item.label)}</a>`;

@@ -43,7 +43,14 @@ for (const lang of ['ko', 'en']) {
     const ar = read(viewer.slice(1));
     assert.ok(read('sitemap.xml').includes(`<loc>https://epispace.kr${page}</loc>`));
     assert.equal(ar.match(/href="mailto:contact@epispace\.kr"/g)?.length, 2);
+    const portfolio = 'https://lilysummer.github.io/Page/';
+    const localized = portfolio + home.slice(1);
+    assert.ok(read(prefix.slice(1) + 'news.html').includes(`href="${localized}work_epispace.html"`));
     for (const html of [index, brief]) {
+      const studio = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+      assert.equal(studio.founder['@id'], portfolio + '#artist');
+      assert.equal(studio.founder.url, localized);
+      assert.ok(html.includes(`href="${localized}"`));
       for (const source of ['header', 'menu', 'demo', 'contact', 'footer']) {
         assert.match(html, new RegExp(`<a [^>]*href="mailto:[^>]*data-source="${source}"`));
       }
