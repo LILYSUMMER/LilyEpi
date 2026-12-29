@@ -8,8 +8,8 @@
   "demoMailto": "mailto:contact@epispace.kr?subject=Plaza%20demo%20request",
   "emailMailto": "mailto:contact@epispace.kr",
   "meta": {
-    "title": "Epispace — AI Film & Immersive Creative Studio",
-    "description": "AI films, product films, drawings, exhibitions and WebAR by Epispace and Sooryun Yoon, between Jeju and Vancouver.",
+    "title": "Epispace — AI film and virtual outdoor advertising",
+    "description": "We create reasons to visit streets with AI video, virtual OOH, and WebAR.",
     "ogImage": "/assets/selected/softwake.webp",
     "ogImageAlt": "Mint Softwake cooling eye patches on marble by a window"
   },
@@ -21,20 +21,20 @@
   },
   "nav": [
     {
-      "href": "#film",
+      "href": "#works",
       "label": "Work"
     },
     {
-      "href": "#visuals",
-      "label": "Virtual OOH"
-    },
-    {
-      "href": "#work",
-      "label": "WebAR"
+      "href": "#street",
+      "label": "Street"
     },
     {
       "href": "#firm",
       "label": "Studio"
+    },
+    {
+      "href": "#contact",
+      "label": "Contact"
     }
   ],
   "langs": [
@@ -51,97 +51,142 @@
       "hreflang": "ko"
     }
   ],
-  "workHeading": "Works in the street",
-  "workLead": "Explore these projects for museums and festivals in Jeju through a phone camera.",
-  "work": [
-    {
-      "href": "/en/cherry-blossom-ar.html",
-      "tag": "Festival · Photo zone",
-      "title": "Cherry blossom tunnel",
-      "body": "Browser photo zone. Nothing to install.",
-      "image": "/assets/home/cherry.webp",
-      "alt": "Cherry blossom tunnel artwork",
-      "frame": "frame-work",
-      "fit": "cover",
-      "ratioNote": "",
-      "swatch": ""
+  "hero": {
+    "video": "/assets/selected/softwake.mp4",
+    "poster": "/assets/selected/softwake.webp",
+    "title": "Turning streets you pass by into streets you seek out.",
+    "sub": "We create reasons to visit streets with AI video, virtual OOH, and WebAR.",
+    "watch": "View work",
+    "contact": "Start a project"
+  },
+  "commercials": {
+    "heading": "Ads and product films",
+    "items": [
+      {
+        "id": "softwake",
+        "title": "Softwake",
+        "tag": "AI spec ad · 31s",
+        "alt": "Mint Softwake cooling eye patches on marble by a window",
+        "poster": "/assets/selected/softwake.webp",
+        "loop": "/assets/selected/softwake.mp4",
+        "play": "/assets/selected/softwake-play.mp4"
+      },
+      {
+        "id": "sixty",
+        "title": "SIXTY",
+        "tag": "AI product film · 25s",
+        "alt": "Coffee pouring in a long stream into a copper mug",
+        "poster": "/assets/selected/sixty.webp",
+        "loop": "/assets/selected/sixty.mp4",
+        "play": "/assets/selected/sixty-play.mp4"
+      }
+    ]
+  },
+  "films": {
+    "heading": "Film",
+    "feature": {
+      "id": "woongdee",
+      "title": "WOONGDEE",
+      "tag": "AI animation · 2026",
+      "alt": "A green coat at a rainy crossing, with the figure and the street reflected in a puddle",
+      "poster": "/assets/selected/short.webp",
+      "youtube": "https://youtu.be/29B5qxngLf8",
+      "awards": "ANIMA-KECH 2026 · The AI in Anime · Video Hackers Film Festival 2026 Official Selection / Cine Prague Honorable Mention"
     },
-    {
-      "href": "/ar.html",
-      "tag": "WebXR · Museum",
-      "title": "Lee Jung-seob Museum",
-      "body": "NFC + AR on a phone, opened at the museum.",
-      "image": "/assets/home/hero-ar.jpg",
-      "alt": "A phone held up inside Lee Jung-seob’s room",
-      "frame": "frame-work",
-      "fit": "cover",
-      "ratioNote": "",
-      "swatch": ""
-    },
-    {
-      "href": "/lee.html",
-      "tag": "AR · Seogwipo",
-      "title": "Fantasy of Seogwipo",
-      "body": "Lee Jung-seob’s picture in the space in front of you.",
-      "image": "/assets/news/youth-camp.jpg",
-      "alt": "The Fantasy of Seogwipo tent by the sea",
-      "frame": "frame-work",
-      "fit": "cover",
-      "ratioNote": "",
-      "swatch": ""
+    "excerpt": {
+      "id": "drawing",
+      "title": "My Drawing, Your Drawing",
+      "tag": "AI film · Excerpt",
+      "alt": "A child pointing at a tablet beside a blue and white bird in a sunlit classroom",
+      "poster": "/assets/selected/drawing.webp",
+      "loop": "/assets/selected/drawing.mp4"
     }
-  ],
-  "firmHeading": "AI Film & Immersive Creative Studio",
-  "firmLead": "From Jeju and Vancouver, Epispace makes films and images, then brings their characters and stories into the streets.",
+  },
+  "street": {
+    "heading": "Work that went into the street",
+    "ooh": [
+      {
+        "id": "ooh-1",
+        "title": "",
+        "video": "",
+        "poster": "",
+        "alt": ""
+      },
+      {
+        "id": "ooh-2",
+        "title": "",
+        "video": "",
+        "poster": "",
+        "alt": ""
+      }
+    ],
+    "cases": [
+      {
+        "href": "/en/cherry-blossom-ar.html",
+        "tag": "Festival · Photo zone",
+        "title": "Cherry blossom tunnel",
+        "body": "Browser photo zone. Nothing to install.",
+        "image": "/assets/home/cherry.webp",
+        "alt": "Cherry blossom tunnel artwork"
+      },
+      {
+        "href": "/ar.html",
+        "tag": "WebXR · Museum",
+        "title": "Lee Jung-seob Museum",
+        "body": "NFC + AR on a phone, opened at the museum.",
+        "image": "/assets/home/hero-ar.jpg",
+        "alt": "A phone held up inside Lee Jung-seob’s room"
+      },
+      {
+        "href": "/lee.html",
+        "tag": "AR · Seogwipo",
+        "title": "Fantasy of Seogwipo",
+        "body": "Lee Jung-seob’s picture in the space in front of you.",
+        "image": "/assets/news/youth-camp.jpg",
+        "alt": "The Fantasy of Seogwipo tent by the sea"
+      }
+    ]
+  },
+  "exhibitions": {
+    "heading": "Exhibitions",
+    "items": [
+      {
+        "id": "mirror",
+        "title": "Find your wave",
+        "tag": "Mixed reality · 2023",
+        "alt": "A blue projection, a white sculpture and a wooden structure in a gallery",
+        "poster": "/assets/selected/mirror.webp",
+        "loop": ""
+      },
+      {
+        "id": "hotel",
+        "title": "Hotel Meta",
+        "tag": "VR exhibition · 2022",
+        "alt": "A paper plane on the black and white Hotel Meta poster",
+        "poster": "/assets/selected/hotel.webp",
+        "loop": "/assets/selected/hotel.mp4"
+      }
+    ]
+  },
+  "firmHeading": "Studio",
   "firm": [
     {
       "idx": "01",
-      "title": "AI films & imagery",
-      "body": "We develop characters, colour and composition from a single frame, then direct and edit short films and brand stories.",
-      "from": "Shorts · Brand films · Editorial imagery"
+      "title": "AI films and images",
+      "body": "We make shorts and brand films from characters and stories.",
+      "from": "Shorts · Brand films"
     },
     {
       "idx": "02",
-      "title": "Virtual OOH & WebAR",
-      "body": "We stage a product in the light and perspective of a street. A QR code or NFC tag lets people place it in their own surroundings.",
+      "title": "Virtual OOH and WebAR",
+      "body": "We place a scene in the light of a street, then let people meet it again on a phone.",
       "from": "Product launches · Pop-ups · Festivals"
     },
     {
       "idx": "03",
-      "title": "Exhibitions & installations",
-      "body": "A visitor touches a sculpture. Ripples cross a face in a digital mirror. We design installations that respond to the visitor’s gestures.",
-      "from": "Mixed reality · Media installations · Participation"
-    }
-  ],
-  "offerHeading": "Ways to work together",
-  "offerLead": "From walking tours to one-day pop-ups, we tailor the film and AR experience to your location and schedule.",
-  "bundles": [
-    {
-      "id": "starter",
-      "className": "is-main",
-      "title": "Street pilot",
-      "includes": [
-        "WebAR story-trail pilot (5 stops, 6 weeks)",
-        "Short-form video set for the district’s channels",
-        "Character option available"
-      ]
-    },
-    {
-      "id": "event",
-      "className": "",
-      "title": "Festival / pop-up",
-      "includes": [
-        "AR photo zone + on-site missions",
-        "Event recap video"
-      ]
-    },
-    {
-      "id": "partner",
-      "className": "",
-      "title": "Monthly partner",
-      "includes": [
-        "Monthly video + seasonal AR + quarterly roadmap"
-      ]
+      "title": "Exhibitions and installations",
+      "body": "We design installations that change when visitors move.",
+      "from": "Mixed reality · Media installations"
     }
   ],
   "proofHeading": "Highlights",
@@ -152,19 +197,35 @@
     "WOONGDEE: Still Here, Unreflected — official selection, The AI in Anime",
     "Local-brand reel, 60K+ organic views (@lilyyoon2026)"
   ],
-  "processHeading": "How we work",
-  "process": [
+  "founder": "Founder Sooryun Yoon",
+  "offerHeading": "Ways to work together",
+  "bundles": [
     {
-      "title": "Watch first",
-      "body": "Explore the concepts or request a 10-minute on-site demo."
+      "id": "film",
+      "className": "is-main",
+      "title": "One film",
+      "includes": [
+        "A short film for a brand or product",
+        "Concept, direction, and edit"
+      ]
     },
     {
-      "title": "Pilot small",
-      "body": "We test the experience at one location and see how visitors respond."
+      "id": "campaign",
+      "className": "",
+      "title": "Campaign",
+      "includes": [
+        "Film and virtual outdoor scenes for a launch or pop-up",
+        "Cuts shaped for each channel"
+      ]
     },
     {
-      "title": "Scale what worked",
-      "body": "Expand stops, video, and seasons from pilot data."
+      "id": "street",
+      "className": "",
+      "title": "Street & festival",
+      "includes": [
+        "WebAR for festivals and street events",
+        "An experience fitted to the on-site route"
+      ]
     }
   ],
   "cta": {
@@ -172,6 +233,10 @@
     "watch": "View concepts",
     "demo": "Book a 10-min plaza demo",
     "email": "Email"
+  },
+  "contact": {
+    "sentence": "Tell us what you want to make, and we will reply by email.",
+    "button": "contact@epispace.kr"
   },
   "footer": "Epispace — AI Film & Immersive Creative Studio",
   "address": "302-D, 3F, 86 Jungjeong-ro, Seogwipo, Jeju",
@@ -259,200 +324,5 @@
       }
     ]
   },
-  "creator": "Sooryun Yoon · Portfolio",
-  "film": {
-    "video": "29B5qxngLf8",
-    "watch": "Watch film",
-    "stills": "Film stills",
-    "poster": "Film poster of a finger touching Woongdee on a phone screen",
-    "meet": "Meet Woongdee in WebAR",
-    "viewer": "Media viewer",
-    "close": "Close",
-    "youtube": "Watch on YouTube",
-    "prev": "Previous work",
-    "next": "Next work",
-    "frames": [
-      {
-        "file": "woongdee-still-03.jpg",
-        "alt": "Hands touching Woongdee on a phone held above a puddle"
-      },
-      {
-        "file": "woongdee-still-01.jpg",
-        "alt": "A green coat standing before a puddle at a rainy crossing"
-      },
-      {
-        "file": "woongdee-still-02.jpg",
-        "alt": "Film poster of Woongdee on a phone screen"
-      },
-      {
-        "file": "woongdee-still-04.jpg",
-        "alt": "A person photographing the sea from rocks at sunset"
-      },
-      {
-        "file": "woongdee-still-07.jpg",
-        "alt": "An adult crouching beside a child in a yellow raincoat at a bus shelter, with a red balloon"
-      },
-      {
-        "file": "woongdee-still-08.jpg",
-        "alt": "A red balloon floating in a puddle that reflects the sunset"
-      }
-    ],
-    "scenes": [
-      {
-        "file": "woongdee-scene-drop.webp",
-        "video": "woongdee-scene-drop.mp4",
-        "alt": "A translucent droplet, Woongdee, raising both arms against a dark background"
-      },
-      {
-        "file": "woongdee-scene-reef.webp",
-        "video": "woongdee-scene-reef.mp4",
-        "alt": "Woongdee leaning on a suitcase on an underwater rock"
-      },
-      {
-        "file": "woongdee-scene-lost.webp",
-        "video": "woongdee-scene-lost.mp4",
-        "alt": "Woongdee looking up at forgotten objects on a rock"
-      },
-      {
-        "file": "woongdee-scene-balloon.webp",
-        "video": "woongdee-scene-balloon.mp4",
-        "alt": "A child and an adult holding the string of a red balloon"
-      }
-    ]
-  },
-  "visuals": {
-    "type": "AI Visuals  /  Virtual OOH",
-    "title": "City light studies",
-    "intro": "AI-generated streets for five virtual outdoor campaigns. Open a still to study the light, or see the 3D concept in the same setting.",
-    "concept": "3D concept",
-    "scenes": [
-      {
-        "id": "tide",
-        "alt": "Blue towers reflected on wet pavement in Vancouver"
-      },
-      {
-        "id": "bloom",
-        "alt": "A Seoul crossing at sunset"
-      },
-      {
-        "id": "zest",
-        "alt": "A Jeju street leading to the sea"
-      },
-      {
-        "id": "runway",
-        "alt": "Long shadows on a Milan square"
-      },
-      {
-        "id": "woongdee",
-        "alt": "Streetlights in a Vancouver alley after rain"
-      }
-    ]
-  },
-  "selection": {
-    "title": "Selected work",
-    "credit": "Studio, individual and collaborative work by Epispace and Sooryun Yoon",
-    "filter": "Filter work",
-    "filters": {
-      "all": "All",
-      "visual": "Visuals",
-      "film": "Film",
-      "image": "Image",
-      "space": "Exhibitions"
-    },
-    "pause": "Pause video previews",
-    "play": "Play video previews",
-    "open": "Open clip",
-    "items": [
-      {
-        "id": "softwake",
-        "title": "Softwake",
-        "group": "visual",
-        "clip": true,
-        "play": true,
-        "tag": "AI spec ad · 31s",
-        "alt": "Mint Softwake cooling eye patches on marble by a window",
-        "caption": "Softwake cooling eye patches · An AI-generated spec ad. The grid loop is silent; opening the work plays it with sound."
-      },
-      {
-        "id": "sixty",
-        "title": "SIXTY",
-        "group": "visual",
-        "clip": true,
-        "play": true,
-        "tag": "AI product film · 25s",
-        "alt": "Coffee pouring in a long stream into a copper mug",
-        "caption": "SIXTY · A vertical product film. The grid loop is silent; opening the work plays it with sound."
-      },
-      {
-        "id": "short",
-        "title": "WOONGDEE",
-        "group": "film",
-        "clip": true,
-        "play": false,
-        "tag": "AI animation · 2026",
-        "alt": "A green coat at a rainy crossing, with the figure and the street reflected in a puddle",
-        "caption": "Still Here, Unreflected · Directed by Sooryun Yoon — Beneath a city puddle, Woongdee looks after the things people leave behind."
-      },
-      {
-        "id": "drawing",
-        "title": "My Drawing, Your Drawing",
-        "group": "film",
-        "clip": true,
-        "play": false,
-        "tag": "AI film · Excerpt",
-        "alt": "A child pointing at a tablet beside a blue and white bird in a sunlit classroom",
-        "caption": "내그림네그림 · A silent excerpt from the AI film."
-      },
-      {
-        "id": "mirror",
-        "title": "Find your wave",
-        "group": "space",
-        "clip": false,
-        "play": false,
-        "tag": "Mixed reality · 2023",
-        "alt": "A blue projection, a white sculpture and a wooden structure in a gallery",
-        "caption": "Solo exhibition by Sooryun Yoon · 2023 — A blue projection and sculpture share the same room."
-      },
-      {
-        "id": "hotel",
-        "title": "Hotel Meta",
-        "group": "space",
-        "clip": true,
-        "play": false,
-        "tag": "VR exhibition · 2022",
-        "alt": "A paper plane on the black and white Hotel Meta poster",
-        "caption": "2022 · Four-person collaboration — Sooryun Yoon: project direction, 3D modelling and virtual environments."
-      },
-      {
-        "id": "flora",
-        "title": "Floral study",
-        "group": "image",
-        "clip": false,
-        "play": false,
-        "tag": "Graphic",
-        "alt": "Flowers and leaves frame the silhouette of a perfume bottle",
-        "caption": "A perfume bottle drawn in the space between blooms."
-      },
-      {
-        "id": "glass",
-        "title": "Glass fragments",
-        "group": "image",
-        "clip": false,
-        "play": false,
-        "tag": "Video still · 2018",
-        "alt": "Light passing through fragments of glass",
-        "caption": "A video still from the 2018 solo exhibition archive."
-      },
-      {
-        "id": "grass",
-        "title": "Weed",
-        "group": "image",
-        "clip": false,
-        "play": false,
-        "tag": "Drawing",
-        "alt": "A single weed drawn in black and green lines on white",
-        "caption": "One plant traced in black and green lines."
-      }
-    ]
-  }
+  "creator": "Sooryun Yoon · Portfolio"
 }

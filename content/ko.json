@@ -8,8 +8,8 @@
   "demoMailto": "mailto:contact@epispace.kr?subject=%EA%B4%91%EC%9E%A5%20%EB%8D%B0%EB%AA%A8%20%EC%9A%94%EC%B2%AD",
   "emailMailto": "mailto:contact@epispace.kr",
   "meta": {
-    "title": "에피스페이스 — AI 영화와 인터랙티브 스튜디오",
-    "description": "AI 영화, 제품 영상, 드로잉, 전시와 WebAR. 제주와 밴쿠버를 잇는 에피스페이스와 윤수련의 작품을 만나보세요.",
+    "title": "에피스페이스 — AI 영상과 가상옥외광고",
+    "description": "AI 영상과 가상옥외광고, WebAR로 거리에 찾아올 이유를 만듭니다.",
     "ogImage": "/assets/selected/softwake.webp",
     "ogImageAlt": "창가 대리석 위의 민트색 Softwake 쿨링 아이패치"
   },
@@ -21,20 +21,20 @@
   },
   "nav": [
     {
-      "href": "#film",
+      "href": "#works",
       "label": "작품"
     },
     {
-      "href": "#visuals",
-      "label": "가상옥외광고"
-    },
-    {
-      "href": "#work",
-      "label": "WebAR"
+      "href": "#street",
+      "label": "거리"
     },
     {
       "href": "#firm",
       "label": "스튜디오"
+    },
+    {
+      "href": "#contact",
+      "label": "문의"
     }
   ],
   "langs": [
@@ -51,100 +51,145 @@
       "hreflang": "ko"
     }
   ],
-  "workHeading": "거리에서 만나는 작품",
-  "workLead": "제주의 미술관과 축제 현장에서 휴대폰으로 만나는 작업입니다.",
-  "work": [
-    {
-      "href": "/cherry-blossom-ar.html",
-      "tag": "축제 · 포토존",
-      "title": "벚꽃 터널",
-      "body": "앱 없이 브라우저에서 열리는 축제 포토존.",
-      "image": "/assets/home/cherry.webp",
-      "alt": "벚꽃 터널 그림",
-      "frame": "frame-work",
-      "fit": "cover",
-      "ratioNote": "",
-      "swatch": ""
+  "hero": {
+    "video": "/assets/selected/softwake.mp4",
+    "poster": "/assets/selected/softwake.webp",
+    "title": "지나치던 거리를, 찾아오는 거리로.",
+    "sub": "AI 영상과 가상옥외광고, WebAR로 거리에 찾아올 이유를 만듭니다.",
+    "watch": "작품 보기",
+    "contact": "프로젝트 문의"
+  },
+  "commercials": {
+    "heading": "광고와 제품 영상",
+    "items": [
+      {
+        "id": "softwake",
+        "title": "Softwake",
+        "tag": "AI 스펙 광고 · 31초",
+        "alt": "창가 대리석 위의 민트색 Softwake 쿨링 아이패치",
+        "poster": "/assets/selected/softwake.webp",
+        "loop": "/assets/selected/softwake.mp4",
+        "play": "/assets/selected/softwake-play.mp4"
+      },
+      {
+        "id": "sixty",
+        "title": "SIXTY",
+        "tag": "AI 제품 영상 · 25초",
+        "alt": "구리 머그잔에 커피가 길게 따라지는 장면",
+        "poster": "/assets/selected/sixty.webp",
+        "loop": "/assets/selected/sixty.mp4",
+        "play": "/assets/selected/sixty-play.mp4"
+      }
+    ]
+  },
+  "films": {
+    "heading": "영화",
+    "feature": {
+      "id": "woongdee",
+      "title": "WOONGDEE",
+      "tag": "AI 애니메이션 · 2026",
+      "alt": "비 오는 횡단보도에서 웅덩이 앞에 선 초록 코트, 물에는 그 사람과 거리가 비친다",
+      "poster": "/assets/selected/short.webp",
+      "youtube": "https://youtu.be/29B5qxngLf8",
+      "awards": "ANIMA-KECH 2026 · The AI in Anime · Video Hackers Film Festival 2026 공식 선정 / Cine Prague Honorable Mention"
     },
-    {
-      "href": "/ar.html",
-      "tag": "WebXR · 미술관",
-      "title": "이중섭 미술관",
-      "body": "미술관 자리에서 NFC와 AR로 연 실험.",
-      "image": "/assets/home/hero-ar.jpg",
-      "alt": "이중섭이 살던 방에서 휴대폰을 든 사람",
-      "frame": "frame-work",
-      "fit": "cover",
-      "ratioNote": "",
-      "swatch": ""
-    },
-    {
-      "href": "/lee.html",
-      "tag": "AR · 서귀포",
-      "title": "서귀포의 환상",
-      "body": "이중섭의 그림을 눈앞 공간에 띄운 초기 AR.",
-      "image": "/assets/news/youth-camp.jpg",
-      "alt": "바닷가의 서귀포의 환상 천막",
-      "frame": "frame-work",
-      "fit": "cover",
-      "ratioNote": "",
-      "swatch": ""
+    "excerpt": {
+      "id": "drawing",
+      "title": "내그림네그림",
+      "tag": "AI 영화 · 발췌",
+      "alt": "햇살 드는 교실에서 태블릿을 가리키는 아이와 푸른 새",
+      "poster": "/assets/selected/drawing.webp",
+      "loop": "/assets/selected/drawing.mp4"
     }
-  ],
-  "firmHeading": "AI 영화와 인터랙티브 스튜디오",
-  "firmLead": "에피스페이스는 제주와 밴쿠버에서 영화와 이미지를 만들고, 그 장면을 관객의 거리로 옮깁니다.",
+  },
+  "street": {
+    "heading": "거리로 나간 작업",
+    "ooh": [
+      {
+        "id": "ooh-1",
+        "title": "",
+        "video": "",
+        "poster": "",
+        "alt": ""
+      },
+      {
+        "id": "ooh-2",
+        "title": "",
+        "video": "",
+        "poster": "",
+        "alt": ""
+      }
+    ],
+    "cases": [
+      {
+        "href": "/cherry-blossom-ar.html",
+        "tag": "축제 · 포토존",
+        "title": "벚꽃 터널",
+        "body": "앱 없이 브라우저에서 열리는 축제 포토존.",
+        "image": "/assets/home/cherry.webp",
+        "alt": "벚꽃 터널 그림"
+      },
+      {
+        "href": "/ar.html",
+        "tag": "WebXR · 미술관",
+        "title": "이중섭 미술관",
+        "body": "미술관 자리에서 NFC와 AR로 연 실험.",
+        "image": "/assets/home/hero-ar.jpg",
+        "alt": "이중섭이 살던 방에서 휴대폰을 든 사람"
+      },
+      {
+        "href": "/lee.html",
+        "tag": "AR · 서귀포",
+        "title": "서귀포의 환상",
+        "body": "이중섭의 그림을 눈앞 공간에 띄운 초기 AR.",
+        "image": "/assets/news/youth-camp.jpg",
+        "alt": "바닷가의 서귀포의 환상 천막"
+      }
+    ]
+  },
+  "exhibitions": {
+    "heading": "전시",
+    "items": [
+      {
+        "id": "mirror",
+        "title": "Find your wave",
+        "tag": "혼합현실 개인전 · 2023",
+        "alt": "푸른 영상과 흰 조각, 나무 구조물이 있는 전시 전경",
+        "poster": "/assets/selected/mirror.webp",
+        "loop": ""
+      },
+      {
+        "id": "hotel",
+        "title": "Hotel Meta",
+        "tag": "VR 전시 · 2022",
+        "alt": "흑백 호텔 메타 전시 포스터 속 종이비행기",
+        "poster": "/assets/selected/hotel.webp",
+        "loop": "/assets/selected/hotel.mp4"
+      }
+    ]
+  },
+  "firmHeading": "스튜디오",
   "firm": [
     {
       "idx": "01",
       "title": "AI 영화와 이미지",
-      "body": "한 장면의 색과 구도에서 출발해 캐릭터를 만들고, 이야기가 있는 단편과 브랜드 필름으로 연출합니다.",
-      "from": "단편영화 · 브랜드 필름 · 화보"
+      "body": "캐릭터와 이야기로 단편과 브랜드 필름을 만듭니다.",
+      "from": "단편영화 · 브랜드 필름"
     },
     {
       "idx": "02",
       "title": "가상옥외광고와 WebAR",
-      "body": "거리의 원근과 빛에 맞춰 제품이 등장하는 장면을 설계합니다. 관객은 QR이나 NFC로 카메라를 열어 자신의 공간에 직접 배치해 볼 수 있습니다.",
+      "body": "거리의 빛에 맞춰 장면을 놓고, 휴대폰으로 다시 만나게 합니다.",
       "from": "제품 출시 · 팝업 · 축제"
     },
     {
       "idx": "03",
       "title": "전시와 공간 연출",
-      "body": "실제 조각에 손을 대면 거울 속 얼굴에 물결이 번집니다. 관객의 몸짓이 작품을 바꾸는 전시를 만듭니다.",
-      "from": "혼합현실 · 미디어 설치 · 관객 참여"
+      "body": "관객의 몸짓이 작품을 바꾸는 설치를 만듭니다.",
+      "from": "혼합현실 · 미디어 설치"
     }
   ],
-  "offerHeading": "협업 유형",
-  "offerLead": "거리 투어부터 하루 동안 열리는 팝업까지, 장소와 일정에 맞춰 영상과 AR 체험을 구성합니다.",
-  "bundles": [
-    {
-      "id": "starter",
-      "className": "is-main",
-      "title": "거리 파일럿",
-      "includes": [
-        "WebAR 스토리 트레일 파일럿 (5곳, 6주)",
-        "상권 채널용 숏폼 세트",
-        "캐릭터는 선택"
-      ]
-    },
-    {
-      "id": "event",
-      "className": "",
-      "title": "축제 / 팝업",
-      "includes": [
-        "AR 포토존과 현장 미션",
-        "행사 기록 영상"
-      ]
-    },
-    {
-      "id": "partner",
-      "className": "",
-      "title": "월간 파트너",
-      "includes": [
-        "매달 영상 + 시즌 AR + 분기 로드맵"
-      ]
-    }
-  ],
-  "proofHeading": "주요 이력",
+  "proofHeading": "이력",
   "proof": [
     "한국관광공사 예비관광벤처 선정 (2025)",
     "제주 서귀포 이중섭거리 WebAR 스토리 트레일",
@@ -152,19 +197,35 @@
     "WOONGDEE: Still Here, Unreflected — The AI in Anime 등 공식 선정",
     "지역 브랜드 릴스, 조회 6만+ (@lilyyoon2026)"
   ],
-  "processHeading": "진행 방식",
-  "process": [
+  "founder": "대표 윤수련",
+  "offerHeading": "함께 일하기",
+  "bundles": [
     {
-      "title": "먼저 봅니다",
-      "body": "캠페인 콘셉트를 보거나 10분 현장 데모를 요청하세요."
+      "id": "film",
+      "className": "is-main",
+      "title": "영상 한 편",
+      "includes": [
+        "브랜드나 제품을 위한 짧은 영상 한 편",
+        "콘셉트, 연출, 편집"
+      ]
     },
     {
-      "title": "작게 파일럿",
-      "body": "한 장소에서 먼저 시연하고 방문객의 반응을 살핍니다."
+      "id": "campaign",
+      "className": "",
+      "title": "캠페인",
+      "includes": [
+        "제품 출시나 팝업을 위한 영상과 가상옥외 장면",
+        "채널에 맞춘 컷 구성"
+      ]
     },
     {
-      "title": "된 것만 넓힙니다",
-      "body": "파일럿 데이터로 장소·영상·시즌을 늘립니다."
+      "id": "street",
+      "className": "",
+      "title": "거리·축제",
+      "includes": [
+        "축제와 거리 행사에서 만나는 WebAR",
+        "현장 동선에 맞춘 체험"
+      ]
     }
   ],
   "cta": {
@@ -172,6 +233,10 @@
     "watch": "광고 콘셉트 보기",
     "demo": "광장 10분 대면 데모",
     "email": "이메일"
+  },
+  "contact": {
+    "sentence": "함께 만들 장면이 있으면 메일로 알려 주세요.",
+    "button": "contact@epispace.kr"
   },
   "footer": "Epispace — AI Film & Immersive Creative Studio",
   "address": "제주특별자치도 서귀포시 중정로 86, 3층 302-D호",
@@ -259,200 +324,5 @@
       }
     ]
   },
-  "creator": "윤수련 포트폴리오",
-  "film": {
-    "video": "29B5qxngLf8",
-    "watch": "영화 보기",
-    "stills": "영화 스틸",
-    "poster": "휴대폰 화면 속 웅디를 손가락으로 누르는 영화 포스터",
-    "meet": "WebAR로 웅디 만나기",
-    "viewer": "작품 감상",
-    "close": "닫기",
-    "youtube": "YouTube에서 보기",
-    "prev": "이전 작품",
-    "next": "다음 작품",
-    "frames": [
-      {
-        "file": "woongdee-still-03.jpg",
-        "alt": "물웅덩이 위에서 휴대폰 속 웅디를 누르는 손"
-      },
-      {
-        "file": "woongdee-still-01.jpg",
-        "alt": "비 오는 횡단보도에서 웅덩이 앞에 선 초록 코트"
-      },
-      {
-        "file": "woongdee-still-02.jpg",
-        "alt": "휴대폰 화면 속 웅디와 영화 제목이 있는 포스터"
-      },
-      {
-        "file": "woongdee-still-04.jpg",
-        "alt": "노을 진 바닷가 바위에서 휴대폰으로 바다를 찍는 사람"
-      },
-      {
-        "file": "woongdee-still-07.jpg",
-        "alt": "버스 정류장에서 노란 우비를 입은 아이와 웅크린 어른, 빨간 풍선"
-      },
-      {
-        "file": "woongdee-still-08.jpg",
-        "alt": "노을이 비친 물웅덩이에 빨간 풍선이 떠 있는 장면"
-      }
-    ],
-    "scenes": [
-      {
-        "file": "woongdee-scene-drop.webp",
-        "video": "woongdee-scene-drop.mp4",
-        "alt": "어두운 배경에서 팔을 든 반투명한 물방울 웅디"
-      },
-      {
-        "file": "woongdee-scene-reef.webp",
-        "video": "woongdee-scene-reef.mp4",
-        "alt": "물속 바위에서 여행 가방에 기댄 웅디"
-      },
-      {
-        "file": "woongdee-scene-lost.webp",
-        "video": "woongdee-scene-lost.mp4",
-        "alt": "바위 위에 놓인 잊힌 물건들을 올려다보는 웅디"
-      },
-      {
-        "file": "woongdee-scene-balloon.webp",
-        "video": "woongdee-scene-balloon.mp4",
-        "alt": "아이와 어른이 함께 잡은 빨간 풍선 줄"
-      }
-    ]
-  },
-  "visuals": {
-    "type": "AI Visuals  /  Virtual OOH",
-    "title": "도시의 빛",
-    "intro": "가상옥외광고를 위해 AI로 만든 거리 풍경입니다. 이미지를 눌러 원본을 보거나, 같은 거리에 놓인 3D 콘셉트를 살펴보세요.",
-    "concept": "3D 콘셉트",
-    "scenes": [
-      {
-        "id": "tide",
-        "alt": "밴쿠버의 젖은 도로에 비친 푸른 빌딩"
-      },
-      {
-        "id": "bloom",
-        "alt": "해질녘 서울의 횡단보도"
-      },
-      {
-        "id": "zest",
-        "alt": "제주 바다로 내려가는 골목"
-      },
-      {
-        "id": "runway",
-        "alt": "밀라노 광장의 긴 그림자"
-      },
-      {
-        "id": "woongdee",
-        "alt": "비가 그친 밴쿠버 골목의 가로등"
-      }
-    ]
-  },
-  "selection": {
-    "title": "주요 작품",
-    "credit": "에피스페이스와 윤수련의 개인·협업 작업",
-    "filter": "작품 분류",
-    "filters": {
-      "all": "전체",
-      "visual": "영상",
-      "film": "영화",
-      "image": "이미지",
-      "space": "전시"
-    },
-    "pause": "영상 미리보기 정지",
-    "play": "영상 미리보기 재생",
-    "open": "영상 파일 열기",
-    "items": [
-      {
-        "id": "softwake",
-        "title": "Softwake",
-        "group": "visual",
-        "clip": true,
-        "play": true,
-        "tag": "AI 스펙 광고 · 31초",
-        "alt": "창가 대리석 위의 민트색 Softwake 쿨링 아이패치",
-        "caption": "Softwake cooling eye patches · AI로 만든 스펙 광고. 목록에서는 무음으로 반복되고, 작품을 열면 소리와 함께 재생됩니다."
-      },
-      {
-        "id": "sixty",
-        "title": "SIXTY",
-        "group": "visual",
-        "clip": true,
-        "play": true,
-        "tag": "AI 제품 영상 · 25초",
-        "alt": "구리 머그잔에 커피가 길게 따라지는 장면",
-        "caption": "SIXTY · 세로형 제품 영상. 목록에서는 무음으로 반복되고, 작품을 열면 소리와 함께 재생됩니다."
-      },
-      {
-        "id": "short",
-        "title": "WOONGDEE",
-        "group": "film",
-        "clip": true,
-        "play": false,
-        "tag": "AI 애니메이션 · 2026",
-        "alt": "비 오는 횡단보도에서 웅덩이 앞에 선 초록 코트, 물에는 그 사람과 거리가 비친다",
-        "caption": "Still Here, Unreflected · 윤수련 연출 — 물웅덩이 아래에서 웅디는 사람들이 잊고 간 물건을 지킨다."
-      },
-      {
-        "id": "drawing",
-        "title": "내그림네그림",
-        "group": "film",
-        "clip": true,
-        "play": false,
-        "tag": "AI 영화 · 발췌",
-        "alt": "햇살 드는 교실에서 태블릿을 가리키는 아이와 푸른 새",
-        "caption": "교실에서 아이와 새가 함께 그림을 보는 장면. AI 영화 중 무음 발췌."
-      },
-      {
-        "id": "mirror",
-        "title": "Find your wave",
-        "group": "space",
-        "clip": false,
-        "play": false,
-        "tag": "혼합현실 개인전 · 2023",
-        "alt": "푸른 영상과 흰 조각, 나무 구조물이 있는 전시 전경",
-        "caption": "윤수련 개인전 · 2023 — 푸른 영상과 조각을 한 공간에 놓은 혼합현실 설치."
-      },
-      {
-        "id": "hotel",
-        "title": "Hotel Meta",
-        "group": "space",
-        "clip": true,
-        "play": false,
-        "tag": "VR 전시 · 2022",
-        "alt": "흑백 호텔 메타 전시 포스터 속 종이비행기",
-        "caption": "2022 · 4인 협업 — 윤수련: 총괄 기획, 3D 모델링, 가상 환경 구성."
-      },
-      {
-        "id": "flora",
-        "title": "꽃과 향",
-        "group": "image",
-        "clip": false,
-        "play": false,
-        "tag": "그래픽",
-        "alt": "검은 바탕에 향수병의 자리를 비워 둔 꽃과 잎",
-        "caption": "꽃과 잎 사이의 여백으로 드러나는 향수병의 윤곽."
-      },
-      {
-        "id": "glass",
-        "title": "유리 파편",
-        "group": "image",
-        "clip": false,
-        "play": false,
-        "tag": "영상 스틸 · 2018",
-        "alt": "빛을 받는 투명한 유리 파편",
-        "caption": "2018년 개인전 자료에서 고른 영상 스틸."
-      },
-      {
-        "id": "grass",
-        "title": "잡초",
-        "group": "image",
-        "clip": false,
-        "play": false,
-        "tag": "드로잉",
-        "alt": "흰 바탕에 검정과 연두색 선으로 그린 풀 한 포기",
-        "caption": "검정과 연두색 선으로 그린 잡초 한 포기."
-      }
-    ]
-  }
+  "creator": "윤수련 포트폴리오"
 }

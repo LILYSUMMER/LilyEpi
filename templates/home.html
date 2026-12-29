@@ -147,92 +147,6 @@
             <p class="lede">{{showcase.intro}}</p>
             <div class="campaign-list">{{{galleryHtml}}}</div>
         </section>
-        <!-- campaign:end -->
-
-        <!-- home:start -->
-        <section id="film" class="selection" aria-labelledby="selection-title">
-            <div class="selection-head">
-                <h1 id="selection-title">{{selection.title}}<sup>{{workCount}}</sup></h1>
-                <div class="view-controls" hidden>
-                    <div role="group" aria-label="{{selection.filter}}">{{{filtersHtml}}}</div>
-                    <button type="button" data-motion data-play="{{selection.play}}" data-pause="{{selection.pause}}" aria-label="{{selection.pause}}">
-                        <svg viewBox="0 0 20 20" width="18" height="18" fill="currentColor" aria-hidden="true">
-                            <path class="pause-icon" d="M5 4h3v12H5zM12 4h3v12h-3z"/>
-                            <path class="play-icon" d="M5 3v14l12-7z"/>
-                        </svg>
-                    </button>
-                </div>
-            </div>
-            <div class="selection-grid">{{{worksHtml}}}</div>
-            <p class="byline">{{selection.credit}}</p>
-        </section>
-
-        <section class="visuals wrap" id="visuals" aria-labelledby="visual-title">
-            <p class="kicker">{{visuals.type}}</p>
-            <h2 id="visual-title">{{visuals.title}}</h2>
-            <p class="lede">{{visuals.intro}}</p>
-            <div class="cities">{{{citiesHtml}}}</div>
-        </section>
-        <dialog class="screening" aria-label="{{film.viewer}}">
-            <form method="dialog"><button aria-label="{{film.close}}" autofocus>×</button></form>
-            <figure>
-                <div class="viewer-media">
-                    <img alt="">
-                    <video hidden muted loop playsinline controls></video>
-                    <iframe hidden title="WOONGDEE: Still Here, Unreflected" allow="autoplay; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-                </div>
-                <figcaption aria-live="polite">
-                    <strong></strong>
-                    <span></span>
-                    <a data-fallback hidden>{{selection.open}} ↗</a>
-                </figcaption>
-                <div class="film-extras" hidden>
-                    <div class="film-frames" role="group" aria-label="{{film.stills}}">{{{stripHtml}}}</div>
-                    <a data-watch href="https://youtu.be/{{film.video}}">{{film.watch}} · 04:20</a>
-                    <a href="https://youtu.be/{{film.video}}" target="_blank" rel="noopener">{{film.youtube}} ↗</a>
-                    <a href="/lookdown/">{{film.meet}} ↗</a>
-                    <a href="/rain-portal-ar.html">Beneath the Rain ↗</a>
-                </div>
-                <button type="button" data-step="-1" aria-label="{{film.prev}}">‹</button>
-                <button type="button" data-step="1" aria-label="{{film.next}}">›</button>
-            </figure>
-        </dialog>
-
-        <section id="work" class="work" aria-labelledby="work-title">
-            <div class="wrap">
-                <p class="kicker">Interactive / WebAR</p>
-                <h2 id="work-title">{{workHeading}}</h2>
-                <p class="lede">{{workLead}}</p>
-                <ul class="work-wall">{{{workHtml}}}</ul>
-            </div>
-        </section>
-
-        <section id="firm" class="firm" aria-labelledby="firm-title">
-            <div class="wrap">
-                <p class="kicker">Epispace &nbsp; / &nbsp; Jeju + Vancouver</p>
-                <h2 id="firm-title">{{firmHeading}}</h2>
-                <p class="lede">{{firmLead}}</p>
-                <div class="firm-stack">{{{firmHtml}}}</div>
-            </div>
-        </section>
-
-        <section id="offer" class="offer wrap" aria-label="{{offerHeading}}">
-            <details>
-                <summary>{{offerHeading}}</summary>
-                <p class="lede">{{offerLead}}</p>
-                <div class="bundles">{{{bundlesHtml}}}</div>
-            </details>
-            <details id="proof">
-                <summary>{{proofHeading}}</summary>
-                <ul class="proof-list">{{{proofHtml}}}</ul>
-            </details>
-            <details id="process">
-                <summary>{{processHeading}}</summary>
-                <ol class="steps">{{{processHtml}}}</ol>
-            </details>
-        </section>
-
-        <!-- home:end -->
         <section id="contact" class="contact" aria-labelledby="contact-title">
             <div class="wrap">
                 <h2 id="contact-title">{{cta.title}}</h2>
@@ -244,6 +158,70 @@
                 <p class="reach">{{address}}</p>
             </div>
         </section>
+        <!-- campaign:end -->
+
+        <!-- home:start -->
+        <section class="hero" aria-labelledby="hero-title">
+            <video class="hero-reel" data-hero muted loop playsinline autoplay poster="{{hero.poster}}" preload="metadata">
+                <source src="{{hero.video}}" type="video/mp4">
+            </video>
+            <div class="hero-copy wrap">
+                <h1 id="hero-title">{{hero.title}}</h1>
+                <p>{{hero.sub}}</p>
+                <div class="hero-actions">
+                    <a class="cta" href="#works">{{hero.watch}}</a>
+                    <a class="cta cta-line" href="{{projectMailto}}" data-project data-source="hero">{{hero.contact}}</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="works" class="commercials wrap" aria-labelledby="commercials-title">
+            <h2 id="commercials-title">{{commercials.heading}}</h2>
+            <div class="commercial-grid">{{{commercialsHtml}}}</div>
+        </section>
+
+        <section id="film" class="films wrap" aria-labelledby="films-title">
+            <h2 id="films-title">{{films.heading}}</h2>
+            <div class="film-stage">
+                {{{filmHtml}}}
+                {{{excerptHtml}}}
+            </div>
+            <p class="awards">{{films.feature.awards}}</p>
+        </section>
+
+        <section id="street" class="street wrap" aria-labelledby="street-title">
+            <h2 id="street-title">{{street.heading}}</h2>
+            {{{oohHtml}}}
+            <ul class="work-wall">{{{casesHtml}}}</ul>
+        </section>
+
+        <section id="exhibitions" class="exhibitions wrap" aria-labelledby="exhibitions-title">
+            <h2 id="exhibitions-title">{{exhibitions.heading}}</h2>
+            <div class="exhibition-grid">{{{exhibitionsHtml}}}</div>
+        </section>
+
+        <section id="firm" class="firm" aria-labelledby="firm-title">
+            <div class="wrap">
+                <h2 id="firm-title">{{firmHeading}}</h2>
+                <div class="firm-stack">{{{firmHtml}}}</div>
+                <h3 class="proof-heading">{{proofHeading}}</h3>
+                <ul class="proof-list">{{{proofHtml}}}</ul>
+                <p class="founder">{{founder}}</p>
+            </div>
+        </section>
+
+        <section id="offer" class="offer wrap" aria-labelledby="offer-title">
+            <h2 id="offer-title">{{offerHeading}}</h2>
+            <div class="bundles">{{{bundlesHtml}}}</div>
+        </section>
+
+        <section id="contact" class="contact" aria-labelledby="contact-title">
+            <div class="wrap">
+                <h2 id="contact-title">{{contact.sentence}}</h2>
+                <a class="cta" href="{{emailMailto}}" data-source="contact">{{contact.button}}</a>
+            </div>
+        </section>
+        <!-- home:end -->
     </main>
 
     <footer class="site-footer">

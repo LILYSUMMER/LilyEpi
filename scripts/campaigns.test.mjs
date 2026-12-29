@@ -23,7 +23,7 @@ test('all inquiry links open the studio inbox without a contact-page detour', ()
     'terms.html', 'privacy.html']) {
     const html = read(file);
     assertPublicCopy(html, file);
-    assert.doesNotMatch(html, /href="[^"]*#contact"/, file);
+    assert.doesNotMatch(html, /href="[^"]*contact\.html"/, file);
     const links = [...html.matchAll(/(?:href|data-inquiry)="(mailto:[^"]*)"/g)];
     assert.ok(links.length, file);
     for (const [, href] of links) assert.equal(new URL(href).pathname, 'contact@epispace.kr', file);
@@ -36,67 +36,55 @@ for (const lang of ['ko', 'en']) {
   const page = `${prefix}campaigns.html`;
   const viewer = `${prefix}virtual-ooh-ar.html`;
   test(`${lang}: the mixed portfolio and AI streets work without loading WebGL on home`, () => {
-    const {film, selection, visuals, nav} = JSON.parse(read(`content/${lang}.json`));
+    const data = JSON.parse(read(`content/${lang}.json`));
+    const {hero, commercials, films, street, exhibitions, nav} = data;
     const index = read(`${home.slice(1)}index.html`);
+    const sections = [...index.matchAll(/<section[^>]*\sid="([^"]+)"/g)].map(match => match[1]);
+    assert.deepEqual(sections, ['works', 'film', 'street', 'exhibitions', 'firm', 'offer', 'contact']);
     assert.doesNotMatch(index, /three\.module\.js|campaigns\/stage\.js|<iframe[^>]+src=/);
-    assert.match(index, /data-watch href="https:\/\/youtu\.be\/29B5qxngLf8"/);
-    assert.match(index, /<dialog class="screening"/);
-    const pieces = [...index.matchAll(/data-piece="([^"]+)"/g)].map(match => match[1]);
-    const archive = existsSync('assets/selected');
-    assert.deepEqual(pieces, archive ? selection.items.map(({id}) => id) : ['short']);
-    assert.equal(pieces.filter(id => id === 'short').length, 1);
-    assert.deepEqual(selection.items.map(item => item.id), ['softwake', 'sixty', 'short', 'drawing', 'mirror', 'hotel', 'flora', 'glass', 'grass']);
-    assert.deepEqual(selection.items.filter(item => item.clip).map(item => item.id), ['softwake', 'sixty', 'short', 'drawing', 'hotel']);
-    assert.equal((index.match(/<video muted loop playsinline preload="none"/g) || []).length, archive ? 5 : 0);
-    if (!archive) assert.doesNotMatch(index, /assets\/selected|data-filter="visual"/);
-    assert.doesNotMatch(index, /SIXTY 제품|Red Claret|After the Shift|돌심/);
-    for (const item of selection.items) {
-      assert.ok(item.group in selection.filters);
-      if (!pieces.includes(item.id)) continue;
-      assert.ok(index.includes(`<h2>${item.title}</h2>`));
-      if (!archive) {
-        assert.ok(index.includes('src="/assets/films/woongdee-still-01.jpg"'));
-        continue;
+    assert.match(index, new RegExp(`<source src="${hero.video.replaceAll('/', '\\/')}" type="video/mp4">`));
+    assert.ok(index.includes(`>${hero.title}<`));
+    assert.ok(index.includes(`>${hero.sub}<`));
+    assert.ok(index.includes(`href="#works">${hero.watch}<`));
+    assert.ok(index.includes(`data-source="hero">${hero.contact}<`));
+    assert.deepEqual(commercials.items.map(item => item.id), ['softwake', 'sixty']);
+    assert.deepEqual([...index.matchAll(/data-commercial="([^"]+)"/g)].map(match => match[1]), ['softwake', 'sixty']);
+    for (const item of commercials.items) {
+      assert.ok(index.includes(`data-play="${item.play}"`));
+      assert.ok(index.includes(`data-loop="${item.loop}"`));
+      for (const src of [item.poster, item.loop, item.play]) {
+        const bytes = readFileSync('.' + src);
+        if (src.endsWith('.webp')) assert.equal(bytes.toString('ascii', 8, 12), 'WEBP');
+        else {
+          assert.equal(bytes.toString('ascii', 4, 8), 'ftyp');
+          assert.ok(bytes.includes('avc1') && bytes.includes('moov') && bytes.indexOf('moov') < bytes.indexOf('mdat'));
+        }
       }
-      const src = `/assets/selected/${item.id}`;
-      assert.ok(index.includes(`src="${src}.webp"`));
-      assert.equal(readFileSync(`.${src}.webp`).toString('ascii',8,12),'WEBP');
-      if (!item.clip) continue;
-      assert.ok(index.includes(`href="${src}.mp4"`));
-      const clip = readFileSync(`.${src}.mp4`);
-      assert.equal(clip.toString('ascii',4,8),'ftyp');
-      assert.ok(clip.includes('avc1') && clip.includes('moov') && clip.indexOf('moov') < clip.indexOf('mdat'));
-      assert.ok(clip.length < 5_000_000);
-      if (item.play) {
-        assert.ok(index.includes(`data-play="${src}-play.mp4"`));
-        const full = readFileSync(`.${src}-play.mp4`);
-        assert.ok(full.includes('avc1') && full.includes('mp4a') && full.indexOf('moov') < full.indexOf('mdat'));
-        assert.ok(full.length < 8_000_000);
-      }
+      const full = readFileSync('.' + item.play);
+      assert.ok(full.includes('mp4a') && full.length < 8_000_000);
+      assert.ok(readFileSync('.' + item.loop).length < 5_000_000);
     }
-    assert.equal((index.match(/data-art="still"/g) || []).length, archive ? 11 : 7);
-    assert.equal((index.match(/data-art="city"/g) || []).length, 5);
-    assert.deepEqual(visuals.scenes.map(({id}) => id).sort(), [...ids].sort());
+    assert.match(index, /data-youtube="https:\/\/youtu\.be\/29B5qxngLf8"/);
+    assert.ok(index.includes(films.feature.awards));
+    assert.ok(index.includes(`data-excerpt="${films.excerpt.id}"`));
+    assert.ok(index.includes(`data-loop="${films.excerpt.loop}"`));
+    assert.equal(street.ooh.length, 2);
+    assert.equal(street.ooh.filter(item => item.video).length, 0);
+    assert.doesNotMatch(index, /data-ooh=/);
+    assert.deepEqual(street.cases.map(item => item.title), lang === 'ko'
+      ? ['벚꽃 터널', '이중섭 미술관', '서귀포의 환상']
+      : ['Cherry blossom tunnel', 'Lee Jung-seob Museum', 'Fantasy of Seogwipo']);
+    for (const item of street.cases) assert.ok(index.includes(`>${item.title}<`));
+    assert.deepEqual(exhibitions.items.map(item => item.id), ['mirror', 'hotel']);
+    assert.ok(index.includes('Find your wave') && index.includes('Hotel Meta'));
+    assert.deepEqual(nav.map(item => item.href), ['#works', '#street', '#firm', '#contact']);
     for (const {href} of nav) assert.ok(index.includes(`id="${href.slice(1)}"`));
-    for (const {file,alt} of film.frames) {
-      assert.ok(index.includes(`src="/assets/films/${file}" alt="${alt}"`));
-      assert.ok(readFileSync('assets/films/' + file).length > 0);
-    }
-    for (const {file, video, alt} of film.scenes) {
-      if (!archive) {
-        assert.doesNotMatch(index, new RegExp(file.replace('.', '\\.')));
-        continue;
-      }
-      assert.ok(index.includes(`src="/assets/films/${file}" alt="${alt}"`));
-      assert.ok(index.includes(`data-video="/assets/films/${video}"`));
-      assert.equal(readFileSync('assets/films/' + file).toString('ascii',8,12),'WEBP');
-      const clip = readFileSync('assets/films/' + video);
-      assert.ok(clip.includes('avc1') && clip.indexOf('moov') < clip.indexOf('mdat'));
-      assert.ok(clip.length < 5_000_000);
-    }
-    assert.ok(readFileSync('assets/films/woongdee-poster.webp').length > 0);
-    const poster = archive ? 'selected/softwake.webp' : 'films/woongdee-still-01.jpg';
-    assert.ok(index.includes(`property="og:image" content="https://epispace.kr/assets/${poster}"`));
+    assert.doesNotMatch(index, /도시의 빛|City light studies|data-filter=|data-piece=|꽃과 향|Floral study|유리 파편|Glass fragments|잡초|>Weed</);
+    assert.doesNotMatch(index, /3D 콘셉트|3D concept|AR로 체험하기|Try in AR|광고 콘셉트 보기|View concepts|광장 10분 대면 데모|Book a 10-min plaza demo/);
+    assert.doesNotMatch(index, /assets\/selected\/(?:flora|glass|grass)|campaigns\.html|virtual-ooh-ar\.html/);
+    assert.equal((index.match(/id="contact"/g) || []).length, 1);
+    assert.match(index, /data-source="contact">contact@epispace\.kr</);
+    assert.ok(index.includes(`property="og:image" content="https://epispace.kr/assets/selected/softwake.webp"`));
     assert.ok(read(page.slice(1)).includes('property="og:image" content="https://epispace.kr/assets/campaigns/tide.webp"'));
   });
   test(`${lang}: every concept has artwork, brief, localized camera handoff and contact`, () => {
@@ -117,18 +105,18 @@ for (const lang of ['ko', 'en']) {
       assert.equal(studio.founder['@id'], portfolio + '#artist');
       assert.equal(studio.founder.url, localized);
       assert.ok(html.includes(`href="${localized}"`));
-      for (const source of ['header', 'menu', 'demo', 'contact', 'footer']) {
-        assert.match(html, new RegExp(`<a [^>]*href="mailto:[^>]*data-source="${source}"`));
-      }
+    }
+    for (const source of ['header', 'menu', 'hero', 'contact', 'footer']) {
+      assert.match(index, new RegExp(`<a [^>]*href="mailto:[^>]*data-source="${source}"`));
+    }
+    for (const source of ['header', 'menu', 'demo', 'contact', 'footer']) {
+      assert.match(brief, new RegExp(`<a [^>]*href="mailto:[^>]*data-source="${source}"`));
     }
     for (const {id, name, metric} of showcase.items) {
-      assert.ok(index.includes(`href="${page}#${id}"`));
-      assert.ok(index.includes(`href="${viewer}?campaign=${id}"`));
       assert.ok(brief.includes(`href="${viewer}?campaign=${id}"`));
       const inquiry = `mailto:contact@epispace.kr?subject=${encodeURIComponent(name + ' — ' + showcase.request)}`;
       assert.ok(brief.includes(`href="${inquiry}"`));
       assert.ok(brief.includes(`data-select="${id}" data-inquiry="${inquiry}"`));
-      assert.ok(index.includes(`href="/assets/campaigns/${id}-street.webp" data-art="city"`));
       assert.ok(brief.includes(metric));
       assert.ok(ar.includes(`data-ad-kind="${id}"`));
       assert.ok(ar.includes('id="btn-surface"'));

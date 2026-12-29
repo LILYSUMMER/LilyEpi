@@ -7,14 +7,14 @@
 
 ## 영화와 가상옥외광고 미리보기
 
-`assets/selected/`가 없는 체크아웃은 웅디 영화만 표시합니다. 웹용 미디어가 있는 체크아웃에서는 Softwake, SIXTY, 웅디와 이전에 고른 영화·전시·이미지 작업이 함께 표시됩니다. 일부 파일만 있으면 빌드가 중단됩니다.
+홈은 첫 화면 영상, 광고와 제품 영상(Softwake, SIXTY), 영화(WOONGDEE와 내그림네그림 발췌), 거리 작업, 전시, 스튜디오, 함께 일하기, 문의 순서로 빌드됩니다. 첫 화면 영상 경로는 `content`의 `hero.video`에서만 바꿉니다. 가상옥외광고 영상 자리는 `street.ooh`에 경로가 있을 때만 나타납니다. 필요한 웹용 파일이 없으면 빌드가 중단됩니다.
 
 서버 없이 홈만 검토하려면 `npm run build` 후 `node scripts/preview-home.js`를 실행하고 같은 폴더의 `preview-ko.html` 또는 `preview-en.html`을 엽니다. 이 로컬 파일은 통계 수집 없이 상대 경로로 미디어를 읽고, YouTube는 새 탭에서 열며, 캠페인 등 홈 밖의 링크는 운영 사이트로 연결합니다. 미리보기 HTML은 커밋하지 않습니다.
 
 별도 패키지 설치 없이 Node 20+에서 빌드한 뒤 `python3 -m http.server 4392 --bind 127.0.0.1`로 실행합니다.
-`http://127.0.0.1:4392/ko/`(영어 `/`)에서 영화·이미지·전시를 분류별로 볼 수 있습니다. 작품을 열면 좌우 버튼이나 방향키로 같은 분류 안에서 이동합니다. 이미지는 스와이프도 지원합니다. 영상은 무음 미리보기이며, 모션 감소 또는 데이터 절약 환경에서는 직접 재생하기 전까지 스틸을 표시합니다. 웅디 카드에서 `영화 보기`를 선택할 때만 YouTube 플레이어를 불러오고, 닫으면 재생을 종료합니다. 외부 플레이어를 사용할 수 없는 환경에는 YouTube 직접 링크가 있습니다.
+`http://127.0.0.1:4392/ko/`(영어 `/`)에서 홈을 볼 수 있습니다. 첫 화면 영상은 무음으로 반복됩니다. Softwake와 SIXTY 카드를 누르면 그 자리에서 전체 영상이 재생됩니다. WOONGDEE 카드를 누르면 같은 자리에서 YouTube가 열립니다. 내그림네그림은 옆에서 무음 발췌만 반복됩니다. 모션 감소 또는 데이터 절약 환경에서는 스틸을 먼저 보여 줍니다.
 
-홈은 `assets/films/studio.css`와 `studio.js`를 사용합니다. `selection.items`에 한영 순서와 ID를 맞춰 작품을 넣습니다. 각 ID에 해당하는 `assets/selected/{id}.webp`와 `clip: true`인 경우에만 `{id}.mp4`(무음 H.264, faststart)를 사용합니다. `play: true`이면 `{id}-play.mp4`를 감상 화면에서 소리와 함께 재생합니다. 웹용 파생본만 포함하고 원본 영상, 개인 서류나 아카이브 경로는 올리지 않습니다. `short`는 `assets/films/` 스틸과 장면 루프, 포스터, `film.video`의 YouTube 동영상 ID를 사용합니다. `visuals.scenes`는 `showcase.items`의 ID로 AI 거리 원본을 해당 캠페인 및 카메라와 연결합니다. 실제 모델은 기획 페이지(`/campaigns.html`, 영어 `/en/campaigns.html`) 또는 카메라 진입 후에만 로드합니다.
+홈은 `assets/films/studio.css`와 `studio.js`를 사용합니다. 광고 카드는 `commercials.items`의 poster, loop, play 경로를 씁니다. WOONGDEE는 `films.feature.youtube`의 주소로 재생합니다. 웹용 파생본만 포함하고 원본 영상, 개인 서류나 아카이브 경로는 올리지 않습니다. 가상옥외광고 기획 페이지(`/campaigns.html`, 영어 `/en/campaigns.html`)와 카메라 체험은 홈에서 연결하지 않습니다. 실제 모델은 그 페이지를 직접 열거나 카메라에 들어간 뒤에만 로드합니다.
 카메라 체험에는 HTTPS 또는 루프백 보안 컨텍스트가 필요합니다. QR은 배포 도메인으로 연결됩니다.
 
 - `#tide`, `#zest`, `#bloom`, `#runway`, `#woongdee`는 집행 실적이 아닌 독립 콘셉트입니다. 홈의 기존 캠페인 링크는 같은 언어의 기획 페이지로 연결됩니다. 기획 페이지와 카메라는 `assets/virtual-ooh-ar/campaign-scene.js`와 `models/`의 입체 모델, 조명과 시간축을 공유합니다. 거리 배경과 정적 포스터를 제외한 주인공은 실제 3D입니다. WebGL 미지원 시에는 포스터가 남습니다.
