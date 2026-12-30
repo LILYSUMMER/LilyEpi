@@ -56,7 +56,7 @@ for (const video of loops) {
   video.addEventListener('playing', () => video.classList.add('playing'));
   video.addEventListener('error', () => video.classList.remove('playing'));
   observer.observe(video);
-  const host = video.closest('.scene-loop') || video;
+  const host = video.closest('.scene-loop, .street-ar, .street-film') || video;
   host.addEventListener('mouseenter', () => {
     if (!hoverLoop(video)) return;
     video.classList.add('is-hovered');
@@ -82,18 +82,6 @@ if (reduced.matches) {
 reduced.addEventListener('change', () => {
   if (reduced.matches) sections.forEach((section) => section.classList.add('is-in'));
 });
-
-for (const video of document.querySelectorAll('[data-street-feature] video')) {
-  const prime = () => {
-    if (!video.getAttribute('src')) attachSource(video);
-  };
-  video.addEventListener('pointerdown', prime);
-  video.addEventListener('play', () => {
-    if (video.getAttribute('src')) return;
-    attachSource(video);
-    video.play().catch(() => {});
-  });
-}
 
 if (hero) {
   const heroObserver = new IntersectionObserver((entries) => {

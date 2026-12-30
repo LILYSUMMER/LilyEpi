@@ -100,10 +100,10 @@
       "poster": "/assets/selected/short.webp",
       "youtube": "https://youtu.be/29B5qxngLf8",
       "awards": [
-        "ANIMA-KECH 2026 Official Selection",
-        "The AI in Anime Official Selection",
-        "Video Hackers Film Festival 2026 Official Selection",
-        "Cine Prague Honorable Mention"
+        { "name": "ANIMA-KECH 2026", "status": "Official Selection" },
+        { "name": "The AI in Anime", "status": "Official Selection" },
+        { "name": "Video Hackers Film Festival 2026", "status": "Official Selection" },
+        { "name": "Cine Prague", "status": "Honorable Mention" }
       ],
       "line": "A story of Woongdee, who lives in the world reflected in water. AI animation, 4 min 20 s.",
       "background": "/assets/selected/woongdee-still-01.jpg",
@@ -163,29 +163,9 @@
       "ar": {
         "label": "Concept",
         "line": "We are preparing a WebAR in which a puddle shows Woongdee's world.",
-        "images": [
-          {
-            "src": "/assets/selected/unreflected-ar.jpg",
-            "alt": "A phone aimed at a puddle, showing Woongdee on the screen"
-          },
-          {
-            "src": "/assets/selected/unreflected-sim.jpg",
-            "alt": "A puddle as seen by eye beside the same puddle with Woongdee on a phone"
-          },
-          {
-            "src": "/assets/selected/unreflected-puddles.jpg",
-            "alt": "A concept board of five puddles and the experience flow"
-          }
-        ]
+        "src": "/assets/selected/unreflected-ar.jpg",
+        "alt": "A phone aimed at a puddle, showing Woongdee on the screen"
       }
-    },
-    "excerpt": {
-      "id": "drawing",
-      "title": "My Drawing, Your Drawing",
-      "tag": "AI film · Excerpt",
-      "alt": "A child pointing at a tablet beside a blue and white bird in a sunlit classroom",
-      "poster": "/assets/selected/drawing.webp",
-      "loop": "/assets/selected/drawing.mp4"
     }
   },
   "ooh": {
@@ -202,7 +182,13 @@
   },
   "street": {
     "heading": "Work that went into the street",
-    "flow": "Planning · Real streets · AI video · On-site QR and coupons · AR",
+    "steps": [
+      "Plan — We pick one object from the shop as the lead.",
+      "Real street — The street in front of the shop is the set.",
+      "AI film — We make one impossible scene in ten seconds.",
+      "On-site QR and coupon — Viewers get something when they come to the shop.",
+      "AR — The same scene, on a phone, on the spot."
+    ],
     "cases": [
       {
         "href": "/en/cherry-blossom-ar.html",

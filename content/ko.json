@@ -100,10 +100,10 @@
       "poster": "/assets/selected/short.webp",
       "youtube": "https://youtu.be/29B5qxngLf8",
       "awards": [
-        "ANIMA-KECH 2026 공식 선정",
-        "The AI in Anime 공식 선정",
-        "Video Hackers Film Festival 2026 공식 선정",
-        "Cine Prague Honorable Mention"
+        { "name": "ANIMA-KECH 2026", "status": "공식 선정" },
+        { "name": "The AI in Anime", "status": "공식 선정" },
+        { "name": "Video Hackers Film Festival 2026", "status": "공식 선정" },
+        { "name": "Cine Prague", "status": "Honorable Mention" }
       ],
       "line": "물에 비친 세계에 사는 웅디의 이야기. AI 애니메이션, 4분 20초.",
       "background": "/assets/selected/woongdee-still-01.jpg",
@@ -162,30 +162,10 @@
       ],
       "ar": {
         "label": "콘셉트",
-        "line": "웅덩이를 비추면 웅디의 세계가 보이는 WebAR 을 준비하고 있습니다.",
-        "images": [
-          {
-            "src": "/assets/selected/unreflected-ar.jpg",
-            "alt": "물웅덩이를 비춘 휴대폰 화면에 웅디가 보이는 장면"
-          },
-          {
-            "src": "/assets/selected/unreflected-sim.jpg",
-            "alt": "맨눈의 웅덩이와 휴대폰 화면 속 웅디를 나란히 보여 주는 장면"
-          },
-          {
-            "src": "/assets/selected/unreflected-puddles.jpg",
-            "alt": "다섯 개의 웅덩이와 체험 흐름을 정리한 콘셉트 보드"
-          }
-        ]
+        "line": "웅덩이를 비추면 웅디의 세계가 보이는 WebAR을 준비하고 있습니다.",
+        "src": "/assets/selected/unreflected-ar.jpg",
+        "alt": "물웅덩이를 비춘 휴대폰 화면에 웅디가 보이는 장면"
       }
-    },
-    "excerpt": {
-      "id": "drawing",
-      "title": "내그림네그림",
-      "tag": "AI 영화 · 발췌",
-      "alt": "햇살 드는 교실에서 태블릿을 가리키는 아이와 푸른 새",
-      "poster": "/assets/selected/drawing.webp",
-      "loop": "/assets/selected/drawing.mp4"
     }
   },
   "ooh": {
@@ -202,7 +182,13 @@
   },
   "street": {
     "heading": "거리로 나간 작업",
-    "flow": "기획 · 실제 거리 · AI 영상 · 현장 QR과 쿠폰 · AR",
+    "steps": [
+      "기획 — 가게의 물건 하나를 주인공으로 정합니다.",
+      "실제 거리 — 그 가게 앞 거리를 배경으로 씁니다.",
+      "AI 영상 — 불가능한 한 장면을 10초로 만듭니다.",
+      "현장 QR과 쿠폰 — 영상을 본 사람이 가게에서 받을 것을 둡니다.",
+      "AR — 같은 장면을 그 자리에서 휴대폰으로 봅니다."
+    ],
     "cases": [
       {
         "href": "/cherry-blossom-ar.html",

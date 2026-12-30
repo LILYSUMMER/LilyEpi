@@ -82,21 +82,39 @@ for (const lang of ['ko', 'en']) {
     assert.match(index, /data-youtube="https:\/\/youtu\.be\/29B5qxngLf8"/);
     assert.ok(index.includes(films.feature.line));
     assert.deepEqual(films.feature.awards, lang === 'ko'
-      ? ['ANIMA-KECH 2026 공식 선정', 'The AI in Anime 공식 선정', 'Video Hackers Film Festival 2026 공식 선정', 'Cine Prague Honorable Mention']
-      : ['ANIMA-KECH 2026 Official Selection', 'The AI in Anime Official Selection', 'Video Hackers Film Festival 2026 Official Selection', 'Cine Prague Honorable Mention']);
-    for (const award of films.feature.awards) assert.ok(index.includes(`>${award}<`));
+      ? [
+        { name: 'ANIMA-KECH 2026', status: '공식 선정' },
+        { name: 'The AI in Anime', status: '공식 선정' },
+        { name: 'Video Hackers Film Festival 2026', status: '공식 선정' },
+        { name: 'Cine Prague', status: 'Honorable Mention' }
+      ]
+      : [
+        { name: 'ANIMA-KECH 2026', status: 'Official Selection' },
+        { name: 'The AI in Anime', status: 'Official Selection' },
+        { name: 'Video Hackers Film Festival 2026', status: 'Official Selection' },
+        { name: 'Cine Prague', status: 'Honorable Mention' }
+      ]);
+    for (const award of films.feature.awards) {
+      assert.ok(index.includes(`>${award.name}<`));
+      assert.ok(index.includes(`>${award.status}<`));
+    }
     assert.equal(films.feature.loops.length, 5);
     assert.equal(films.feature.stills.length, 6);
-    assert.equal(films.feature.ar.images.length, 3);
+    assert.equal(films.feature.ar.src, '/assets/selected/unreflected-ar.jpg');
+    assert.equal(films.feature.ar.line, lang === 'ko'
+      ? '웅덩이를 비추면 웅디의 세계가 보이는 WebAR을 준비하고 있습니다.'
+      : "We are preparing a WebAR in which a puddle shows Woongdee's world.");
     assert.ok(index.includes(films.feature.ar.line));
     assert.ok(index.includes(`>${films.feature.ar.label}<`));
-    assert.ok(index.includes(`data-excerpt="${films.excerpt.id}"`));
-    assert.ok(index.includes(`data-loop="${films.excerpt.loop}"`));
+    assert.ok(index.includes(films.feature.ar.src));
+    assert.doesNotMatch(index, /unreflected-sim|unreflected-puddles|drawing\.(mp4|webp)|내그림네그림|My Drawing/);
+    assert.equal(films.excerpt, undefined);
     assert.ok(index.includes(street.feature.title));
     assert.ok(index.includes(street.feature.tag));
     assert.ok(index.includes(street.feature.body));
-    assert.ok(index.includes(`data-src="${street.feature.arVideo}"`));
-    assert.ok(index.includes(`data-src="${street.feature.filmVideo}"`));
+    assert.ok(index.includes(`data-loop="${street.feature.arVideo}"`));
+    assert.ok(index.includes(`data-loop="${street.feature.filmVideo}"`));
+    assert.doesNotMatch(index, /data-street-feature[\s\S]*?\bcontrols\b/);
     assert.equal(ooh.items.length, 1);
     assert.deepEqual(ooh.items.map(item => item.title), lang === 'ko'
       ? ['굴러 내려오는 귤']
@@ -115,7 +133,23 @@ for (const lang of ['ko', 'en']) {
     const tangerine = readFileSync('.' + ooh.items[0].video);
     assert.ok(tangerine.includes('avc1') && tangerine.includes('moov') && tangerine.indexOf('moov') < tangerine.indexOf('mdat'));
     assert.ok(tangerine.length <= 3_000_000);
-    assert.ok(index.includes(`<p class="street-flow">${street.flow}</p>`));
+    assert.deepEqual(street.steps, lang === 'ko'
+      ? [
+        '기획 — 가게의 물건 하나를 주인공으로 정합니다.',
+        '실제 거리 — 그 가게 앞 거리를 배경으로 씁니다.',
+        'AI 영상 — 불가능한 한 장면을 10초로 만듭니다.',
+        '현장 QR과 쿠폰 — 영상을 본 사람이 가게에서 받을 것을 둡니다.',
+        'AR — 같은 장면을 그 자리에서 휴대폰으로 봅니다.'
+      ]
+      : [
+        'Plan — We pick one object from the shop as the lead.',
+        'Real street — The street in front of the shop is the set.',
+        'AI film — We make one impossible scene in ten seconds.',
+        'On-site QR and coupon — Viewers get something when they come to the shop.',
+        'AR — The same scene, on a phone, on the spot.'
+      ]);
+    for (const step of street.steps) assert.ok(index.includes(`>${step}<`));
+    assert.doesNotMatch(index, /street-flow/);
     for (const video of index.matchAll(/<video\b[^>]*>/g)) {
       assert.match(video[0], /preload="none"/);
       assert.match(video[0], /\bmuted\b/);

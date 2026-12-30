@@ -134,10 +134,22 @@
       <div class="film-player" hidden></div>
       <noscript><a href="https://youtu.be/29B5qxngLf8">WOONGDEE</a></noscript>
     </article>
-                <ul class="award-grid"><li>ANIMA-KECH 2026 Official Selection</li>
-<li>The AI in Anime Official Selection</li>
-<li>Video Hackers Film Festival 2026 Official Selection</li>
-<li>Cine Prague Honorable Mention</li></ul>
+                <ul class="award-grid"><li>
+        <span class="award-name">ANIMA-KECH 2026</span>
+        <span class="award-status">Official Selection</span>
+      </li>
+<li>
+        <span class="award-name">The AI in Anime</span>
+        <span class="award-status">Official Selection</span>
+      </li>
+<li>
+        <span class="award-name">Video Hackers Film Festival 2026</span>
+        <span class="award-status">Official Selection</span>
+      </li>
+<li>
+        <span class="award-name">Cine Prague</span>
+        <span class="award-status">Honorable Mention</span>
+      </li></ul>
                 <div class="scene-row"><figure class="scene-loop">
         <img src="/assets/selected/woongdee-loop-01.jpg" alt="A green coat standing before a puddle on a rainy crossing">
         <video muted loop playsinline preload="none" poster="/assets/selected/woongdee-loop-01.jpg" data-loop="/assets/selected/woongdee-loop-01.mp4" data-hover-loop></video>
@@ -164,29 +176,13 @@
 <img src="/assets/selected/woongdee-still-04.jpg" alt="A person photographing the sea from rocks at dusk" loading="lazy">
 <img src="/assets/selected/woongdee-still-05.jpg" alt="A person reaching toward a child in a yellow raincoat at a bus shelter" loading="lazy">
 <img src="/assets/selected/woongdee-still-06.jpg" alt="A bus shelter and a red balloon reflected in a puddle" loading="lazy"></div>
-                <div class="puddle-block">
-                    <p class="concept-label">Concept</p>
-                    <div class="puddle-grid"><figure>
-        <img src="/assets/selected/unreflected-ar.jpg" alt="A phone aimed at a puddle, showing Woongdee on the screen" loading="lazy">
-      </figure>
-<figure>
-        <img src="/assets/selected/unreflected-sim.jpg" alt="A puddle as seen by eye beside the same puddle with Woongdee on a phone" loading="lazy">
-      </figure>
-<figure>
-        <img src="/assets/selected/unreflected-puddles.jpg" alt="A concept board of five puddles and the experience flow" loading="lazy">
-      </figure></div>
-                    <p class="puddle-line">We are preparing a WebAR in which a puddle shows Woongdee's world.</p>
+                <div class="concept-block">
+                    <img src="/assets/selected/unreflected-ar.jpg" alt="A phone aimed at a puddle, showing Woongdee on the screen" loading="lazy">
+                    <div class="concept-copy">
+                        <p class="concept-label">Concept</p>
+                        <p class="concept-line">We are preparing a WebAR in which a puddle shows Woongdee's world.</p>
+                    </div>
                 </div>
-                <article class="excerpt-film" data-excerpt="drawing">
-      <div class="excerpt-stage">
-        <img src="/assets/selected/drawing.webp" alt="A child pointing at a tablet beside a blue and white bird in a sunlit classroom">
-        <video muted loop playsinline preload="none" poster="/assets/selected/drawing.webp" data-loop="/assets/selected/drawing.mp4"></video>
-      </div>
-      <div class="spot-label">
-        <h3>My Drawing, Your Drawing</h3>
-        <p>AI film · Excerpt</p>
-      </div>
-    </article>
             </div>
         </section>
 
@@ -231,20 +227,25 @@
             <h2 id="street-title">Work that went into the street</h2>
             <article class="street-feature" data-street-feature>
       <div class="street-pair">
-        <figure>
-          <video muted playsinline controls preload="none" poster="/assets/selected/muami-ar.jpg" data-src="/assets/selected/muami-ar.mp4" aria-label="A field test on a Seogwipo street, with the stone character Muami on screen"></video>
+        <figure class="street-ar">
+          <img src="/assets/selected/muami-ar.jpg" alt="A field test on a Seogwipo street, with the stone character Muami on screen">
+          <video muted loop playsinline preload="none" poster="/assets/selected/muami-ar.jpg" data-loop="/assets/selected/muami-ar.mp4" data-hover-loop aria-label="A field test on a Seogwipo street, with the stone character Muami on screen"></video>
         </figure>
-        <figure>
-          <video muted playsinline controls preload="none" poster="/assets/selected/muami.jpg" data-src="/assets/selected/muami.mp4" aria-label="Muami peeking out from between stones"></video>
-        </figure>
-      </div>
-      <div class="spot-label">
-        <h3>Walking with Muami</h3>
-        <p>Location-based AR · Seogwipo · Field test recording</p>
-        <p>Walk up to a point on the street and Muami, a stone character, appears on screen.</p>
+        <div class="street-side">
+          <figure class="street-film">
+            <img src="/assets/selected/muami.jpg" alt="Muami peeking out from between stones">
+            <video muted loop playsinline preload="none" poster="/assets/selected/muami.jpg" data-loop="/assets/selected/muami.mp4" data-hover-loop aria-label="Muami peeking out from between stones"></video>
+          </figure>
+          <div class="spot-label">
+            <h3>Walking with Muami</h3>
+            <p>Location-based AR · Seogwipo · Field test recording</p>
+            <p>Walk up to a point on the street and Muami, a stone character, appears on screen.</p>
+          </div>
+        </div>
       </div>
     </article>
-            <div class="ooh-slots"><article class="ooh-card" data-ooh="Rolling tangerine">
+            <div class="ooh-row">
+                <div class="ooh-slots"><article class="ooh-card" data-ooh="Rolling tangerine">
         <button type="button" class="ooh-stage" aria-label="Rolling tangerine">
           <img src="/assets/selected/tangerine.jpg" alt="">
           <video muted playsinline preload="none" poster="/assets/selected/tangerine.jpg" data-src="/assets/selected/tangerine.mp4"></video>
@@ -256,7 +257,12 @@
           <p>Concept film · AI-generated</p>
         </div>
       </article></div>
-            <p class="street-flow">Planning · Real streets · AI video · On-site QR and coupons · AR</p>
+                <ol class="street-steps"><li>Plan — We pick one object from the shop as the lead.</li>
+<li>Real street — The street in front of the shop is the set.</li>
+<li>AI film — We make one impossible scene in ten seconds.</li>
+<li>On-site QR and coupon — Viewers get something when they come to the shop.</li>
+<li>AR — The same scene, on a phone, on the spot.</li></ol>
+            </div>
             <ul class="work-wall"><li class="work-tile">
   <a href="/en/cherry-blossom-ar.html">
     <div class="work-visual">

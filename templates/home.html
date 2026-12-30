@@ -192,12 +192,13 @@
                 <ul class="award-grid">{{{awardsHtml}}}</ul>
                 <div class="scene-row">{{{loopsHtml}}}</div>
                 <div class="still-grid">{{{stillsHtml}}}</div>
-                <div class="puddle-block">
-                    <p class="concept-label">{{films.feature.ar.label}}</p>
-                    <div class="puddle-grid">{{{puddlesHtml}}}</div>
-                    <p class="puddle-line">{{films.feature.ar.line}}</p>
+                <div class="concept-block">
+                    <img src="{{films.feature.ar.src}}" alt="{{films.feature.ar.alt}}" loading="lazy">
+                    <div class="concept-copy">
+                        <p class="concept-label">{{films.feature.ar.label}}</p>
+                        <p class="concept-line">{{films.feature.ar.line}}</p>
+                    </div>
                 </div>
-                {{{excerptHtml}}}
             </div>
         </section>
 
@@ -209,8 +210,10 @@
         <section id="street" class="street wrap" aria-labelledby="street-title">
             <h2 id="street-title">{{street.heading}}</h2>
             {{{streetFeatureHtml}}}
-            {{{oohHtml}}}
-            <p class="street-flow">{{street.flow}}</p>
+            <div class="ooh-row">
+                {{{oohHtml}}}
+                <ol class="street-steps">{{{stepsHtml}}}</ol>
+            </div>
             <ul class="work-wall">{{{casesHtml}}}</ul>
         </section>
 
