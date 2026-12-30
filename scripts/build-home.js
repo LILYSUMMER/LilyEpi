@@ -87,6 +87,7 @@ function studio(data) {
   const feature = data.films.feature;
   const excerpt = data.films.excerpt;
   requireAsset(feature.poster, 'films.feature.poster');
+  requireAsset(feature.background, 'films.feature.background');
   requireAsset(excerpt.poster, 'films.excerpt.poster');
   requireAsset(excerpt.loop, 'films.excerpt.loop');
   const filmId = youtubeId(feature.youtube);
@@ -95,12 +96,27 @@ function studio(data) {
         <img src="${escapeHtml(feature.poster)}" alt="${escapeHtml(feature.alt)}">
       </button>
       <div class="film-player" hidden></div>
-      <div class="spot-label">
-        <h3>${escapeHtml(feature.title)}</h3>
-        <p>${escapeHtml(feature.tag)}</p>
-      </div>
       <noscript><a href="${escapeHtml(feature.youtube)}">${escapeHtml(feature.title)}</a></noscript>
     </article>`;
+  const awardsHtml = feature.awards.map((line) => `<li>${escapeHtml(line)}</li>`).join('\n');
+  const loopsHtml = feature.loops.map((item, index) => {
+    requireAsset(item.src, 'films.feature.loops[' + index + '].src');
+    requireAsset(item.poster, 'films.feature.loops[' + index + '].poster');
+    return `<figure class="scene-loop">
+        <img src="${escapeHtml(item.poster)}" alt="${escapeHtml(item.alt)}">
+        <video muted loop playsinline preload="none" poster="${escapeHtml(item.poster)}" data-loop="${escapeHtml(item.src)}" data-hover-loop></video>
+      </figure>`;
+  }).join('\n');
+  const stillsHtml = feature.stills.map((item, index) => {
+    requireAsset(item.src, 'films.feature.stills[' + index + '].src');
+    return `<img src="${escapeHtml(item.src)}" alt="${escapeHtml(item.alt)}" loading="lazy">`;
+  }).join('\n');
+  const puddlesHtml = feature.ar.images.map((item, index) => {
+    requireAsset(item.src, 'films.feature.ar.images[' + index + '].src');
+    return `<figure>
+        <img src="${escapeHtml(item.src)}" alt="${escapeHtml(item.alt)}" loading="lazy">
+      </figure>`;
+  }).join('\n');
   const excerptHtml = `<article class="excerpt-film" data-excerpt="${escapeHtml(excerpt.id)}">
       <div class="excerpt-stage">
         <img src="${escapeHtml(excerpt.poster)}" alt="${escapeHtml(excerpt.alt)}">
@@ -111,6 +127,27 @@ function studio(data) {
         <p>${escapeHtml(excerpt.tag)}</p>
       </div>
     </article>`;
+  const streetFeature = data.street.feature;
+  requireAsset(streetFeature.arVideo, 'street.feature.arVideo');
+  requireAsset(streetFeature.arPoster, 'street.feature.arPoster');
+  requireAsset(streetFeature.filmVideo, 'street.feature.filmVideo');
+  requireAsset(streetFeature.filmPoster, 'street.feature.filmPoster');
+  const streetFeatureHtml = `<article class="street-feature" data-street-feature>
+      <div class="street-pair">
+        <figure>
+          <video muted playsinline controls preload="none" poster="${escapeHtml(streetFeature.arPoster)}" data-src="${escapeHtml(streetFeature.arVideo)}" aria-label="${escapeHtml(streetFeature.arAlt)}"></video>
+        </figure>
+        <figure>
+          <video muted playsinline controls preload="none" poster="${escapeHtml(streetFeature.filmPoster)}" data-src="${escapeHtml(streetFeature.filmVideo)}" aria-label="${escapeHtml(streetFeature.filmAlt)}"></video>
+        </figure>
+      </div>
+      <div class="spot-label">
+        <h3>${escapeHtml(streetFeature.title)}</h3>
+        <p>${escapeHtml(streetFeature.tag)}</p>
+        <p>${escapeHtml(streetFeature.body)}</p>
+      </div>
+    </article>`;
+  const practiceHtml = data.practice.lines.map((line) => `<p>${escapeHtml(line)}</p>`).join('\n');
 
   const oohItems = data.ooh.items || [];
   const visibleOoh = oohItems.filter((item) => item.video);
@@ -163,7 +200,7 @@ function studio(data) {
     </article>`;
   }).join('\n');
 
-  return { commercialsHtml, filmHtml, excerptHtml, oohHtml, casesHtml, exhibitionsHtml };
+  return { commercialsHtml, filmHtml, excerptHtml, oohHtml, casesHtml, exhibitionsHtml, awardsHtml, loopsHtml, stillsHtml, puddlesHtml, streetFeatureHtml, practiceHtml };
 }
 
 function showcase(data) {

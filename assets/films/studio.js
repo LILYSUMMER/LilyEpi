@@ -1,4 +1,5 @@
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+const hoverPlay = matchMedia('(hover: hover) and (pointer: fine)');
 const saveData = Boolean(navigator.connection?.saveData);
 const heroSection = document.querySelector('.hero');
 const hero = document.querySelector('[data-hero]');
@@ -31,9 +32,14 @@ function playHero() {
   hero.play().catch(() => {});
 }
 
+function hoverLoop(video) {
+  return video.hasAttribute('data-hover-loop') && hoverPlay.matches;
+}
+
 function updateLoops() {
   for (const video of loops) {
-    if (reduced.matches || saveData || document.hidden || !video.classList.contains('in-view')) {
+    const waitingForHover = hoverLoop(video) && !video.classList.contains('is-hovered');
+    if (reduced.matches || saveData || document.hidden || !video.classList.contains('in-view') || waitingForHover) {
       video.pause();
       continue;
     }
@@ -50,6 +56,43 @@ for (const video of loops) {
   video.addEventListener('playing', () => video.classList.add('playing'));
   video.addEventListener('error', () => video.classList.remove('playing'));
   observer.observe(video);
+  const host = video.closest('.scene-loop') || video;
+  host.addEventListener('mouseenter', () => {
+    if (!hoverLoop(video)) return;
+    video.classList.add('is-hovered');
+    updateLoops();
+  });
+  host.addEventListener('mouseleave', () => {
+    video.classList.remove('is-hovered');
+    updateLoops();
+  });
+}
+
+const sections = [...document.querySelectorAll('main > section:not(.hero)')];
+if (reduced.matches) {
+  sections.forEach((section) => section.classList.add('is-in'));
+} else {
+  const reveal = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (entry.isIntersecting) entry.target.classList.add('is-in');
+    }
+  }, { threshold: 0, rootMargin: '0px 0px -12% 0px' });
+  sections.forEach((section) => reveal.observe(section));
+}
+reduced.addEventListener('change', () => {
+  if (reduced.matches) sections.forEach((section) => section.classList.add('is-in'));
+});
+
+for (const video of document.querySelectorAll('[data-street-feature] video')) {
+  const prime = () => {
+    if (!video.getAttribute('src')) attachSource(video);
+  };
+  video.addEventListener('pointerdown', prime);
+  video.addEventListener('play', () => {
+    if (video.getAttribute('src')) return;
+    attachSource(video);
+    video.play().catch(() => {});
+  });
 }
 
 if (hero) {

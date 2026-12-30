@@ -79,19 +79,105 @@
         "poster": "/assets/selected/sixty.webp",
         "loop": "/assets/selected/sixty.mp4",
         "play": "/assets/selected/sixty-play.mp4"
+      },
+      {
+        "id": "redclaret",
+        "title": "Red Claret",
+        "tag": "AI animation · Farm brand content · 34s",
+        "alt": "A hand holding a cluster of red grapes in a vineyard",
+        "poster": "/assets/selected/red-claret-loop.jpg",
+        "loop": "/assets/selected/red-claret-loop.mp4",
+        "play": "/assets/selected/red-claret.mp4"
       }
     ]
   },
   "films": {
-    "heading": "Film",
+    "heading": "WOONGDEE",
     "feature": {
       "id": "woongdee",
       "title": "WOONGDEE",
-      "tag": "AI animation · 2026",
       "alt": "A green coat at a rainy crossing, with the figure and the street reflected in a puddle",
       "poster": "/assets/selected/short.webp",
       "youtube": "https://youtu.be/29B5qxngLf8",
-      "awards": "ANIMA-KECH 2026 · The AI in Anime · Video Hackers Film Festival 2026 Official Selection / Cine Prague Honorable Mention"
+      "awards": [
+        "ANIMA-KECH 2026 Official Selection",
+        "The AI in Anime Official Selection",
+        "Video Hackers Film Festival 2026 Official Selection",
+        "Cine Prague Honorable Mention"
+      ],
+      "line": "A story of Woongdee, who lives in the world reflected in water. AI animation, 4 min 20 s.",
+      "background": "/assets/selected/woongdee-still-01.jpg",
+      "loops": [
+        {
+          "src": "/assets/selected/woongdee-loop-01.mp4",
+          "poster": "/assets/selected/woongdee-loop-01.jpg",
+          "alt": "A green coat standing before a puddle on a rainy crossing"
+        },
+        {
+          "src": "/assets/selected/woongdee-loop-02.mp4",
+          "poster": "/assets/selected/woongdee-loop-02.jpg",
+          "alt": "Woongdee floating underwater with both arms raised"
+        },
+        {
+          "src": "/assets/selected/woongdee-loop-03.mp4",
+          "poster": "/assets/selected/woongdee-loop-03.jpg",
+          "alt": "Woongdee beside a red balloon and a travel bag"
+        },
+        {
+          "src": "/assets/selected/woongdee-loop-04.mp4",
+          "poster": "/assets/selected/woongdee-loop-04.jpg",
+          "alt": "Woongdee floating beneath lost belongings"
+        },
+        {
+          "src": "/assets/selected/woongdee-loop-05.mp4",
+          "poster": "/assets/selected/woongdee-loop-05.jpg",
+          "alt": "Two hands passing the string of a red balloon"
+        }
+      ],
+      "stills": [
+        {
+          "src": "/assets/selected/woongdee-still-01.jpg",
+          "alt": "A green coat at a rainy crossing, with the figure and the street reflected in a puddle"
+        },
+        {
+          "src": "/assets/selected/woongdee-still-02.jpg",
+          "alt": "Hands holding a phone over a puddle, with Woongdee on the screen"
+        },
+        {
+          "src": "/assets/selected/woongdee-still-03.jpg",
+          "alt": "Woongdee beside a red balloon and a travel bag"
+        },
+        {
+          "src": "/assets/selected/woongdee-still-04.jpg",
+          "alt": "A person photographing the sea from rocks at dusk"
+        },
+        {
+          "src": "/assets/selected/woongdee-still-05.jpg",
+          "alt": "A person reaching toward a child in a yellow raincoat at a bus shelter"
+        },
+        {
+          "src": "/assets/selected/woongdee-still-06.jpg",
+          "alt": "A bus shelter and a red balloon reflected in a puddle"
+        }
+      ],
+      "ar": {
+        "label": "Concept",
+        "line": "We are preparing a WebAR in which a puddle shows Woongdee's world.",
+        "images": [
+          {
+            "src": "/assets/selected/unreflected-ar.jpg",
+            "alt": "A phone aimed at a puddle, showing Woongdee on the screen"
+          },
+          {
+            "src": "/assets/selected/unreflected-sim.jpg",
+            "alt": "A puddle as seen by eye beside the same puddle with Woongdee on a phone"
+          },
+          {
+            "src": "/assets/selected/unreflected-puddles.jpg",
+            "alt": "A concept board of five puddles and the experience flow"
+          }
+        ]
+      }
     },
     "excerpt": {
       "id": "drawing",
@@ -142,7 +228,18 @@
         "image": "/assets/news/youth-camp.jpg",
         "alt": "The Fantasy of Seogwipo tent by the sea"
       }
-    ]
+    ],
+    "feature": {
+      "title": "Walking with Muami",
+      "tag": "Location-based AR · Seogwipo · Field test recording",
+      "body": "Walk up to a point on the street and Muami, a stone character, appears on screen.",
+      "arVideo": "/assets/selected/muami-ar.mp4",
+      "arPoster": "/assets/selected/muami-ar.jpg",
+      "arAlt": "A field test on a Seogwipo street, with the stone character Muami on screen",
+      "filmVideo": "/assets/selected/muami.mp4",
+      "filmPoster": "/assets/selected/muami.jpg",
+      "filmAlt": "Muami peeking out from between stones"
+    }
   },
   "exhibitions": {
     "heading": "Exhibitions",
@@ -170,19 +267,19 @@
     {
       "idx": "01",
       "title": "AI films and images",
-      "body": "We make shorts and brand films from characters and stories.",
+      "body": "Character shorts and brand films from stories.",
       "from": "Shorts · Brand films"
     },
     {
       "idx": "02",
       "title": "Virtual OOH and WebAR",
-      "body": "We make one impossible scene in which a customer's object acts on a real street, then connect it with on-site QR codes and coupons.",
+      "body": "Impossible real-street scene, linked by QR.",
       "from": "Product launches · Pop-ups · Festivals"
     },
     {
       "idx": "03",
       "title": "Exhibitions and installations",
-      "body": "We design installations that change when visitors move.",
+      "body": "Installations that change when visitors move.",
       "from": "Mixed reality · Media installations"
     }
   ],
@@ -202,8 +299,7 @@
       "className": "is-main",
       "title": "One film",
       "includes": [
-        "A 10-second film with a shop or product as the lead",
-        "Planning, production, and edit"
+        "Shop or product film. Plan, produce, edit."
       ]
     },
     {
@@ -211,8 +307,7 @@
       "className": "",
       "title": "Campaign",
       "includes": [
-        "A sequence of films for one street",
-        "One film per shop, shaped for each channel"
+        "Street films, one per shop and channel."
       ]
     },
     {
@@ -220,8 +315,7 @@
       "className": "",
       "title": "Street & festival",
       "includes": [
-        "QR codes, coupons, and light AR that carry the film onto the site",
-        "A report on scans and coupon redemptions"
+        "QR, coupons, light AR, and a scan report."
       ]
     }
   ],
@@ -321,5 +415,13 @@
       }
     ]
   },
-  "creator": "Sooryun Yoon · Portfolio"
+  "creator": "Sooryun Yoon · Portfolio",
+  "practice": {
+    "lines": [
+      "We make films and ads with AI.",
+      "We carry those scenes onto streets and phones.",
+      "We work with shops, brands, and festivals."
+    ],
+    "button": "Start a project"
+  }
 }
