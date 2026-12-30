@@ -552,27 +552,28 @@
 }
 
 /* --- Reading sections on a light page; hero, film band and footer stay dark --- */
-.home { --paper: #f6f3ec; --ink: #15171a; --mute: #4f575d; --line: #15171a24; --wash: #ffffff; --gold: #8a5300; }
+/* Brand colours from the 2025 style guide: main #00A76A, point #F54D30 and #189CC6, sub #77736D #B8B4A9 #D6D6D6 */
+.home { --paper: #f6f4ef; --ink: #15171a; --mute: #55524d; --line: #77736d40; --wash: #ffffff; --gold: #007a4d; --brand: #00a76a; --brand-deep: #00875a; --point: #f54d30; }
 .home .site-header, .hero, .woongdee, .home .site-footer, .home .menu {
-  --paper: #0c0c0c; --ink: #f9f6ef; --mute: #c3c8cc; --line: #ffffff35; --wash: #101519; --gold: #f3d8a1;
+  --paper: #0c0c0c; --ink: #f9f6ef; --mute: #c9c6bf; --line: #ffffff35; --wash: #101519; --gold: #2ecf8f;
   color: var(--ink);
 }
 .woongdee, .home .site-footer { background: #0c0c0c; }
 .woongdee-bg { height: min(100%, 64rem); }
 .woongdee-shade { background: linear-gradient(#0c0c0cd9, #0c0c0cf2 30rem, #0c0c0c 60rem); }
-.home .cta { background: var(--ink); color: var(--paper); }
-.home .cta:hover { background: var(--gold); color: #fff; }
+.home .cta { background: var(--brand-deep); color: #fff; }
+.home .cta:hover { background: var(--ink); color: #fff; }
 .home .cta-line { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px currentColor; }
 .home .cta-line:hover { background: var(--ink); color: var(--paper); }
-.hero .cta { background: #f3d8a1; color: #111; }
+.hero .cta { background: var(--brand); color: #08130e; }
 .hero .cta:hover { background: #f9f6ef; color: #111; }
 .hero .cta-line { background: transparent; color: #f9f6ef; }
 .hero .cta-line:hover { background: #f9f6ef; color: #111; }
-.home .firm { background: #ece7dc; }
+.home .firm { background: #e6e4de; }
 .home .firm .proof-list li, .home .firm .firm-line { color: var(--ink); }
-.home .the98 { background: #ece7dc; color: var(--ink); }
+.home .the98 { background: #e6e4de; color: var(--ink); }
 .home .the98 * { color: inherit; }
-.home .the98 .cta { color: var(--paper); }
+.home .the98 .cta { color: #fff; }
 .service-card, .how-nodes li, .contact-asks { box-shadow: 0 1px 2px #15171a0f, 0 8px 24px #15171a0a; }
 .hero-kicker { text-shadow: 0 1px 8px #000c; }
 .home .site-header { background: linear-gradient(#0c0c0cf2, #0c0c0c99 60%, transparent); }
@@ -580,7 +581,7 @@
 /* --- Proof strip under the hero --- */
 .trust { display: flex; flex-wrap: wrap; gap: .5rem 2.2rem; margin: 0 auto; padding: 1.1rem 0; list-style: none; border-bottom: 1px solid var(--line); color: var(--mute); font-size: .95rem; }
 .trust li { position: relative; padding-left: 1.1rem; }
-.trust li::before { content: ""; position: absolute; left: 0; top: .55em; width: .42rem; height: .42rem; border-radius: 50%; background: var(--gold); }
+.trust li::before { content: ""; position: absolute; left: 0; top: .55em; width: .42rem; height: .42rem; border-radius: 50%; background: var(--brand); }
 
 /* --- Films first --- */
 .home section.reel-first { padding-block: clamp(2.5rem, 5vw, 4.5rem) clamp(1.5rem, 3vw, 3rem); }
@@ -626,7 +627,7 @@
   .service-body li { padding-block: .45rem; }
   .sticky-ask {
     display: block; position: fixed; z-index: 6; left: 1rem; right: 1rem; bottom: max(.8rem, env(safe-area-inset-bottom));
-    padding: .95rem 1rem; border-radius: 2rem; background: #15171a; color: #f6f3ec; text-align: center; text-decoration: none;
+    padding: .95rem 1rem; border-radius: 2rem; background: var(--brand-deep); color: #fff; text-align: center; text-decoration: none;
     font-weight: 600; box-shadow: 0 8px 24px #0006; transition: opacity .2s, transform .2s;
   }
   .sticky-ask[hidden] { display: block !important; opacity: 0; transform: translateY(1rem); pointer-events: none; }
@@ -641,3 +642,9 @@
   .work-wall { grid-template-columns: 1fr !important; }
   .work-wall .work-visual { aspect-ratio: 4 / 3; }
 }
+
+.process-dot { border-color: var(--brand); }
+.how-report { border-color: var(--brand); }
+.home .proof-list li { border-left-color: var(--brand); }
+.home :focus-visible { outline-color: var(--brand); }
+.ooh-badge, .how-nodes li::after { color: inherit; }
