@@ -128,8 +128,52 @@ function studio(data) {
         </div>
       </div>
     </article>`;
-  const practiceHtml = data.practice.lines.map((line) => `<p>${escapeHtml(line)}</p>`).join('\n');
-  const stepsHtml = data.street.steps.map((line) => `<li>${escapeHtml(line)}</li>`).join('\n');
+  const servicesHtml = data.services.items.map((item) => {
+    item.thumbs.forEach((thumb, index) => requireAsset(thumb.src, 'services.' + item.idx + '.thumbs[' + index + ']'));
+    return `<article class="service-card">
+      <div class="service-thumbs">${item.thumbs.map((thumb) => `<img src="${escapeHtml(thumb.src)}" alt="${escapeHtml(thumb.alt)}" loading="lazy">`).join('')}</div>
+      <div class="service-body">
+        <span class="service-idx">${escapeHtml(item.idx)}</span>
+        <h3>${escapeHtml(item.title)}</h3>
+        <p class="service-what">${escapeHtml(item.what)}</p>
+        <p class="service-who">${escapeHtml(item.who)}</p>
+        <ul>${item.includes.map((line) => `<li>${escapeHtml(line)}</li>`).join('')}</ul>
+        <a class="service-quote" href="${escapeHtml(data.emailMailto)}?subject=${encodeURIComponent(item.title)}" data-project data-source="service-${escapeHtml(item.idx)}">${escapeHtml(data.services.quote)} →</a>
+      </div>
+    </article>`;
+  }).join('\n');
+  const processHtml = data.process.steps.map((step, index) => `<li>
+      <span class="process-dot">${index + 1}</span>
+      <h3>${escapeHtml(step.title)}</h3>
+      <p>${escapeHtml(step.body)}</p>
+    </li>`).join('\n');
+  const loopHtml = data.loop.nodes.map((node, index) => `<li>
+      <span class="how-num">${index + 1}</span>
+      <h3>${escapeHtml(node.title)}</h3>
+      <p>${escapeHtml(node.body)}</p>
+    </li>`).join('\n');
+  const groupHtml = data.works.groups.map((group) => `<div class="works-group">
+      <span>${escapeHtml(group.idx)}</span>
+      <h3>${escapeHtml(group.title)}</h3>
+      <p>${escapeHtml(group.sub)}</p>
+    </div>`);
+  const seriesHtml = data.series.items.map((item) => {
+    requireAsset(item.poster, item.id + '.poster');
+    requireAsset(item.loop, item.id + '.loop');
+    requireAsset(item.play, item.id + '.play');
+    return `<article class="spot series-${escapeHtml(item.shape)}" data-commercial="${escapeHtml(item.id)}" data-play="${escapeHtml(item.play)}">
+      <button type="button" class="spot-stage" aria-label="${escapeHtml(item.title)}">
+        <img src="${escapeHtml(item.poster)}" alt="${escapeHtml(item.alt)}" loading="lazy">
+        <video class="spot-loop" muted loop playsinline preload="none" poster="${escapeHtml(item.poster)}" data-loop="${escapeHtml(item.loop)}"></video>
+      </button>
+      <video class="spot-full" muted playsinline controls preload="none" poster="${escapeHtml(item.poster)}" hidden></video>
+      <div class="spot-label">
+        <h3>${escapeHtml(item.title)}</h3>
+        <p>${escapeHtml(item.tag)}</p>
+      </div>
+    </article>`;
+  }).join('\n');
+  const asksHtml = data.contact.asks.map((line) => `<li>${escapeHtml(line)}</li>`).join('\n');
 
   const oohItems = data.ooh.items || [];
   const visibleOoh = oohItems.filter((item) => item.video);
@@ -184,7 +228,8 @@ function studio(data) {
     </article>`;
   }).join('\n');
 
-  return { commercialsHtml, filmHtml, oohHtml, casesHtml, exhibitionsHtml, awardsHtml, loopsHtml, stillsHtml, streetFeatureHtml, practiceHtml, stepsHtml };
+  return { commercialsHtml, filmHtml, oohHtml, casesHtml, exhibitionsHtml, awardsHtml, loopsHtml, stillsHtml, streetFeatureHtml, servicesHtml, processHtml, loopHtml, seriesHtml, asksHtml,
+    group0Html: groupHtml[0], group1Html: groupHtml[1], group2Html: groupHtml[2] };
 }
 
 function showcase(data) {
@@ -271,22 +316,6 @@ function prepare(data, detail) {
     const current = item.current ? ' aria-current="page"' : '';
     return `<a href="${item.hreflang === 'ko' ? view.koUrl : view.enUrl}" hreflang="${escapeHtml(item.hreflang)}"${current}>${escapeHtml(item.code)}</a>`;
   }).join('\n<span aria-hidden="true">|</span>\n');
-  view.firmHtml = data.firm.map((item) => `
-<article class="firm-pillar">
-  <div class="firm-copy">
-    <span class="firm-idx">${escapeHtml(item.idx)}</span>
-    <h3>${escapeHtml(item.title)}</h3>
-    <p>${escapeHtml(item.body)}</p>
-    <p class="firm-from">${escapeHtml(item.from)}</p>
-  </div>
-</article>`).join('\n');
-  view.bundlesHtml = data.bundles.map((item) => `
-<article class="bundle ${escapeHtml(item.className)}">
-  <div>
-    <h3>${escapeHtml(item.title)}</h3>
-    <ul>${item.includes.map((line) => `<li>${escapeHtml(line)}</li>`).join('')}</ul>
-  </div>
-</article>`).join('\n');
   view.proofHtml = data.proof.map((line) => `<li>${escapeHtml(line)}</li>`).join('\n');
   return view;
 }

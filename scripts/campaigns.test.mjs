@@ -37,25 +37,39 @@ for (const lang of ['ko', 'en']) {
   const viewer = `${prefix}virtual-ooh-ar.html`;
   test(`${lang}: the mixed portfolio and AI streets work without loading WebGL on home`, () => {
     const data = JSON.parse(read(`content/${lang}.json`));
-    const {hero, practice, commercials, films, street, exhibitions, nav, ooh} = data;
+    const {hero, services, process, loop, series, contact, commercials, films, street, exhibitions, nav, ooh} = data;
     const index = read(`${home.slice(1)}index.html`);
     const sections = [...index.matchAll(/<section[^>]*\sid="([^"]+)"/g)].map(match => match[1]);
-    assert.deepEqual(sections, ['practice', 'film', 'works', 'street', 'exhibitions', 'firm', 'offer', 'the98', 'contact']);
+    assert.deepEqual(sections, ['services', 'process', 'how', 'works', 'film', 'exhibitions', 'firm', 'the98', 'contact']);
     assert.doesNotMatch(index, /three\.module\.js|campaigns\/stage\.js|<iframe[^>]+src=/);
     assert.match(index, new RegExp(`<img class="hero-poster" src="${hero.poster.replaceAll('/', '\\/')}" alt="">`));
     assert.match(index, new RegExp(`<source data-src="${hero.video.replaceAll('/', '\\/')}" type="video/mp4">`));
     assert.match(index, /<video class="hero-reel" data-hero muted loop playsinline poster="[^"]+" preload="none">/);
     assert.ok(index.includes(`>${hero.title}<`));
     assert.ok(index.includes(`>${hero.sub}<`));
-    assert.ok(index.includes(`href="#works">${hero.watch}<`));
+    assert.ok(index.includes(`href="#services">${hero.watch}<`));
     assert.ok(index.includes(`data-source="hero">${hero.contact}<`));
-    assert.deepEqual(practice.lines, lang === 'ko'
-      ? ['AI로 영화와 광고를 만듭니다.', '그 장면을 거리와 휴대폰으로 옮깁니다.', '가게, 브랜드, 축제와 함께 일합니다.']
-      : ['We make films and ads with AI.', 'We carry those scenes onto streets and phones.', 'We work with shops, brands, and festivals.']);
-    for (const line of practice.lines) assert.ok(index.includes(`>${line}<`));
-    assert.ok(index.includes(`data-source="practice">${practice.button}<`));
-    assert.deepEqual(commercials.items.map(item => item.id), ['softwake', 'sixty', 'redclaret']);
-    assert.deepEqual([...index.matchAll(/data-commercial="([^"]+)"/g)].map(match => match[1]), ['softwake', 'sixty', 'redclaret']);
+    assert.equal(services.items.length, 3);
+    for (const item of services.items) {
+      assert.ok(index.includes(`>${item.title}<`));
+      assert.equal(item.includes.length, 5);
+      for (const line of item.includes) assert.ok(index.includes(`<li>${line}</li>`));
+      assert.match(index, new RegExp(`data-source="service-${item.idx}">${services.quote}`));
+    }
+    assert.equal(process.steps.length, 5);
+    for (const step of process.steps) assert.ok(index.includes(`>${step.title}<`));
+    assert.equal(loop.nodes.length, 4);
+    for (const node of loop.nodes) assert.ok(index.includes(`>${node.title}<`));
+    assert.ok(index.includes(loop.report));
+    assert.deepEqual(series.items.map(item => item.id), ['raincouver', 'raincouver-ko', 'didyouknow', 'vancouver30']);
+    for (const item of series.items) {
+      const film = readFileSync('.' + item.play);
+      assert.ok(film.includes('moov') && film.indexOf('moov') < film.indexOf('mdat') && film.length <= 5_000_000);
+    }
+    assert.equal(contact.asks.length, 4);
+    for (const ask of contact.asks) assert.ok(index.includes(`<li>${ask}</li>`));
+    assert.deepEqual(commercials.items.map(item => item.id), ['softwake', 'sixty', 'redclaret', 'shinemuscat']);
+    assert.deepEqual([...index.matchAll(/data-commercial="([^"]+)"/g)].map(match => match[1]), ['softwake', 'sixty', 'redclaret', 'shinemuscat', 'raincouver', 'raincouver-ko', 'didyouknow', 'vancouver30']);
     assert.equal(commercials.items[2].tag, lang === 'ko'
       ? 'AI 애니메이션 · 농장 브랜드 콘텐츠 · 34초'
       : 'AI animation · Farm brand content · 34s');
@@ -142,22 +156,6 @@ for (const lang of ['ko', 'en']) {
     const tangerine = readFileSync('.' + ooh.items[0].video);
     assert.ok(tangerine.includes('avc1') && tangerine.includes('moov') && tangerine.indexOf('moov') < tangerine.indexOf('mdat'));
     assert.ok(tangerine.length <= 3_000_000);
-    assert.deepEqual(street.steps, lang === 'ko'
-      ? [
-        '기획 — 가게의 물건 하나를 주인공으로 정합니다.',
-        '실제 거리 — 그 가게 앞 거리를 배경으로 씁니다.',
-        'AI 영상 — 불가능한 한 장면을 10초로 만듭니다.',
-        '현장 QR과 쿠폰 — 영상을 본 사람이 가게에서 받을 것을 둡니다.',
-        'AR — 같은 장면을 그 자리에서 휴대폰으로 봅니다.'
-      ]
-      : [
-        'Plan — We pick one object from the shop as the lead.',
-        'Real street — The street in front of the shop is the set.',
-        'AI film — We make one impossible scene in ten seconds.',
-        'On-site QR and coupon — Viewers get something when they come to the shop.',
-        'AR — The same scene, on a phone, on the spot.'
-      ]);
-    for (const step of street.steps) assert.ok(index.includes(`>${step}<`));
     assert.doesNotMatch(index, /street-flow/);
     for (const video of index.matchAll(/<video\b[^>]*>/g)) {
       assert.match(video[0], /preload="none"/);
@@ -171,14 +169,9 @@ for (const lang of ['ko', 'en']) {
     for (const item of street.cases) assert.ok(index.includes(`>${item.title}<`));
     assert.deepEqual(exhibitions.items.map(item => item.id), ['mirror', 'hotel']);
     assert.ok(index.includes('Find your wave') && index.includes('Hotel Meta'));
-    assert.ok(index.includes(lang === 'ko'
-      ? '불가능한 거리 장면을 현장 QR과 쿠폰으로 잇습니다.'
-      : 'Impossible real-street scene, linked by QR.'));
-    assert.ok(index.includes(lang === 'ko' ? '가게·제품 주인공 10초 영상' : 'Shop or product film. Plan, produce, edit.'));
-    assert.ok(index.includes(lang === 'ko' ? '캐릭터와 이야기로 단편·브랜드 필름을 만듭니다.' : 'Character shorts and brand films from stories.'));
-    assert.ok(index.includes(lang === 'ko' ? '관객의 몸짓이 작품을 바꾸는 설치를 만듭니다.' : 'Installations that change when visitors move.'));
+    assert.ok(index.includes(data.studioLine));
     assert.doesNotMatch(index, /돌심|After the Shift|캐릭터 시트/);
-    assert.deepEqual(nav.map(item => item.href), ['#works', '#street', '#firm', 'https://lilysummer.github.io/the98/', '#contact']);
+    assert.deepEqual(nav.map(item => item.href), ['#services', '#process', '#works', '#firm', 'https://lilysummer.github.io/the98/', '#contact']);
     for (const {href} of nav) {
       if (href.startsWith('#')) assert.ok(index.includes(`id="${href.slice(1)}"`));
     }
@@ -228,7 +221,7 @@ for (const lang of ['ko', 'en']) {
       assert.equal(studio.founder.url, localized);
       assert.ok(html.includes(`href="${localized}"`));
     }
-    for (const source of ['header', 'menu', 'hero', 'practice', 'contact', 'footer']) {
+    for (const source of ['header', 'menu', 'hero', 'service-01', 'contact', 'footer']) {
       assert.match(index, new RegExp(`<a [^>]*href="mailto:[^>]*data-source="${source}"`));
     }
     for (const source of ['header', 'menu', 'demo', 'contact', 'footer']) {

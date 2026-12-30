@@ -8,8 +8,8 @@
   "demoMailto": "mailto:contact@epispace.kr?subject=Plaza%20demo%20request",
   "emailMailto": "mailto:contact@epispace.kr",
   "meta": {
-    "title": "Epispace — AI film and virtual outdoor advertising",
-    "description": "We create reasons to visit streets with AI video, virtual OOH, and WebAR.",
+    "title": "Epispace — AI video production, FOOH and WebAR",
+    "description": "AI ad films for shops and streets. Single films, content series, and FOOH and WebAR street campaigns.",
     "ogImage": "/assets/selected/softwake.webp",
     "ogImageAlt": "Mint Softwake cooling eye patches on marble by a window"
   },
@@ -21,12 +21,16 @@
   },
   "nav": [
     {
-      "href": "#works",
-      "label": "Work"
+      "href": "#services",
+      "label": "Services"
     },
     {
-      "href": "#street",
-      "label": "Street"
+      "href": "#process",
+      "label": "Process"
+    },
+    {
+      "href": "#works",
+      "label": "Work"
     },
     {
       "href": "#firm",
@@ -58,10 +62,11 @@
   "hero": {
     "video": "/assets/selected/showreel.mp4",
     "poster": "/assets/selected/showreel.jpg",
-    "title": "From a street people pass to a street they come for.",
-    "sub": "We create reasons to visit streets with AI video, virtual OOH, and WebAR.",
-    "watch": "View work",
-    "contact": "Start a project"
+    "title": "AI ad films for shops and streets.",
+    "sub": "From a single film made without a shoot to a street campaign that brings viewers to the shop door.",
+    "watch": "See services",
+    "contact": "Start a project",
+    "kicker": "AI video production · FOOH · WebAR"
   },
   "commercials": {
     "heading": "Ads and product films",
@@ -92,6 +97,15 @@
         "poster": "/assets/selected/red-claret-loop.jpg",
         "loop": "/assets/selected/red-claret-loop.mp4",
         "play": "/assets/selected/red-claret.mp4"
+      },
+      {
+        "id": "shinemuscat",
+        "title": "Shine Muscat story ad",
+        "tag": "Direct-sale ad for a grape farm · 30s",
+        "alt": "A photo of a farmer holding two bunches of Shine Muscat grapes",
+        "poster": "/assets/selected/shinemuscat.jpg",
+        "loop": "/assets/selected/shinemuscat.mp4",
+        "play": "/assets/selected/shinemuscat-play.mp4"
       }
     ]
   },
@@ -174,7 +188,8 @@
         "src": "/assets/selected/unreflected-ar.jpg",
         "alt": "A phone aimed at a puddle, showing Woongdee on the screen"
       }
-    }
+    },
+    "kicker": "Our own characters and films"
   },
   "ooh": {
     "label": "AI-generated video",
@@ -189,14 +204,6 @@
     ]
   },
   "street": {
-    "heading": "Work that went into the street",
-    "steps": [
-      "Plan — We pick one object from the shop as the lead.",
-      "Real street — The street in front of the shop is the set.",
-      "AI film — We make one impossible scene in ten seconds.",
-      "On-site QR and coupon — Viewers get something when they come to the shop.",
-      "AR — The same scene, on a phone, on the spot."
-    ],
     "cases": [
       {
         "href": "/en/cherry-blossom-ar.html",
@@ -255,26 +262,6 @@
     ]
   },
   "firmHeading": "Studio",
-  "firm": [
-    {
-      "idx": "01",
-      "title": "AI films and images",
-      "body": "Character shorts and brand films from stories.",
-      "from": "Shorts · Brand films"
-    },
-    {
-      "idx": "02",
-      "title": "Virtual OOH and WebAR",
-      "body": "Impossible real-street scene, linked by QR.",
-      "from": "Product launches · Pop-ups · Festivals"
-    },
-    {
-      "idx": "03",
-      "title": "Exhibitions and installations",
-      "body": "Installations that change when visitors move.",
-      "from": "Mixed reality · Media installations"
-    }
-  ],
   "proofHeading": "Highlights",
   "proof": [
     "Korea Tourism Organization tourism-venture program (2025)",
@@ -284,33 +271,6 @@
     "Local-brand reel, 60K+ organic views (@soori.ca)"
   ],
   "founder": "Founder Sooryun Yoon",
-  "offerHeading": "Ways to work together",
-  "bundles": [
-    {
-      "id": "film",
-      "className": "is-main",
-      "title": "One film",
-      "includes": [
-        "Shop or product film. Plan, produce, edit."
-      ]
-    },
-    {
-      "id": "campaign",
-      "className": "",
-      "title": "Campaign",
-      "includes": [
-        "Street films, one per shop and channel."
-      ]
-    },
-    {
-      "id": "street",
-      "className": "",
-      "title": "Street & festival",
-      "includes": [
-        "QR, coupons, light AR, and a scan report."
-      ]
-    }
-  ],
   "cta": {
     "title": "What shall we make together?",
     "watch": "View concepts",
@@ -327,7 +287,14 @@
     "button": "Visit The 98"
   },
   "contact": {
-    "sentence": "Tell us what you want to make, and we will reply by email.",
+    "kicker": "Contact",
+    "title": "Send us just these four things.",
+    "asks": [
+      "Your shop or brand name",
+      "What you want to make (one film · series · street campaign)",
+      "The date you need it",
+      "The budget you have in mind"
+    ],
     "button": "contact@epispace.kr"
   },
   "footer": "Epispace — AI Film & Immersive Creative Studio",
@@ -417,12 +384,208 @@
     ]
   },
   "creator": "Sooryun Yoon · Portfolio",
-  "practice": {
-    "lines": [
-      "We make films and ads with AI.",
-      "We carry those scenes onto streets and phones.",
-      "We work with shops, brands, and festivals."
+  "services": {
+    "heading": "What you can hire us for",
+    "lead": "Pick one of three. Here is what each one includes.",
+    "quote": "Ask about this",
+    "items": [
+      {
+        "idx": "01",
+        "title": "One film",
+        "what": "An AI ad film with your shop or product as the lead",
+        "who": "Product launches · Shop promotion · Reels and Shorts ads",
+        "includes": [
+          "Concept and storyboard",
+          "One 10 to 30 second film",
+          "Vertical and horizontal versions",
+          "Captions, music and sound effects",
+          "Made after you approve the first frame"
+        ],
+        "thumbs": [
+          {
+            "src": "/assets/selected/softwake.webp",
+            "alt": "Softwake eye patch ad"
+          },
+          {
+            "src": "/assets/selected/sixty.webp",
+            "alt": "Coffee poured into a copper mug"
+          },
+          {
+            "src": "/assets/selected/red-claret-loop.jpg",
+            "alt": "Red grapes in a vineyard"
+          }
+        ]
+      },
+      {
+        "idx": "02",
+        "title": "Content series",
+        "what": "One story across several films and languages",
+        "who": "Brand accounts · Regional and tourism promotion · Overseas audiences",
+        "includes": [
+          "Research and script",
+          "A run of connected films",
+          "English, Korean and Chinese versions",
+          "Thumbnails, titles and descriptions",
+          "Vertical and horizontal versions"
+        ],
+        "thumbs": [
+          {
+            "src": "/assets/selected/raincouver.jpg",
+            "alt": "Raincouver torn-paper collage"
+          },
+          {
+            "src": "/assets/selected/didyouknow.jpg",
+            "alt": "Did You Know Vancouver reel"
+          },
+          {
+            "src": "/assets/selected/vancouver30.jpg",
+            "alt": "Vancouver 30 second promo"
+          }
+        ]
+      },
+      {
+        "idx": "03",
+        "title": "Street campaign",
+        "what": "FOOH and on-site AR that bring people to the shop",
+        "who": "Shopping streets · Festivals · Pop-ups and store events",
+        "includes": [
+          "One FOOH film per shop",
+          "On-site QR and coupons",
+          "No-app WebAR and AR photo zones",
+          "Character and story design",
+          "A report on scans and coupon redemptions"
+        ],
+        "thumbs": [
+          {
+            "src": "/assets/selected/tangerine.jpg",
+            "alt": "A giant tangerine rolling down a hill lane"
+          },
+          {
+            "src": "/assets/selected/leejungseop-ar.jpg",
+            "alt": "Dancing family standing in 3D in a room"
+          },
+          {
+            "src": "/assets/selected/muami-turn.jpg",
+            "alt": "Muami the stone character"
+          }
+        ]
+      }
+    ]
+  },
+  "process": {
+    "heading": "How it goes",
+    "lead": "You approve one first frame before we make the film.",
+    "steps": [
+      {
+        "title": "Enquiry",
+        "body": "Email us your shop and what you want to make."
+      },
+      {
+        "title": "Call",
+        "body": "We hear your goal and dates, then set the scope."
+      },
+      {
+        "title": "Plan and first frame",
+        "body": "A storyboard and one still confirm the direction."
+      },
+      {
+        "title": "Production and edits",
+        "body": "We make the film and revise it with your notes."
+      },
+      {
+        "title": "Delivery",
+        "body": "You get files in each format and post copy."
+      }
+    ]
+  },
+  "loop": {
+    "heading": "From a street people pass to a street they come for.",
+    "lead": "A street campaign does not stop at views. It leads to the shop door.",
+    "nodes": [
+      {
+        "title": "Seen on Reels",
+        "body": "A ten second film of an impossible scene on a street they know."
+      },
+      {
+        "title": "Scanned on the street",
+        "body": "A QR or NFC tag sits at the spot in the film."
+      },
+      {
+        "title": "A coupon arrives",
+        "body": "The same scene opens in phone AR with a coupon."
+      },
+      {
+        "title": "Into the shop",
+        "body": "They come in to use it."
+      }
     ],
-    "button": "Start a project"
-  }
+    "reportStrong": "Then we report the numbers.",
+    "report": "Views, QR scans and coupon redemptions, in one summary."
+  },
+  "works": {
+    "heading": "Work",
+    "lead": "Grouped by service.",
+    "groups": [
+      {
+        "idx": "01",
+        "title": "One film",
+        "sub": "Ads and product films"
+      },
+      {
+        "idx": "02",
+        "title": "Content series",
+        "sub": "Explainers, multilingual, reels"
+      },
+      {
+        "idx": "03",
+        "title": "Street campaign",
+        "sub": "FOOH, WebAR, on site"
+      }
+    ]
+  },
+  "series": {
+    "items": [
+      {
+        "id": "raincouver",
+        "title": "Raincouver",
+        "tag": "Torn-paper collage explainer · English",
+        "shape": "wide",
+        "alt": "A paper collage of rainy Vancouver and a child with a yellow umbrella",
+        "poster": "/assets/selected/raincouver.jpg",
+        "loop": "/assets/selected/raincouver.mp4",
+        "play": "/assets/selected/raincouver-play.mp4"
+      },
+      {
+        "id": "raincouver-ko",
+        "title": "Raincouver, Korean version",
+        "tag": "Produced in English, Korean and Chinese",
+        "shape": "tall",
+        "alt": "A screen reading 170 rainy days a year in Korean",
+        "poster": "/assets/selected/raincouver-ko.jpg",
+        "loop": "/assets/selected/raincouver-ko.mp4",
+        "play": "/assets/selected/raincouver-ko-play.mp4"
+      },
+      {
+        "id": "didyouknow",
+        "title": "Did You Know? Vancouver",
+        "tag": "Storytelling reel · 60s",
+        "shape": "tall",
+        "alt": "Did You Know title over the Vancouver skyline",
+        "poster": "/assets/selected/didyouknow.jpg",
+        "loop": "/assets/selected/didyouknow.mp4",
+        "play": "/assets/selected/didyouknow-play.mp4"
+      },
+      {
+        "id": "vancouver30",
+        "title": "Vancouver in 30 Seconds",
+        "tag": "Travel promo · Motion graphics · 30s",
+        "shape": "wide",
+        "alt": "Stanley Park and downtown Vancouver from the air",
+        "poster": "/assets/selected/vancouver30.jpg",
+        "loop": "/assets/selected/vancouver30.mp4",
+        "play": "/assets/selected/vancouver30-play.mp4"
+      }
+    ]
+  },
+  "studioLine": "Epispace is a studio that makes AI video and WebAR together. It began in Seogwipo, Jeju, and also works in Vancouver."
 }

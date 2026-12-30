@@ -168,24 +168,56 @@
             </video>
             <div class="hero-shade" aria-hidden="true"></div>
             <div class="hero-copy wrap">
+                <p class="hero-kicker">{{hero.kicker}}</p>
                 <h1 id="hero-title">{{hero.title}}</h1>
                 <p>{{hero.sub}}</p>
                 <div class="hero-actions">
-                    <a class="cta" href="#works">{{hero.watch}}</a>
+                    <a class="cta" href="#services">{{hero.watch}}</a>
                     <a class="cta cta-line" href="{{projectMailto}}" data-project data-source="hero">{{hero.contact}}</a>
                 </div>
             </div>
         </section>
 
-        <section id="practice" class="practice wrap" aria-label="{{practice.button}}">
-            {{{practiceHtml}}}
-            <a class="cta" href="{{projectMailto}}" data-project data-source="practice">{{practice.button}}</a>
+        <section id="services" class="services wrap" aria-labelledby="services-title">
+            <h2 id="services-title">{{services.heading}}</h2>
+            <p class="section-lead">{{services.lead}}</p>
+            <div class="service-grid">{{{servicesHtml}}}</div>
+        </section>
+
+        <section id="process" class="process wrap" aria-labelledby="process-title">
+            <h2 id="process-title">{{process.heading}}</h2>
+            <p class="section-lead">{{process.lead}}</p>
+            <ol class="process-flow">{{{processHtml}}}</ol>
+        </section>
+
+        <section id="how" class="how wrap" aria-labelledby="how-title">
+            <h2 id="how-title">{{loop.heading}}</h2>
+            <p class="section-lead">{{loop.lead}}</p>
+            <div class="how-row">
+                {{{oohHtml}}}
+                <div class="how-chain">
+                    <ol class="how-nodes">{{{loopHtml}}}</ol>
+                    <p class="how-report"><strong>{{loop.reportStrong}}</strong> {{loop.report}}</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="works" class="works wrap" aria-labelledby="works-title">
+            <h2 id="works-title">{{works.heading}}</h2>
+            <p class="section-lead">{{works.lead}}</p>
+            {{{group0Html}}}
+            <div class="commercial-grid">{{{commercialsHtml}}}</div>
+            {{{group1Html}}}
+            <div class="series-row">{{{seriesHtml}}}</div>
+            {{{group2Html}}}
+            <ul class="work-wall">{{{casesHtml}}}</ul>
         </section>
 
         <section id="film" class="woongdee" aria-labelledby="films-title">
             <img class="woongdee-bg" src="{{films.feature.background}}" alt="">
             <div class="woongdee-shade" aria-hidden="true"></div>
             <div class="wrap">
+                <p class="section-kicker">{{films.kicker}}</p>
                 <h2 id="films-title">{{films.heading}}</h2>
                 <p class="woongdee-line">{{films.feature.line}}</p>
                 {{{filmHtml}}}
@@ -199,22 +231,8 @@
                         <p class="concept-line">{{films.feature.ar.line}}</p>
                     </div>
                 </div>
+                {{{streetFeatureHtml}}}
             </div>
-        </section>
-
-        <section id="works" class="commercials wrap" aria-labelledby="commercials-title">
-            <h2 id="commercials-title">{{commercials.heading}}</h2>
-            <div class="commercial-grid">{{{commercialsHtml}}}</div>
-        </section>
-
-        <section id="street" class="street wrap" aria-labelledby="street-title">
-            <h2 id="street-title">{{street.heading}}</h2>
-            {{{streetFeatureHtml}}}
-            <div class="ooh-row">
-                {{{oohHtml}}}
-                <ol class="street-steps">{{{stepsHtml}}}</ol>
-            </div>
-            <ul class="work-wall">{{{casesHtml}}}</ul>
         </section>
 
         <section id="exhibitions" class="exhibitions wrap" aria-labelledby="exhibitions-title">
@@ -225,16 +243,15 @@
         <section id="firm" class="firm" aria-labelledby="firm-title">
             <div class="wrap">
                 <h2 id="firm-title">{{firmHeading}}</h2>
-                <div class="firm-stack">{{{firmHtml}}}</div>
-                <h3 class="proof-heading">{{proofHeading}}</h3>
-                <ul class="proof-list">{{{proofHtml}}}</ul>
-                <p class="founder">{{founder}}</p>
+                <div class="firm-about">
+                    <p class="firm-line">{{studioLine}}</p>
+                    <div>
+                        <h3 class="proof-heading">{{proofHeading}}</h3>
+                        <ul class="proof-list">{{{proofHtml}}}</ul>
+                        <p class="founder">{{founder}}</p>
+                    </div>
+                </div>
             </div>
-        </section>
-
-        <section id="offer" class="offer wrap" aria-labelledby="offer-title">
-            <h2 id="offer-title">{{offerHeading}}</h2>
-            <div class="bundles">{{{bundlesHtml}}}</div>
         </section>
 
         <section id="the98" class="the98" aria-labelledby="the98-title">
@@ -250,9 +267,15 @@
         </section>
 
         <section id="contact" class="contact" aria-labelledby="contact-title">
-            <div class="wrap">
-                <h2 id="contact-title">{{contact.sentence}}</h2>
-                <a class="cta" href="{{emailMailto}}" data-source="contact">{{contact.button}}</a>
+            <div class="wrap contact-row">
+                <div>
+                    <p class="section-kicker">{{contact.kicker}}</p>
+                    <h2 id="contact-title">{{contact.title}}</h2>
+                </div>
+                <div class="contact-asks">
+                    <ol>{{{asksHtml}}}</ol>
+                    <a class="cta" href="{{emailMailto}}" data-source="contact">{{contact.button}}</a>
+                </div>
             </div>
         </section>
         <!-- home:end -->
