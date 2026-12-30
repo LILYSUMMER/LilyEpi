@@ -104,10 +104,22 @@
       "poster": "/assets/selected/short.webp",
       "youtube": "https://youtu.be/29B5qxngLf8",
       "awards": [
-        { "name": "ANIMA-KECH 2026", "status": "Official Selection" },
-        { "name": "The AI in Anime", "status": "Official Selection" },
-        { "name": "Video Hackers Film Festival 2026", "status": "Official Selection" },
-        { "name": "Cine Prague", "status": "Honorable Mention" }
+        {
+          "name": "ANIMA-KECH 2026",
+          "status": "Official Selection"
+        },
+        {
+          "name": "The AI in Anime",
+          "status": "Official Selection"
+        },
+        {
+          "name": "Video Hackers Film Festival 2026",
+          "status": "Official Selection"
+        },
+        {
+          "name": "Cine Prague",
+          "status": "Honorable Mention"
+        }
       ],
       "line": "A story of Woongdee, who lives in the world reflected in water. AI animation, 4 min 20 s.",
       "background": "/assets/selected/woongdee-still-01.jpg",
@@ -199,8 +211,9 @@
         "tag": "WebXR · Museum",
         "title": "Lee Jung-seob Museum",
         "body": "NFC + AR on a phone, opened at the museum.",
-        "image": "/assets/home/hero-ar.jpg",
-        "alt": "A phone held up inside Lee Jung-seob’s room"
+        "image": "/assets/selected/leejungseop-ar.jpg",
+        "alt": "The Dancing Family standing in 3D in the room where Lee Jung-seob lived",
+        "video": "/assets/selected/leejungseop-ar.mp4"
       },
       {
         "href": "/lee.html",
@@ -212,15 +225,12 @@
       }
     ],
     "feature": {
-      "title": "Walking with Muami",
-      "tag": "Location-based AR · Seogwipo · Field test recording",
-      "body": "Walk up to a point on the street and Muami, a stone character, appears on screen.",
-      "arVideo": "/assets/selected/muami-ar.mp4",
-      "arPoster": "/assets/selected/muami-ar.jpg",
-      "arAlt": "A field test on a Seogwipo street, with the stone character Muami on screen",
-      "filmVideo": "/assets/selected/muami.mp4",
-      "filmPoster": "/assets/selected/muami.jpg",
-      "filmAlt": "Muami peeking out from between stones"
+      "title": "Muami",
+      "tag": "Stone character · Seogwipo · Location-based AR",
+      "body": "A stone character who appears on screen when you walk up to a point on the street.",
+      "alt": "Muami, a stone character, slowly turning on a white background",
+      "video": "/assets/selected/muami-turn.mp4",
+      "poster": "/assets/selected/muami-turn.jpg"
     }
   },
   "exhibitions": {

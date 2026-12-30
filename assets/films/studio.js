@@ -56,7 +56,7 @@ for (const video of loops) {
   video.addEventListener('playing', () => video.classList.add('playing'));
   video.addEventListener('error', () => video.classList.remove('playing'));
   observer.observe(video);
-  const host = video.closest('.scene-loop, .street-ar, .street-film') || video;
+  const host = video.closest('.scene-loop, .street-turn, .work-visual') || video;
   host.addEventListener('mouseenter', () => {
     if (!hoverLoop(video)) return;
     video.classList.add('is-hovered');

@@ -104,10 +104,22 @@
       "poster": "/assets/selected/short.webp",
       "youtube": "https://youtu.be/29B5qxngLf8",
       "awards": [
-        { "name": "ANIMA-KECH 2026", "status": "공식 선정" },
-        { "name": "The AI in Anime", "status": "공식 선정" },
-        { "name": "Video Hackers Film Festival 2026", "status": "공식 선정" },
-        { "name": "Cine Prague", "status": "Honorable Mention" }
+        {
+          "name": "ANIMA-KECH 2026",
+          "status": "공식 선정"
+        },
+        {
+          "name": "The AI in Anime",
+          "status": "공식 선정"
+        },
+        {
+          "name": "Video Hackers Film Festival 2026",
+          "status": "공식 선정"
+        },
+        {
+          "name": "Cine Prague",
+          "status": "Honorable Mention"
+        }
       ],
       "line": "물에 비친 세계에 사는 웅디의 이야기. AI 애니메이션, 4분 20초.",
       "background": "/assets/selected/woongdee-still-01.jpg",
@@ -199,8 +211,9 @@
         "tag": "WebXR · 미술관",
         "title": "이중섭 미술관",
         "body": "미술관 자리에서 NFC와 AR로 연 실험.",
-        "image": "/assets/home/hero-ar.jpg",
-        "alt": "이중섭이 살던 방에서 휴대폰을 든 사람"
+        "image": "/assets/selected/leejungseop-ar.jpg",
+        "alt": "이중섭이 살던 방에 입체로 선 춤추는 가족",
+        "video": "/assets/selected/leejungseop-ar.mp4"
       },
       {
         "href": "/lee.html",
@@ -212,15 +225,12 @@
       }
     ],
     "feature": {
-      "title": "무아미와 걷는 거리",
-      "tag": "위치 기반 AR · 서귀포 · 현장 테스트 녹화",
-      "body": "거리의 지점에 다가가면 돌 캐릭터 무아미가 화면에 나타납니다.",
-      "arVideo": "/assets/selected/muami-ar.mp4",
-      "arPoster": "/assets/selected/muami-ar.jpg",
-      "arAlt": "서귀포 거리에서 돌 캐릭터 무아미가 화면에 나타난 현장 테스트",
-      "filmVideo": "/assets/selected/muami.mp4",
-      "filmPoster": "/assets/selected/muami.jpg",
-      "filmAlt": "돌 틈에서 얼굴을 내민 무아미"
+      "title": "무아미",
+      "tag": "돌 캐릭터 · 서귀포 · 위치 기반 AR",
+      "body": "거리의 지점에 다가가면 화면에 나타나는 돌 캐릭터입니다.",
+      "alt": "흰 배경에서 천천히 도는 돌 캐릭터 무아미",
+      "video": "/assets/selected/muami-turn.mp4",
+      "poster": "/assets/selected/muami-turn.jpg"
     }
   },
   "exhibitions": {

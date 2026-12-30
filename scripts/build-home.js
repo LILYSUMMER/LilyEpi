@@ -113,26 +113,18 @@ function studio(data) {
     return `<img src="${escapeHtml(item.src)}" alt="${escapeHtml(item.alt)}" loading="lazy">`;
   }).join('\n');
   const streetFeature = data.street.feature;
-  requireAsset(streetFeature.arVideo, 'street.feature.arVideo');
-  requireAsset(streetFeature.arPoster, 'street.feature.arPoster');
-  requireAsset(streetFeature.filmVideo, 'street.feature.filmVideo');
-  requireAsset(streetFeature.filmPoster, 'street.feature.filmPoster');
+  requireAsset(streetFeature.video, 'street.feature.video');
+  requireAsset(streetFeature.poster, 'street.feature.poster');
   const streetFeatureHtml = `<article class="street-feature" data-street-feature>
       <div class="street-pair">
-        <figure class="street-ar">
-          <img src="${escapeHtml(streetFeature.arPoster)}" alt="${escapeHtml(streetFeature.arAlt)}">
-          <video muted loop playsinline preload="none" poster="${escapeHtml(streetFeature.arPoster)}" data-loop="${escapeHtml(streetFeature.arVideo)}" data-hover-loop aria-label="${escapeHtml(streetFeature.arAlt)}"></video>
+        <figure class="street-turn">
+          <img src="${escapeHtml(streetFeature.poster)}" alt="${escapeHtml(streetFeature.alt)}">
+          <video muted loop playsinline preload="none" poster="${escapeHtml(streetFeature.poster)}" data-loop="${escapeHtml(streetFeature.video)}" aria-label="${escapeHtml(streetFeature.alt)}"></video>
         </figure>
-        <div class="street-side">
-          <figure class="street-film">
-            <img src="${escapeHtml(streetFeature.filmPoster)}" alt="${escapeHtml(streetFeature.filmAlt)}">
-            <video muted loop playsinline preload="none" poster="${escapeHtml(streetFeature.filmPoster)}" data-loop="${escapeHtml(streetFeature.filmVideo)}" data-hover-loop aria-label="${escapeHtml(streetFeature.filmAlt)}"></video>
-          </figure>
-          <div class="spot-label">
-            <h3>${escapeHtml(streetFeature.title)}</h3>
-            <p>${escapeHtml(streetFeature.tag)}</p>
-            <p>${escapeHtml(streetFeature.body)}</p>
-          </div>
+        <div class="spot-label">
+          <h3>${escapeHtml(streetFeature.title)}</h3>
+          <p>${escapeHtml(streetFeature.tag)}</p>
+          <p>${escapeHtml(streetFeature.body)}</p>
         </div>
       </div>
     </article>`;
@@ -161,10 +153,12 @@ function studio(data) {
 
   const casesHtml = data.street.cases.map((item) => {
     requireAsset(item.image, item.title);
+    if (item.video) requireAsset(item.video, item.title + '.video');
     return `<li class="work-tile">
   <a href="${escapeHtml(item.href)}">
     <div class="work-visual">
-      <img class="frame" src="${escapeHtml(item.image)}" alt="${escapeHtml(item.alt)}" width="1200" height="900" loading="lazy">
+      <img class="frame" src="${escapeHtml(item.image)}" alt="${escapeHtml(item.alt)}" width="1200" height="1500" loading="lazy">
+      ${item.video ? `<video muted loop playsinline preload="none" poster="${escapeHtml(item.image)}" data-loop="${escapeHtml(item.video)}" data-hover-loop aria-label="${escapeHtml(item.alt)}"></video>` : ''}
     </div>
     <div class="work-meta">
       <span class="work-tag">${escapeHtml(item.tag)}</span>

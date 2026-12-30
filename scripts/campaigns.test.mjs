@@ -120,9 +120,9 @@ for (const lang of ['ko', 'en']) {
     assert.ok(index.includes(street.feature.title));
     assert.ok(index.includes(street.feature.tag));
     assert.ok(index.includes(street.feature.body));
-    assert.ok(index.includes(`data-loop="${street.feature.arVideo}"`));
-    assert.ok(index.includes(`poster="${street.feature.arPoster}"`));
-    assert.ok(index.includes(`data-loop="${street.feature.filmVideo}"`));
+    assert.ok(index.includes(`data-loop="${street.feature.video}"`));
+    assert.ok(index.includes(`poster="${street.feature.poster}"`));
+    assert.ok(index.includes(`data-loop="${street.cases[1].video}"`));
     assert.doesNotMatch(index, /data-street-feature[\s\S]*?\bcontrols\b/);
     assert.equal(ooh.items.length, 1);
     assert.deepEqual(ooh.items.map(item => item.title), lang === 'ko'
