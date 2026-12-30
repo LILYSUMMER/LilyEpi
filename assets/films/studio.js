@@ -71,7 +71,8 @@ for (const video of loops) {
 const sections = [...document.querySelectorAll('main > section:not(.hero)')];
 const home = document.querySelector('.home');
 
-function showSection(section) {
+function showSection(section, instant = false) {
+  if (instant) section.classList.add('is-instant');
   section.classList.add('is-in');
 }
 
@@ -82,12 +83,12 @@ function sectionInView(section) {
 
 function revealVisibleSections() {
   for (const section of sections) {
-    if (sectionInView(section)) showSection(section);
+    if (sectionInView(section)) showSection(section, true);
   }
 }
 
 if (reduced.matches) {
-  sections.forEach(showSection);
+  sections.forEach((section) => showSection(section, true));
 } else {
   revealVisibleSections();
   home?.classList.add('reveal-ready');
@@ -99,10 +100,12 @@ if (reduced.matches) {
   sections.forEach((section) => reveal.observe(section));
   window.addEventListener('scroll', revealVisibleSections, { passive: true });
   window.addEventListener('resize', revealVisibleSections);
-  setTimeout(() => sections.forEach(showSection), 1000);
+  window.addEventListener('pageshow', revealVisibleSections);
+  requestAnimationFrame(revealVisibleSections);
+  setTimeout(() => sections.forEach((section) => showSection(section, true)), 1000);
 }
 reduced.addEventListener('change', () => {
-  if (reduced.matches) sections.forEach(showSection);
+  if (reduced.matches) sections.forEach((section) => showSection(section, true));
 });
 
 if (hero) {

@@ -405,12 +405,15 @@
   opacity: 1;
   transform: none;
 }
+.home.reveal-ready main > section:not(.hero) {
+  transition: transform .55s ease;
+}
 .home.reveal-ready main > section:not(.hero):not(.is-in) {
-  opacity: 0;
+  opacity: 1;
   transform: translateY(1.15rem);
-  transition: opacity .7s ease, transform .7s ease;
 }
 .home main > section.is-in { opacity: 1; transform: none; }
+.home main > section.is-instant { transition: none; }
 
 .home .contact h2 { max-width: 16em; }
 .home .cta { border-radius: 2rem; font-weight: 500; font-size: .97rem; background: var(--gold); color: #111; }
