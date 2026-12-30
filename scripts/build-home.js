@@ -269,7 +269,8 @@ function prepare(data, detail) {
   view.metaDescriptionJson = JSON.stringify(detail ? data.showcase.description : data.meta.description);
   view.navHtml = data.nav.map((item) => {
     const href = detail && item.href.startsWith('#') ? data.header.logoHref + item.href : item.href;
-    return `<a href="${escapeHtml(href)}">${escapeHtml(item.label)}</a>`;
+    const external = /^https?:\/\//.test(item.href) ? ' target="_blank" rel="noopener"' : '';
+    return `<a href="${escapeHtml(href)}"${external}>${escapeHtml(item.label)}</a>`;
   }).join('\n');
   view.menuHtml = view.navHtml;
   view.langHtml = data.langs.map((item) => {

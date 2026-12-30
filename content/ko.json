@@ -33,6 +33,10 @@
       "label": "스튜디오"
     },
     {
+      "href": "https://lilysummer.github.io/the98/",
+      "label": "The 98"
+    },
+    {
       "href": "#contact",
       "label": "문의"
     }
@@ -302,6 +306,15 @@
     "watch": "광고 콘셉트 보기",
     "demo": "광장 10분 대면 데모",
     "email": "이메일"
+  },
+  "the98": {
+    "href": "https://lilysummer.github.io/the98/",
+    "nav": "The 98",
+    "kicker": "매거진 · 영어",
+    "title": "The 98, by Epispace",
+    "line": "AI 영상 이야기를 골라서 정리해요. 직접 만들어 보고 싶다면 여기서부터 시작해 볼까요?",
+    "note": "전자책 · 워크시트 · 이슈 · 함께 만드는 라운지",
+    "button": "The 98 보러 가기"
   },
   "contact": {
     "sentence": "함께 만들 장면이 있으면 메일로 알려 주세요.",

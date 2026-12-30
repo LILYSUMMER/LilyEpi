@@ -40,7 +40,7 @@ for (const lang of ['ko', 'en']) {
     const {hero, practice, commercials, films, street, exhibitions, nav, ooh} = data;
     const index = read(`${home.slice(1)}index.html`);
     const sections = [...index.matchAll(/<section[^>]*\sid="([^"]+)"/g)].map(match => match[1]);
-    assert.deepEqual(sections, ['practice', 'film', 'works', 'street', 'exhibitions', 'firm', 'offer', 'contact']);
+    assert.deepEqual(sections, ['practice', 'film', 'works', 'street', 'exhibitions', 'firm', 'offer', 'the98', 'contact']);
     assert.doesNotMatch(index, /three\.module\.js|campaigns\/stage\.js|<iframe[^>]+src=/);
     assert.match(index, new RegExp(`<img class="hero-poster" src="${hero.poster.replaceAll('/', '\\/')}" alt="">`));
     assert.match(index, new RegExp(`<source data-src="${hero.video.replaceAll('/', '\\/')}" type="video/mp4">`));
@@ -178,8 +178,29 @@ for (const lang of ['ko', 'en']) {
     assert.ok(index.includes(lang === 'ko' ? '캐릭터와 이야기로 단편·브랜드 필름을 만듭니다.' : 'Character shorts and brand films from stories.'));
     assert.ok(index.includes(lang === 'ko' ? '관객의 몸짓이 작품을 바꾸는 설치를 만듭니다.' : 'Installations that change when visitors move.'));
     assert.doesNotMatch(index, /돌심|After the Shift|캐릭터 시트/);
-    assert.deepEqual(nav.map(item => item.href), ['#works', '#street', '#firm', '#contact']);
-    for (const {href} of nav) assert.ok(index.includes(`id="${href.slice(1)}"`));
+    assert.deepEqual(nav.map(item => item.href), ['#works', '#street', '#firm', 'https://lilysummer.github.io/the98/', '#contact']);
+    for (const {href} of nav) {
+      if (href.startsWith('#')) assert.ok(index.includes(`id="${href.slice(1)}"`));
+    }
+    assert.equal(data.the98.href, 'https://lilysummer.github.io/the98/');
+    assert.equal(data.the98.nav, 'The 98');
+    assert.equal(data.the98.title, 'The 98, by Epispace');
+    assert.equal(data.the98.kicker, lang === 'ko' ? '매거진 · 영어' : 'Magazine');
+    assert.equal(data.the98.line, lang === 'ko'
+      ? 'AI 영상 이야기를 골라서 정리해요. 직접 만들어 보고 싶다면 여기서부터 시작해 볼까요?'
+      : 'AI video, picked and sorted. If you want to make it yourself, start here.');
+    assert.equal(data.the98.note, lang === 'ko'
+      ? '전자책 · 워크시트 · 이슈 · 함께 만드는 라운지'
+      : 'Ebooks · Worksheets · Issues · A lounge to make together');
+    assert.equal(data.the98.button, lang === 'ko' ? 'The 98 보러 가기' : 'Visit The 98');
+    assert.match(index, /id="the98"/);
+    assert.ok(index.includes(`>${data.the98.kicker}<`));
+    assert.ok(index.includes(`>${data.the98.title}<`));
+    assert.ok(index.includes(`>${data.the98.line}<`));
+    assert.ok(index.includes(`>${data.the98.note}<`));
+    assert.ok(index.includes(`>${data.the98.button}<`));
+    assert.equal((index.match(/href="https:\/\/lilysummer\.github\.io\/the98\/" target="_blank" rel="noopener"/g) || []).length, 4);
+    assert.doesNotMatch(index, /챌린지|challenge|가격|price|₩|\$\d/i);
     assert.doesNotMatch(index, /도시의 빛|City light studies|data-filter=|data-piece=|꽃과 향|Floral study|유리 파편|Glass fragments|잡초|>Weed</);
     assert.doesNotMatch(index, /3D 콘셉트|3D concept|AR로 체험하기|Try in AR|광고 콘셉트 보기|View concepts|광장 10분 대면 데모|Book a 10-min plaza demo/);
     assert.doesNotMatch(index, /assets\/selected\/(?:flora|glass|grass)|campaigns\.html|virtual-ooh-ar\.html/);

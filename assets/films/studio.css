@@ -99,7 +99,7 @@
 :lang(ko) .home h2 { line-height: 1.28; font-size: clamp(1.9rem, 3.7vw, 3.4rem); }
 .home h3 { color: var(--ink); }
 .home section:not(.hero) { padding-block: clamp(3.5rem, 7.5vw, 7.5rem); }
-.practice, .woongdee, .commercials, .street, .exhibitions, .offer, .contact, .site-footer { border-top: 1px solid var(--line); }
+.practice, .woongdee, .commercials, .street, .exhibitions, .offer, .the98, .contact, .site-footer { border-top: 1px solid var(--line); }
 
 .practice p {
   margin: 0 0 .55rem;
@@ -416,6 +416,34 @@
 .home.reveal-ready main > section:not(.hero).is-instant,
 .home main > section.is-instant { transition: none; }
 
+.home .the98 { background: #171c21; }
+.home .the98-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.6rem 2.4rem;
+}
+.home .the98-copy { max-width: 38rem; }
+.home .the98-kicker {
+  margin: 0 0 .7rem;
+  color: var(--gold);
+  font-size: .82rem;
+  letter-spacing: .04em;
+}
+.home .the98 h2 { margin-bottom: .85rem; }
+.home .the98-line {
+  margin: 0 0 .7rem;
+  color: var(--ink);
+  font-size: 1.08rem;
+  line-height: 1.55;
+}
+.home .the98-note {
+  margin: 0;
+  color: var(--mute);
+  font-size: .92rem;
+}
+.home .the98 .cta { flex: 0 0 auto; }
+
 .home .contact h2 { max-width: 16em; }
 .home .cta { border-radius: 2rem; font-weight: 500; font-size: .97rem; background: var(--gold); color: #111; }
 .home .cta-line { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px #fff9; }
@@ -429,6 +457,7 @@
   .commercial-grid, .exhibition-grid, .home .firm-stack, .home .bundles, .work-wall {
     grid-template-columns: 1fr;
   }
+  .home .the98-row { flex-direction: column; align-items: flex-start; }
   .award-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .concept-block, .ooh-row, .street-pair { grid-template-columns: 1fr; }
   .concept-block img { width: min(100%, 22rem); }
@@ -453,7 +482,7 @@
   .practice p { font-size: clamp(1.35rem, 6.4vw, 1.8rem); }
 }
 @media (max-width: 420px) {
-  .home .wrap, .practice, .commercials, .street, .exhibitions, .offer, .woongdee .wrap { width: min(100% - 2rem, var(--wrap)); }
+  .home .wrap, .practice, .commercials, .street, .exhibitions, .offer, .the98 .wrap, .woongdee .wrap { width: min(100% - 2rem, var(--wrap)); }
   .home .site-header .wrap { margin-inline: 1rem; }
   .hero-copy.wrap { width: min(100% - 2rem, var(--wrap)); }
 }

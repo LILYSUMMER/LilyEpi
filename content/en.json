@@ -33,6 +33,10 @@
       "label": "Studio"
     },
     {
+      "href": "https://lilysummer.github.io/the98/",
+      "label": "The 98"
+    },
+    {
       "href": "#contact",
       "label": "Contact"
     }
@@ -302,6 +306,15 @@
     "watch": "View concepts",
     "demo": "Book a 10-min plaza demo",
     "email": "Email"
+  },
+  "the98": {
+    "href": "https://lilysummer.github.io/the98/",
+    "nav": "The 98",
+    "kicker": "Magazine",
+    "title": "The 98, by Epispace",
+    "line": "AI video, picked and sorted. If you want to make it yourself, start here.",
+    "note": "Ebooks · Worksheets · Issues · A lounge to make together",
+    "button": "Visit The 98"
   },
   "contact": {
     "sentence": "Tell us what you want to make, and we will reply by email.",
