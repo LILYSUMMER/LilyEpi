@@ -199,7 +199,7 @@ for (const lang of ['ko', 'en']) {
     assert.doesNotMatch(index, /assets\/selected\/(?:flora|glass|grass)|campaigns\.html|virtual-ooh-ar\.html/);
     assert.equal((index.match(/id="contact"/g) || []).length, 1);
     assert.match(index, /data-source="contact">contact@epispace\.kr</);
-    assert.ok(index.includes(`property="og:image" content="https://epispace.kr/assets/selected/softwake.webp"`));
+    assert.ok(index.includes(`property="og:image" content="https://epispace.kr/assets/selected/og-home.jpg"`));
     assert.ok(read(page.slice(1)).includes('property="og:image" content="https://epispace.kr/assets/campaigns/tide.webp"'));
   });
   test(`${lang}: every concept has artwork, brief, localized camera handoff and contact`, () => {
