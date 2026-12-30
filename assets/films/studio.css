@@ -197,7 +197,7 @@
 .still-grid {
   display: grid;
   gap: .7rem;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   margin-bottom: 2.2rem;
 }
 .still-grid img { width: 100%; aspect-ratio: 16/9; object-fit: cover; }
@@ -402,6 +402,10 @@
 .home .bundle li { margin: 0; }
 
 .home main > section:not(.hero) {
+  opacity: 1;
+  transform: none;
+}
+.home.reveal-ready main > section:not(.hero):not(.is-in) {
   opacity: 0;
   transform: translateY(1.15rem);
   transition: opacity .7s ease, transform .7s ease;
@@ -451,5 +455,6 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .hero-reel, .spot-loop, .exhibit-stage video, .scene-loop video, .street-ar video, .street-film video { display: none; }
-  .home main > section:not(.hero) { opacity: 1; transform: none; transition: none; }
+  .home main > section:not(.hero),
+  .home.reveal-ready main > section:not(.hero):not(.is-in) { opacity: 1; transform: none; transition: none; }
 }

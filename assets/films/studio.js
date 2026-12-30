@@ -69,18 +69,40 @@ for (const video of loops) {
 }
 
 const sections = [...document.querySelectorAll('main > section:not(.hero)')];
+const home = document.querySelector('.home');
+
+function showSection(section) {
+  section.classList.add('is-in');
+}
+
+function sectionInView(section) {
+  const rect = section.getBoundingClientRect();
+  return rect.bottom > 0 && rect.top < window.innerHeight;
+}
+
+function revealVisibleSections() {
+  for (const section of sections) {
+    if (sectionInView(section)) showSection(section);
+  }
+}
+
 if (reduced.matches) {
-  sections.forEach((section) => section.classList.add('is-in'));
+  sections.forEach(showSection);
 } else {
+  revealVisibleSections();
+  home?.classList.add('reveal-ready');
   const reveal = new IntersectionObserver((entries) => {
     for (const entry of entries) {
-      if (entry.isIntersecting) entry.target.classList.add('is-in');
+      if (entry.isIntersecting) showSection(entry.target);
     }
-  }, { threshold: 0, rootMargin: '0px 0px -12% 0px' });
+  }, { threshold: 0 });
   sections.forEach((section) => reveal.observe(section));
+  window.addEventListener('scroll', revealVisibleSections, { passive: true });
+  window.addEventListener('resize', revealVisibleSections);
+  setTimeout(() => sections.forEach(showSection), 1000);
 }
 reduced.addEventListener('change', () => {
-  if (reduced.matches) sections.forEach((section) => section.classList.add('is-in'));
+  if (reduced.matches) sections.forEach(showSection);
 });
 
 if (hero) {

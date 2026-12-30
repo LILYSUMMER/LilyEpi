@@ -99,7 +99,15 @@ for (const lang of ['ko', 'en']) {
       assert.ok(index.includes(`>${award.status}<`));
     }
     assert.equal(films.feature.loops.length, 5);
-    assert.equal(films.feature.stills.length, 6);
+    assert.equal(films.feature.stills.length, 4);
+    assert.deepEqual(films.feature.stills.map((item) => item.src), [
+      '/assets/selected/woongdee-still-02.jpg',
+      '/assets/selected/woongdee-still-04.jpg',
+      '/assets/selected/woongdee-still-05.jpg',
+      '/assets/selected/woongdee-still-06.jpg'
+    ]);
+    assert.doesNotMatch(index, /still-grid[\s\S]*woongdee-still-01\.jpg/);
+    assert.doesNotMatch(index, /still-grid[\s\S]*woongdee-still-03\.jpg/);
     assert.equal(films.feature.ar.src, '/assets/selected/unreflected-ar.jpg');
     assert.equal(films.feature.ar.line, lang === 'ko'
       ? '웅덩이를 비추면 웅디의 세계가 보이는 WebAR을 준비하고 있습니다.'
