@@ -6,9 +6,9 @@
         "alternateName": "Epispace",
         "url": "https://epispace.kr",
         "logo": "https://epispace.kr/assets/epispace-logo.png",
-        "description": "지역에 숨어 있는 설화·신화·전설을 그 장소 위에 AR로 되살려, 사람들이 골목을 걷고 가게에 들르게 하는 로컬 스토리 AR 회사입니다.",
+        "description": "가게와 거리를 위한 AI 광고 영상 제작. 영상 한 편, 콘텐츠 시리즈, 가상옥외광고(FOOH)와 WebAR 거리 캠페인을 만듭니다.",
         "email": "contact@epispace.kr",
-        "foundingDate": "2025-05-25",
+        "foundingDate": "2025-05",
         "founder": {
             "@type": "Person",
             "name": "윤수련"

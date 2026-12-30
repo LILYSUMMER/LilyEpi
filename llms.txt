@@ -1,0 +1,18 @@
+# Epispace (에피스페이스)
+
+> Epispace is a studio that makes AI ad films, content series, and street campaigns that combine fake out-of-home (FOOH) films with on-site QR, coupons and WebAR. Founded in Seogwipo, Jeju, South Korea in 2025; also working from Vancouver, BC.
+
+## Services
+- One film: a 10 to 30 second AI ad film starring a shop or product, in vertical and horizontal versions.
+- Content series: one story across several films and languages (Korean, English, Chinese), with thumbnails and captions.
+- Street campaign: one FOOH film per shop, on-site QR and coupons, no-app WebAR and AR photo zones, and a report on scans and coupon use.
+
+## Pages
+- [Home (English)](https://epispace.kr/)
+- [홈 (한국어)](https://epispace.kr/ko/)
+- [Cherry blossom AR photo zone demo](https://epispace.kr/en/cherry-blossom-ar.html)
+- [News](https://epispace.kr/en/news.html)
+- [The 98, a magazine about AI video](https://lilysummer.github.io/the98/)
+
+## Contact
+- contact@epispace.kr

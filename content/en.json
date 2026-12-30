@@ -8,10 +8,10 @@
   "demoMailto": "mailto:contact@epispace.kr?subject=Plaza%20demo%20request",
   "emailMailto": "mailto:contact@epispace.kr",
   "meta": {
-    "title": "Epispace — AI video production, FOOH and WebAR",
+    "title": "Epispace — AI commercials, fake out-of-home (FOOH) ads and WebAR",
     "description": "AI ad films for shops and streets. Single films, content series, and FOOH and WebAR street campaigns.",
-    "ogImage": "/assets/selected/softwake.webp",
-    "ogImageAlt": "Mint Softwake cooling eye patches on marble by a window"
+    "ogImage": "/assets/selected/og-home.jpg",
+    "ogImageAlt": "People crossing a rainy city street, a scene from the animation WOONGDEE"
   },
   "header": {
     "logo": "Epispace",
@@ -600,5 +600,15 @@
     "heading": "First, the films",
     "lead": "Tap a film to play it in full."
   },
-  "sticky": "Ask about a project"
+  "sticky": "Ask about a project",
+  "footerLinks": [
+    {
+      "href": "/en/cherry-blossom-ar.html",
+      "label": "Cherry blossom AR demo"
+    },
+    {
+      "href": "/en/news.html",
+      "label": "News"
+    }
+  ]
 }

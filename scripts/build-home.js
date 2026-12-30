@@ -302,6 +302,9 @@ function prepare(data, detail) {
     meta.ogImageAlt = data.commercials.items[0].alt;
     meta.width = 788;
     meta.height = 1400;
+  } else if (meta.ogImage.endsWith('og-home.jpg')) {
+    meta.width = 1200;
+    meta.height = 630;
   } else if (meta.ogImage.endsWith('softwake.webp')) {
     meta.width = 788;
     meta.height = 1400;
@@ -318,6 +321,16 @@ function prepare(data, detail) {
     return `<a href="${item.hreflang === 'ko' ? view.koUrl : view.enUrl}" hreflang="${escapeHtml(item.hreflang)}"${current}>${escapeHtml(item.code)}</a>`;
   }).join('\n<span aria-hidden="true">|</span>\n');
   view.trustHtml = (data.trust || []).map((line) => `<li>${escapeHtml(line)}</li>`).join('\n');
+  view.footerLinksHtml = (data.footerLinks || []).map((item) => `<a href="${escapeHtml(item.href)}">${escapeHtml(item.label)}</a>`).join(' · ');
+  view.servicesJson = detail ? '[]' : JSON.stringify(data.services.items.map((item) => ({
+    '@type': 'Service',
+    name: item.title,
+    description: item.what + '. ' + item.includes.join(', ') + '.',
+    serviceType: item.title,
+    provider: { '@id': 'https://epispace.kr/#studio' },
+    areaServed: ['KR', 'CA'],
+    url: data.canonical + '#services',
+  })));
   view.proofHtml = data.proof.map((line) => `<li>${escapeHtml(line)}</li>`).join('\n');
   return view;
 }

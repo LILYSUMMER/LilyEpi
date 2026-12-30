@@ -9,9 +9,9 @@
   "emailMailto": "mailto:contact@epispace.kr",
   "meta": {
     "title": "에피스페이스 — AI 영상 제작, 가상옥외광고, WebAR",
-    "description": "가게와 거리를 위한 AI 광고 영상을 만듭니다. 영상 한 편, 콘텐츠 시리즈, 가상옥외광고와 WebAR 거리 캠페인.",
-    "ogImage": "/assets/selected/softwake.webp",
-    "ogImageAlt": "창가 대리석 위의 민트색 Softwake 쿨링 아이패치"
+    "description": "가게와 거리를 위한 AI 광고 영상 제작. 영상 한 편, 콘텐츠 시리즈, 가상옥외광고(FOOH)와 WebAR 거리 캠페인을 만듭니다.",
+    "ogImage": "/assets/selected/og-home.jpg",
+    "ogImageAlt": "비 오는 도심 횡단보도를 걷는 사람들, 애니메이션 WOONGDEE의 한 장면"
   },
   "header": {
     "logo": "Epispace",
@@ -600,5 +600,15 @@
     "heading": "먼저, 만든 영상부터 보세요",
     "lead": "누르면 전체 영상이 재생됩니다."
   },
-  "sticky": "문의하기"
+  "sticky": "문의하기",
+  "footerLinks": [
+    {
+      "href": "/cherry-blossom-ar.html",
+      "label": "벚꽃 터널 AR 체험"
+    },
+    {
+      "href": "/news.html",
+      "label": "소식"
+    }
+  ]
 }
