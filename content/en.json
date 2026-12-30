@@ -52,9 +52,9 @@
     }
   ],
   "hero": {
-    "video": "/assets/selected/softwake.mp4",
-    "poster": "/assets/selected/softwake.webp",
-    "title": "Turning streets you pass by into streets you seek out.",
+    "video": "/assets/selected/showreel.mp4",
+    "poster": "/assets/selected/showreel.jpg",
+    "title": "From a street people pass to a street they come for.",
     "sub": "We create reasons to visit streets with AI video, virtual OOH, and WebAR.",
     "watch": "View work",
     "contact": "Start a project"
@@ -106,18 +106,11 @@
     "label": "AI-generated video",
     "items": [
       {
-        "title": "The rolling tangerine",
+        "title": "Rolling tangerine",
         "place": "Seogwipo",
-        "video": "",
-        "poster": "",
-        "note": ""
-      },
-      {
-        "title": "The croissant that will not fit",
-        "place": "Vancouver",
-        "video": "",
-        "poster": "",
-        "note": ""
+        "video": "/assets/selected/tangerine.mp4",
+        "poster": "/assets/selected/tangerine.jpg",
+        "note": "Concept film · AI-generated"
       }
     ]
   },
@@ -196,7 +189,7 @@
   "proofHeading": "Highlights",
   "proof": [
     "Korea Tourism Organization tourism-venture program (2025)",
-    "WebAR story trail live on Lee Jung-seob Street, Seogwipo",
+    "WebAR story trail on Lee Jung-seob Street, Seogwipo",
     "NFC-tag AR content — patent pending",
     "WOONGDEE: Still Here, Unreflected — official selection, The AI in Anime",
     "Local-brand reel, 60K+ organic views (@soori.ca)"
@@ -228,7 +221,7 @@
       "title": "Street & festival",
       "includes": [
         "QR codes, coupons, and light AR that carry the film onto the site",
-        "We look at scans and coupon redemptions"
+        "A report on scans and coupon redemptions"
       ]
     }
   ],

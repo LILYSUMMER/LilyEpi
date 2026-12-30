@@ -70,12 +70,24 @@ for (const lang of ['ko', 'en']) {
     assert.ok(index.includes(films.feature.awards));
     assert.ok(index.includes(`data-excerpt="${films.excerpt.id}"`));
     assert.ok(index.includes(`data-loop="${films.excerpt.loop}"`));
-    assert.equal(ooh.items.length, 2);
+    assert.equal(ooh.items.length, 1);
     assert.deepEqual(ooh.items.map(item => item.title), lang === 'ko'
-      ? ['굴러 내려오는 귤', '들어가지 않는 크루아상']
-      : ['The rolling tangerine', 'The croissant that will not fit']);
-    assert.equal(ooh.items.filter(item => item.video).length, 0);
-    assert.doesNotMatch(index, /data-ooh=/);
+      ? ['굴러 내려오는 귤']
+      : ['Rolling tangerine']);
+    assert.equal(ooh.items[0].place, lang === 'ko' ? '서귀포' : 'Seogwipo');
+    assert.equal(ooh.items[0].note, lang === 'ko' ? '콘셉트 영상 · AI 생성' : 'Concept film · AI-generated');
+    assert.equal(ooh.items[0].video, '/assets/selected/tangerine.mp4');
+    assert.equal(ooh.items[0].poster, '/assets/selected/tangerine.jpg');
+    assert.match(index, /data-ooh=/);
+    assert.ok(index.includes(ooh.items[0].note));
+    assert.doesNotMatch(index, /크루아상|croissant/i);
+    const reel = readFileSync('.' + hero.video);
+    assert.equal(reel.toString('ascii', 4, 8), 'ftyp');
+    assert.ok(reel.includes('avc1') && reel.includes('moov') && reel.indexOf('moov') < reel.indexOf('mdat'));
+    assert.ok(!reel.includes('mp4a') && reel.length <= 2_000_000);
+    const tangerine = readFileSync('.' + ooh.items[0].video);
+    assert.ok(tangerine.includes('avc1') && tangerine.includes('moov') && tangerine.indexOf('moov') < tangerine.indexOf('mdat'));
+    assert.ok(tangerine.length <= 3_000_000);
     assert.ok(index.includes(`<p class="street-flow">${street.flow}</p>`));
     for (const video of index.matchAll(/<video\b[^>]*>/g)) {
       assert.match(video[0], /preload="none"/);

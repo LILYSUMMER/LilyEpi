@@ -52,8 +52,8 @@
     }
   ],
   "hero": {
-    "video": "/assets/selected/softwake.mp4",
-    "poster": "/assets/selected/softwake.webp",
+    "video": "/assets/selected/showreel.mp4",
+    "poster": "/assets/selected/showreel.jpg",
     "title": "지나치던 거리를, 찾아오는 거리로.",
     "sub": "AI 영상과 가상옥외광고, WebAR로 거리에 찾아올 이유를 만듭니다.",
     "watch": "작품 보기",
@@ -108,16 +108,9 @@
       {
         "title": "굴러 내려오는 귤",
         "place": "서귀포",
-        "video": "",
-        "poster": "",
-        "note": ""
-      },
-      {
-        "title": "들어가지 않는 크루아상",
-        "place": "밴쿠버",
-        "video": "",
-        "poster": "",
-        "note": ""
+        "video": "/assets/selected/tangerine.mp4",
+        "poster": "/assets/selected/tangerine.jpg",
+        "note": "콘셉트 영상 · AI 생성"
       }
     ]
   },
@@ -228,7 +221,7 @@
       "title": "거리·축제",
       "includes": [
         "영상에서 현장으로 이어지는 QR과 쿠폰, 가벼운 AR",
-        "스캔과 쿠폰 사용 수를 보고"
+        "스캔 수와 쿠폰 사용 수 보고"
       ]
     }
   ],
