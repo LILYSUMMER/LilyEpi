@@ -413,6 +413,7 @@
   transform: translateY(1.15rem);
 }
 .home main > section.is-in { opacity: 1; transform: none; }
+.home.reveal-ready main > section:not(.hero).is-instant,
 .home main > section.is-instant { transition: none; }
 
 .home .contact h2 { max-width: 16em; }

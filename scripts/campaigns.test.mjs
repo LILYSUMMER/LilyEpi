@@ -121,6 +121,7 @@ for (const lang of ['ko', 'en']) {
     assert.ok(index.includes(street.feature.tag));
     assert.ok(index.includes(street.feature.body));
     assert.ok(index.includes(`data-loop="${street.feature.arVideo}"`));
+    assert.ok(index.includes(`poster="${street.feature.arPoster}"`));
     assert.ok(index.includes(`data-loop="${street.feature.filmVideo}"`));
     assert.doesNotMatch(index, /data-street-feature[\s\S]*?\bcontrols\b/);
     assert.equal(ooh.items.length, 1);
@@ -231,6 +232,16 @@ for (const lang of ['ko', 'en']) {
     }
   });
 }
+
+test('homepage sections stay readable if the reveal script lags or never runs', () => {
+  const css = read('assets/films/studio.css');
+  const js = read('assets/films/studio.js');
+  assert.match(css, /\.home main > section:not\(\.hero\) \{\s*opacity: 1;\s*transform: none;/);
+  assert.match(css, /\.home\.reveal-ready main > section:not\(\.hero\):not\(\.is-in\) \{\s*opacity: 1;/);
+  assert.match(css, /\.home\.reveal-ready main > section:not\(\.hero\)\.is-instant/);
+  assert.match(js, /revealVisibleSections\(\);\s*home\?\.classList\.add\('reveal-ready'\)/);
+  assert.match(js, /setTimeout\(\(\) => sections\.forEach\(\(section\) => showSection\(section, true\)\), 1000\)/);
+});
 
 test('all fourteen campaign/language pairs produce distinct QR matrices with a quiet zone', () => {
   const seen = new Set();
