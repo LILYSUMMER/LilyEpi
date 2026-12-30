@@ -40,14 +40,14 @@ for (const lang of ['ko', 'en']) {
     const {hero, services, process, loop, series, contact, commercials, films, street, exhibitions, nav, ooh} = data;
     const index = read(`${home.slice(1)}index.html`);
     const sections = [...index.matchAll(/<section[^>]*\sid="([^"]+)"/g)].map(match => match[1]);
-    assert.deepEqual(sections, ['services', 'process', 'how', 'works', 'film', 'exhibitions', 'firm', 'the98', 'contact']);
+    assert.deepEqual(sections, ['reel', 'services', 'process', 'how', 'works', 'firm', 'contact', 'film', 'exhibitions', 'the98']);
     assert.doesNotMatch(index, /three\.module\.js|campaigns\/stage\.js|<iframe[^>]+src=/);
     assert.match(index, new RegExp(`<img class="hero-poster" src="${hero.poster.replaceAll('/', '\\/')}" alt="">`));
     assert.match(index, new RegExp(`<source data-src="${hero.video.replaceAll('/', '\\/')}" type="video/mp4">`));
     assert.match(index, /<video class="hero-reel" data-hero muted loop playsinline poster="[^"]+" preload="none">/);
     assert.ok(index.includes(`>${hero.title}<`));
     assert.ok(index.includes(`>${hero.sub}<`));
-    assert.ok(index.includes(`href="#services">${hero.watch}<`));
+    assert.ok(index.includes(`href="#reel">${hero.watch}<`));
     assert.ok(index.includes(`data-source="hero">${hero.contact}<`));
     assert.equal(services.items.length, 3);
     for (const item of services.items) {

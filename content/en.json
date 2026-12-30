@@ -63,8 +63,8 @@
     "video": "/assets/selected/showreel.mp4",
     "poster": "/assets/selected/showreel.jpg",
     "title": "AI ad films for shops and streets.",
-    "sub": "From a single film made without a shoot to a street campaign that brings viewers to the shop door.",
-    "watch": "See services",
+    "sub": "For shops, brands, festivals and business districts. From one film made without a shoot to a street campaign that brings viewers to the door.",
+    "watch": "See the work",
     "contact": "Start a project",
     "kicker": "AI video production · FOOH · WebAR"
   },
@@ -288,18 +288,21 @@
   },
   "contact": {
     "kicker": "Contact",
-    "title": "Send us just these four things.",
+    "title": "To start, email us these four things.",
     "asks": [
-      "Your shop or brand name",
+      "Your shop, brand or organisation",
       "What you want to make (one film · series · street campaign)",
       "The date you need it",
-      "The budget you have in mind"
+      "Budget range (fine if undecided)"
     ],
-    "button": "contact@epispace.kr"
+    "button": "contact@epispace.kr",
+    "copy": "Copy address",
+    "copied": "Copied",
+    "note": "If your mail app does not open, copy the address instead."
   },
   "footer": "Epispace — AI Film & Immersive Creative Studio",
   "address": "302-D, 3F, 86 Jungjeong-ro, Seogwipo, Jeju",
-  "legal": "Sooryeon Yoon · Korean business registration 308-16-32557",
+  "legal": "Sooryun Yoon · Korean business registration 308-16-32557",
   "showcase": {
     "url": "/en/campaigns.html",
     "ar": "/en/virtual-ooh-ar.html",
@@ -386,13 +389,13 @@
   "creator": "Sooryun Yoon · Portfolio",
   "services": {
     "heading": "What you can hire us for",
-    "lead": "Pick one of three. Here is what each one includes.",
+    "lead": "Three ways to work with us, and what each includes.",
     "quote": "Ask about this",
     "items": [
       {
         "idx": "01",
         "title": "One film",
-        "what": "An AI ad film with your shop or product as the lead",
+        "what": "An AI ad film starring your shop or product",
         "who": "Product launches · Shop promotion · Reels and Shorts ads",
         "includes": [
           "Concept and storyboard",
@@ -473,16 +476,16 @@
     ]
   },
   "process": {
-    "heading": "How it goes",
+    "heading": "How it works",
     "lead": "You approve one first frame before we make the film.",
     "steps": [
       {
         "title": "Enquiry",
-        "body": "Email us your shop and what you want to make."
+        "body": "Email us who you are and what you want to make."
       },
       {
         "title": "Call",
-        "body": "We hear your goal and dates, then set the scope."
+        "body": "A short call to go over your goals and timeline and agree the scope."
       },
       {
         "title": "Plan and first frame",
@@ -494,12 +497,12 @@
       },
       {
         "title": "Delivery",
-        "body": "You get files in each format and post copy."
+        "body": "You get the final files in every format, plus captions ready to post."
       }
     ]
   },
   "loop": {
-    "heading": "From a street people pass to a street they come for.",
+    "heading": "Turn a street people walk past into one they come for.",
     "lead": "A street campaign does not stop at views. It leads to the shop door.",
     "nodes": [
       {
@@ -523,7 +526,7 @@
     "report": "Views, QR scans and coupon redemptions, in one summary."
   },
   "works": {
-    "heading": "Work",
+    "heading": "Series and street work",
     "lead": "Grouped by service.",
     "groups": [
       {
@@ -587,5 +590,15 @@
       }
     ]
   },
-  "studioLine": "Epispace is a studio that makes AI video and WebAR together. It began in Seogwipo, Jeju, and also works in Vancouver."
+  "studioLine": "Epispace is a studio that makes AI video and WebAR together. Founded in Jeju, South Korea; now working from Vancouver, BC.",
+  "trust": [
+    "Korea Tourism Organization venture program (2025)",
+    "WOONGDEE, selected at 4 film festivals",
+    "WebAR trail on Lee Jung-seob Street, Jeju"
+  ],
+  "reel": {
+    "heading": "First, the films",
+    "lead": "Tap a film to play it in full."
+  },
+  "sticky": "Ask about a project"
 }

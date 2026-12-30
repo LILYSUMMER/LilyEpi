@@ -172,10 +172,18 @@
                 <h1 id="hero-title">{{hero.title}}</h1>
                 <p>{{hero.sub}}</p>
                 <div class="hero-actions">
-                    <a class="cta" href="#services">{{hero.watch}}</a>
+                    <a class="cta" href="#reel">{{hero.watch}}</a>
                     <a class="cta cta-line" href="{{projectMailto}}" data-project data-source="hero">{{hero.contact}}</a>
                 </div>
             </div>
+        </section>
+
+        <ul class="trust wrap" aria-label="{{proofHeading}}">{{{trustHtml}}}</ul>
+
+        <section id="reel" class="reel-first wrap" aria-labelledby="reel-title">
+            <h2 id="reel-title">{{reel.heading}}</h2>
+            <p class="section-lead">{{reel.lead}}</p>
+            <div class="commercial-grid">{{{commercialsHtml}}}</div>
         </section>
 
         <section id="services" class="services wrap" aria-labelledby="services-title">
@@ -205,39 +213,10 @@
         <section id="works" class="works wrap" aria-labelledby="works-title">
             <h2 id="works-title">{{works.heading}}</h2>
             <p class="section-lead">{{works.lead}}</p>
-            {{{group0Html}}}
-            <div class="commercial-grid">{{{commercialsHtml}}}</div>
             {{{group1Html}}}
             <div class="series-row">{{{seriesHtml}}}</div>
             {{{group2Html}}}
             <ul class="work-wall">{{{casesHtml}}}</ul>
-        </section>
-
-        <section id="film" class="woongdee" aria-labelledby="films-title">
-            <img class="woongdee-bg" src="{{films.feature.background}}" alt="">
-            <div class="woongdee-shade" aria-hidden="true"></div>
-            <div class="wrap">
-                <p class="section-kicker">{{films.kicker}}</p>
-                <h2 id="films-title">{{films.heading}}</h2>
-                <p class="woongdee-line">{{films.feature.line}}</p>
-                {{{filmHtml}}}
-                <ul class="award-grid">{{{awardsHtml}}}</ul>
-                <div class="scene-row">{{{loopsHtml}}}</div>
-                <div class="still-grid">{{{stillsHtml}}}</div>
-                <div class="concept-block">
-                    <img src="{{films.feature.ar.src}}" alt="{{films.feature.ar.alt}}" loading="lazy">
-                    <div class="concept-copy">
-                        <p class="concept-label">{{films.feature.ar.label}}</p>
-                        <p class="concept-line">{{films.feature.ar.line}}</p>
-                    </div>
-                </div>
-                {{{streetFeatureHtml}}}
-            </div>
-        </section>
-
-        <section id="exhibitions" class="exhibitions wrap" aria-labelledby="exhibitions-title">
-            <h2 id="exhibitions-title">{{exhibitions.heading}}</h2>
-            <div class="exhibition-grid">{{{exhibitionsHtml}}}</div>
         </section>
 
         <section id="firm" class="firm" aria-labelledby="firm-title">
@@ -254,6 +233,52 @@
             </div>
         </section>
 
+        <section id="contact" class="contact" aria-labelledby="contact-title">
+            <div class="wrap contact-row">
+                <div>
+                    <p class="section-kicker">{{contact.kicker}}</p>
+                    <h2 id="contact-title">{{contact.title}}</h2>
+                </div>
+                <div class="contact-asks">
+                    <ol>{{{asksHtml}}}</ol>
+                    <div class="contact-actions">
+                        <a class="cta" href="{{contactMailto}}" data-source="contact">{{contact.button}}</a>
+                        <button type="button" class="cta cta-line" data-copy="{{email}}" data-copied="{{contact.copied}}">{{contact.copy}}</button>
+                    </div>
+                    <p class="contact-note">{{contact.note}}</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="film" class="woongdee" aria-labelledby="films-title">
+            <img class="woongdee-bg" src="{{films.feature.background}}" alt="">
+            <div class="woongdee-shade" aria-hidden="true"></div>
+            <div class="wrap">
+                <p class="section-kicker">{{films.kicker}}</p>
+                <h2 id="films-title">{{films.heading}}</h2>
+                <p class="woongdee-line">{{films.feature.line}}</p>
+                {{{filmHtml}}}
+                <ul class="award-grid">{{{awardsHtml}}}</ul>
+                <div class="scene-row">{{{loopsHtml}}}</div>
+                <div class="still-grid">{{{stillsHtml}}}</div>
+                <div class="woongdee-extras">
+                <div class="concept-block">
+                    <img src="{{films.feature.ar.src}}" alt="{{films.feature.ar.alt}}" loading="lazy">
+                    <div class="concept-copy">
+                        <p class="concept-label">{{films.feature.ar.label}}</p>
+                        <p class="concept-line">{{films.feature.ar.line}}</p>
+                    </div>
+                </div>
+                {{{streetFeatureHtml}}}
+                </div>
+            </div>
+        </section>
+
+        <section id="exhibitions" class="exhibitions wrap" aria-labelledby="exhibitions-title">
+            <h2 id="exhibitions-title">{{exhibitions.heading}}</h2>
+            <div class="exhibition-grid">{{{exhibitionsHtml}}}</div>
+        </section>
+
         <section id="the98" class="the98" aria-labelledby="the98-title">
             <div class="wrap the98-row">
                 <div class="the98-copy">
@@ -265,19 +290,7 @@
                 <a class="cta" href="{{the98.href}}" target="_blank" rel="noopener">{{the98.button}}</a>
             </div>
         </section>
-
-        <section id="contact" class="contact" aria-labelledby="contact-title">
-            <div class="wrap contact-row">
-                <div>
-                    <p class="section-kicker">{{contact.kicker}}</p>
-                    <h2 id="contact-title">{{contact.title}}</h2>
-                </div>
-                <div class="contact-asks">
-                    <ol>{{{asksHtml}}}</ol>
-                    <a class="cta" href="{{emailMailto}}" data-source="contact">{{contact.button}}</a>
-                </div>
-            </div>
-        </section>
+        <a class="sticky-ask" href="#contact" data-sticky-ask hidden>{{sticky}}</a>
         <!-- home:end -->
     </main>
 

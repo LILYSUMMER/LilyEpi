@@ -188,3 +188,27 @@ document.addEventListener('click', (event) => {
     source: link.dataset.source,
   });
 });
+
+const copyButton = document.querySelector('[data-copy]');
+copyButton?.addEventListener('click', async () => {
+  const label = copyButton.textContent;
+  try {
+    await navigator.clipboard.writeText(copyButton.dataset.copy);
+    copyButton.textContent = copyButton.dataset.copied;
+    setTimeout(() => { copyButton.textContent = label; }, 2000);
+  } catch {
+    copyButton.textContent = copyButton.dataset.copy;
+  }
+});
+
+const stickyAsk = document.querySelector('[data-sticky-ask]');
+const contactSection = document.querySelector('#contact');
+if (stickyAsk && heroSection && contactSection) {
+  const seen = new Map();
+  const stickyObserver = new IntersectionObserver((entries) => {
+    for (const entry of entries) seen.set(entry.target, entry.isIntersecting);
+    stickyAsk.hidden = Boolean(seen.get(heroSection)) || Boolean(seen.get(contactSection));
+  });
+  stickyObserver.observe(heroSection);
+  stickyObserver.observe(contactSection);
+}

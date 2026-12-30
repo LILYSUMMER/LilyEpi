@@ -284,6 +284,7 @@ function prepare(data, detail) {
     email: data.emailMailto.slice('mailto:'.length),
     portfolioUrl: 'https://lilysummer.github.io/Page/' + (data.lang === 'ko' ? 'ko/' : ''),
     projectMailto: `${data.emailMailto}?subject=${encodeURIComponent(data.header.cta)}`,
+    contactMailto: detail ? data.emailMailto : `${data.emailMailto}?subject=${encodeURIComponent(data.header.cta)}&body=${encodeURIComponent(data.contact.asks.map((line, index) => `${index + 1}. ${line}: `).join('\n') + '\n')}`,
     pageClass: detail ? 'showcase' : 'home',
     enUrl: detail ? '/en/campaigns.html' : '/',
     koUrl: detail ? '/campaigns.html' : '/ko/',
@@ -316,6 +317,7 @@ function prepare(data, detail) {
     const current = item.current ? ' aria-current="page"' : '';
     return `<a href="${item.hreflang === 'ko' ? view.koUrl : view.enUrl}" hreflang="${escapeHtml(item.hreflang)}"${current}>${escapeHtml(item.code)}</a>`;
   }).join('\n<span aria-hidden="true">|</span>\n');
+  view.trustHtml = (data.trust || []).map((line) => `<li>${escapeHtml(line)}</li>`).join('\n');
   view.proofHtml = data.proof.map((line) => `<li>${escapeHtml(line)}</li>`).join('\n');
   return view;
 }
