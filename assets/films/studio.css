@@ -210,6 +210,22 @@
 .home .site-footer { color: var(--mute); font-size: .85rem; background: transparent; }
 .home [hidden] { display: none !important; }
 
+@media (min-width: 900px) {
+  .ooh-card {
+    display: grid;
+    justify-items: start;
+  }
+  .ooh-stage {
+    width: auto;
+    height: min(72vh, 42rem);
+    max-height: none;
+    aspect-ratio: 9/16;
+    justify-self: start;
+  }
+  .ooh-card .spot-label {
+    width: calc(min(72vh, 42rem) * 9 / 16);
+  }
+}
 @media (max-width: 899px) {
   .home .menu:not([hidden]) { position: absolute; z-index: 5; inset-inline: 0; }
   .commercial-grid, .exhibition-grid, .ooh-slots, .film-stage, .home .firm-stack, .home .bundles, .work-wall {
