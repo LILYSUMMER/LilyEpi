@@ -767,3 +767,4 @@
 @media (min-width: 900px) and (max-width: 1180px) { .home .nav { gap: .85rem; } .home .nav a, .home .header-cta { font-size: .84rem; } }
 @media (max-width: 899px) { .footer-nav { grid-template-columns: 1fr 1fr; } }
 .home .site-footer .footer-nav h2 { margin: 0 0 .6rem; font: 700 .8rem/1.4 var(--font); letter-spacing: .06em; color: var(--ink); }
+.home .menu:not([hidden]) { background: #f6f4ef; border-bottom: 1px solid var(--line); box-shadow: 0 1.2rem 2rem #15171a1f; }
