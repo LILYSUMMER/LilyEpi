@@ -137,4 +137,9 @@
         <xhtml:link rel="alternate" hreflang="ko" href="https://epispace.kr/ko/content-series.html"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://epispace.kr/content-series.html"/>
     </url>
+    <url>
+        <loc>https://epispace.kr/the98/</loc>
+        <lastmod>2026-12-31</lastmod>
+        <changefreq>weekly</changefreq>
+    </url>
 </urlset>

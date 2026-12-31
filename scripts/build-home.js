@@ -391,7 +391,7 @@ function footerNav(data, homePrefix, portfolioUrl) {
   const services = data.nav.filter((item) => !item.href.startsWith('#')).map((item) => link(item.href, item.label));
   const studio = data.nav.filter((item) => item.href.startsWith('#')).map((item) => link(fix(item.href), item.label));
   const more = [
-    link(data.the98.href, data.the98.nav, true),
+    link(data.the98.href, data.the98.nav),
     ...(data.footerLinks || []).map((item) => link(item.href, item.label)),
     link(portfolioUrl, data.creator, true),
     link('/privacy.html', data.footerNav.privacy),

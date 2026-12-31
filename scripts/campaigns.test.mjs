@@ -178,10 +178,10 @@ for (const lang of ['ko', 'en']) {
     for (const {href} of nav) {
       if (href.startsWith('#')) assert.ok(index.includes(`id="${href.slice(1)}"`));
     }
-    assert.equal(data.the98.href, 'https://lilysummer.github.io/the98/');
+    assert.equal(data.the98.href, '/the98/');
     assert.equal(data.the98.nav, 'The 98');
     assert.doesNotMatch(index, /id="the98"/);
-    assert.equal((index.match(/href="https:\/\/lilysummer\.github\.io\/the98\/" target="_blank" rel="noopener"/g) || []).length, 1);
+    assert.equal((index.match(/href="\/the98\/"/g) || []).length, 1);
     assert.doesNotMatch(index, /챌린지|challenge|가격|price|₩|\$\d/i);
     assert.doesNotMatch(index, /도시의 빛|City light studies|data-filter=|data-piece=|꽃과 향|Floral study|유리 파편|Glass fragments|잡초|>Weed</);
     assert.doesNotMatch(index, /3D 콘셉트|3D concept|AR로 체험하기|Try in AR|광고 콘셉트 보기|View concepts|광장 10분 대면 데모|Book a 10-min plaza demo/);

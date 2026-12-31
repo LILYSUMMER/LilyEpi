@@ -20,7 +20,7 @@
 - [축제·팝업 WebAR 제작](https://epispace.kr/ko/webar.html)
 - [Cherry blossom AR photo zone demo](https://epispace.kr/en/cherry-blossom-ar.html)
 - [News](https://epispace.kr/en/news.html)
-- [The 98, a magazine about AI video](https://lilysummer.github.io/the98/)
+- [The 98, a magazine about AI video](https://epispace.kr/the98/)
 
 ## Contact
 - contact@epispace.kr

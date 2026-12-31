@@ -1,0 +1,35 @@
+name: Sync The 98
+
+# The 98 원본 저장소(LILYSUMMER/the98)가 바뀌면 epispace.kr/the98/ 사본도 따라 바뀌게 합니다.
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: LILYSUMMER/the98
+          path: .the98-source
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - run: node scripts/sync-the98.js .the98-source
+      - name: Commit the copy
+        run: |
+          rm -rf .the98-source
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add the98/index.html
+          if git diff --staged --quiet; then
+            exit 0
+          fi
+          git commit -m "Sync The 98 from its source repository [skip ci]"
+          git push
