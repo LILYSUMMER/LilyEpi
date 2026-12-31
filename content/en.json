@@ -511,7 +511,7 @@
       },
       {
         "term": "Replies",
-        "body": "We reply within one business hour."
+        "body": "We reply within one business day."
       }
     ]
   },
@@ -646,7 +646,7 @@
       },
       {
         "q": "How do I get in touch?",
-        "a": "Email contact@epispace.kr. Tell us who you are, what you want to make, your timeline and your budget range, and we will reply within one business hour."
+        "a": "Email contact@epispace.kr. Tell us who you are, what you want to make, your timeline and your budget range, and we will reply within one business day."
       }
     ]
   }
