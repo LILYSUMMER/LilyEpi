@@ -649,5 +649,97 @@
         "a": "Email contact@epispace.kr. Tell us who you are, what you want to make, your timeline and your budget range, and we will reply within one business day."
       }
     ]
+  },
+  "pages": {
+    "more": "Learn more",
+    "ask": "Ask about this",
+    "includesHeading": "What is included",
+    "casesHeading": "Work",
+    "items": [
+      {
+        "id": "ai-ad-video",
+        "serviceIdx": "01",
+        "path": "/ai-ad-video.html",
+        "altPath": "/ko/ai-ad-video.html",
+        "title": "AI commercial production | Epispace",
+        "description": "AI commercial production for shops and brands. Concept, storyboard, vertical and horizontal films, captions, music and sound.",
+        "h1": "AI commercial production",
+        "intro": "For shops and brands preparing a product launch, shop promotion, or Reels and Shorts ads. You get an AI ad film starring the shop or product, made after you approve the first frame.",
+        "faq": [
+          {
+            "q": "How long does one film take?",
+            "a": "One to two days if you already have a plan. If we plan it too, allow three days for planning and two for production. It can vary with the length of the film."
+          },
+          {
+            "q": "How many revisions are included?",
+            "a": "One round. Before production you approve a storyboard and one still, so the direction is settled early and large reworks are rare."
+          },
+          {
+            "q": "Do you need to shoot anything?",
+            "a": "No. The films are made with AI, so there is no crew and no shoot day. If you have photos of the shop or product, send them along."
+          },
+          {
+            "q": "Can I order just one film?",
+            "a": "Yes. Choose what you need: a single film, a campaign of several films, or a street campaign that adds on-site QR, coupons and AR."
+          }
+        ]
+      },
+      {
+        "id": "virtual-ooh",
+        "serviceIdx": "03",
+        "path": "/virtual-ooh.html",
+        "altPath": "/ko/virtual-ooh.html",
+        "title": "Fake out-of-home (FOOH) ad production | Epispace",
+        "description": "Fake out-of-home ad production for streets, festivals and pop-ups. A street film, then on-site QR and coupons that lead to the shop.",
+        "h1": "Fake out-of-home (FOOH) ad production",
+        "intro": "For shopping streets, festivals, pop-ups and store events. You get one FOOH film per shop, then on-site QR and coupons so people who saw the film come to the shop.",
+        "faq": [
+          {
+            "q": "What does a street campaign include?",
+            "a": "One FOOH film per shop, on-site QR and coupons, no-app WebAR and AR photo zones, character and story design, and a report on scans and coupon redemptions."
+          },
+          {
+            "q": "How many revisions are included?",
+            "a": "One round. Before production you approve a storyboard and one still, so the direction is settled early and large reworks are rare."
+          },
+          {
+            "q": "Can I order just one film?",
+            "a": "Yes. Choose what you need: a single film, a campaign of several films, or a street campaign that adds on-site QR, coupons and AR."
+          },
+          {
+            "q": "How do I get in touch?",
+            "a": "Email contact@epispace.kr. Tell us who you are, what you want to make, your timeline and your budget range, and we will reply within one business day."
+          }
+        ]
+      },
+      {
+        "id": "webar",
+        "serviceIdx": "03",
+        "path": "/webar.html",
+        "altPath": "/ko/webar.html",
+        "title": "WebAR for festivals and pop-ups | Epispace",
+        "description": "WebAR production for festivals and pop-ups. No-app photo zones and on-site AR that open in the phone browser.",
+        "h1": "WebAR for festivals and pop-ups",
+        "intro": "For festivals, pop-ups and store events. You get no-app WebAR and AR photo zones that open in the browser, so visitors can try them on the spot.",
+        "faq": [
+          {
+            "q": "Do visitors need to install an app?",
+            "a": "No. We make no-app WebAR and AR photo zones, and the festival photo zone opens in the browser."
+          },
+          {
+            "q": "What does a street campaign include?",
+            "a": "One FOOH film per shop, on-site QR and coupons, no-app WebAR and AR photo zones, character and story design, and a report on scans and coupon redemptions."
+          },
+          {
+            "q": "Can I order just one film?",
+            "a": "Yes. Choose what you need: a single film, a campaign of several films, or a street campaign that adds on-site QR, coupons and AR."
+          },
+          {
+            "q": "How do I get in touch?",
+            "a": "Email contact@epispace.kr. Tell us who you are, what you want to make, your timeline and your budget range, and we will reply within one business day."
+          }
+        ]
+      }
+    ]
   }
 }

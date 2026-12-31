@@ -5,6 +5,7 @@ const { assertPublicCopy } = require('./public-copy');
 
 const root = path.join(__dirname, '..');
 const template = fs.readFileSync(path.join(root, 'templates/home.html'), 'utf8');
+const serviceTemplate = fs.readFileSync(path.join(root, 'templates/service.html'), 'utf8');
 
 function readJson(name) {
   const source = fs.readFileSync(path.join(root, 'content', name), 'utf8');
@@ -130,6 +131,8 @@ function studio(data) {
     </article>`;
   const servicesHtml = data.services.items.map((item) => {
     item.thumbs.forEach((thumb, index) => requireAsset(thumb.src, 'services.' + item.idx + '.thumbs[' + index + ']'));
+    const more = (data.pages.items || []).filter((page) => page.serviceIdx === item.idx).map((page) =>
+      `<a class="service-more" href="${escapeHtml(page.path)}" aria-label="${escapeHtml(data.pages.more + ' · ' + page.h1)}">${escapeHtml(data.pages.more)}</a>`).join('');
     return `<article class="service-card">
       <div class="service-thumbs">${item.thumbs.map((thumb) => `<img src="${escapeHtml(thumb.src)}" alt="${escapeHtml(thumb.alt)}" loading="lazy">`).join('')}</div>
       <div class="service-body">
@@ -138,7 +141,10 @@ function studio(data) {
         <p class="service-what">${escapeHtml(item.what)}</p>
         <p class="service-who">${escapeHtml(item.who)}</p>
         <ul>${item.includes.map((line) => `<li>${escapeHtml(line)}</li>`).join('')}</ul>
-        <a class="service-quote" href="${escapeHtml(data.emailMailto)}?subject=${encodeURIComponent(item.title)}" data-project data-source="service-${escapeHtml(item.idx)}">${escapeHtml(data.services.quote)} →</a>
+        <div class="service-links">
+          ${more}
+          <a class="service-quote" href="${escapeHtml(data.emailMailto)}?subject=${encodeURIComponent(item.title)}" data-project data-source="service-${escapeHtml(item.idx)}">${escapeHtml(data.services.quote)} →</a>
+        </div>
       </div>
     </article>`;
   }).join('\n');
@@ -324,7 +330,8 @@ function prepare(data, detail) {
   view.faqHtml = data.faq.items.map((f) => `<details><summary>${escapeHtml(f.q)}</summary><p>${escapeHtml(f.a)}</p></details>`).join('\n');
   view.faqJson = JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: data.faq.items.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }).replace(/</g, '\\u003c');
   view.trustHtml = (data.trust || []).map((line) => `<li>${escapeHtml(line)}</li>`).join('\n');
-  view.footerLinksHtml = (data.footerLinks || []).map((item) => `<a href="${escapeHtml(item.href)}">${escapeHtml(item.label)}</a>`).join(' · ');
+  const serviceLinks = (data.pages.items || []).map((page) => ({ href: page.path, label: page.h1 }));
+  view.footerLinksHtml = [...(data.footerLinks || []), ...serviceLinks].map((item) => `<a href="${escapeHtml(item.href)}">${escapeHtml(item.label)}</a>`).join(' · ');
   view.servicesJson = detail ? '[]' : JSON.stringify(data.services.items.map((item) => ({
     '@type': 'Service',
     name: item.title,
@@ -350,6 +357,179 @@ function render(tpl, data) {
       if (value == null) throw new Error('missing ' + key);
       return escapeHtml(value);
     });
+}
+
+function filmCard(item) {
+  requireAsset(item.poster, item.id + '.poster');
+  requireAsset(item.loop, item.id + '.loop');
+  requireAsset(item.play, item.id + '.play');
+  return `<article class="spot" data-commercial="${escapeHtml(item.id)}" data-play="${escapeHtml(item.play)}">
+      <button type="button" class="spot-stage" aria-label="${escapeHtml(item.title)}">
+        <img src="${escapeHtml(item.poster)}" alt="${escapeHtml(item.alt)}">
+        <video class="spot-loop" muted loop playsinline preload="none" poster="${escapeHtml(item.poster)}" data-loop="${escapeHtml(item.loop)}"></video>
+      </button>
+      <video class="spot-full" muted playsinline controls preload="none" poster="${escapeHtml(item.poster)}" hidden></video>
+      <div class="spot-label">
+        <h3>${escapeHtml(item.title)}</h3>
+        <p>${escapeHtml(item.tag)}</p>
+      </div>
+    </article>`;
+}
+
+function loopFigure(video, poster, alt, label) {
+  requireAsset(video, label + '.video');
+  requireAsset(poster, label + '.poster');
+  return `<figure class="service-loop">
+      <img src="${escapeHtml(poster)}" alt="${escapeHtml(alt)}">
+      <video muted loop playsinline preload="none" poster="${escapeHtml(poster)}" data-loop="${escapeHtml(video)}" data-hover-loop aria-label="${escapeHtml(alt)}"></video>
+      <figcaption>${escapeHtml(label)}</figcaption>
+    </figure>`;
+}
+
+function serviceCases(data, page) {
+  if (page.id === 'ai-ad-video') {
+    return `<div class="commercial-grid">${data.commercials.items.map(filmCard).join('\n')}</div>`;
+  }
+  if (page.id === 'virtual-ooh') {
+    const item = data.ooh.items[0];
+    requireAsset(item.video, 'ooh.video');
+    requireAsset(item.poster, 'ooh.poster');
+    const film = `<article class="ooh-card" data-ooh="${escapeHtml(item.title)}">
+        <button type="button" class="ooh-stage" aria-label="${escapeHtml(item.title)}">
+          <img src="${escapeHtml(item.poster)}" alt="">
+          <video muted playsinline preload="none" poster="${escapeHtml(item.poster)}" data-src="${escapeHtml(item.video)}"></video>
+          <span class="ooh-badge">${escapeHtml(data.ooh.label)}</span>
+        </button>
+        <div class="spot-label">
+          <h3>${escapeHtml(item.title)}</h3>
+          <p>${escapeHtml(item.place)}</p>
+          <p>${escapeHtml(item.note)}</p>
+        </div>
+      </article>`;
+    const nodes = data.loop.nodes.map((node, index) => `<li>
+        <span class="how-num">${index + 1}</span>
+        <h3>${escapeHtml(node.title)}</h3>
+        <p>${escapeHtml(node.body)}</p>
+      </li>`).join('\n');
+    return `<div class="how-row service-ooh">
+        <div class="ooh-slots">${film}</div>
+        <div class="how-chain">
+          <p class="section-lead">${escapeHtml(data.loop.lead)}</p>
+          <ol class="how-nodes">${nodes}</ol>
+          <p class="how-report"><strong>${escapeHtml(data.loop.reportStrong)}</strong> ${escapeHtml(data.loop.report)}</p>
+        </div>
+      </div>`;
+  }
+  const museum = data.street.cases[1];
+  const feature = data.street.feature;
+  const cards = data.street.cases.map((item) => {
+    requireAsset(item.image, item.title);
+    return `<li class="work-tile">
+      <div class="work-visual">
+        <img class="frame" src="${escapeHtml(item.image)}" alt="${escapeHtml(item.alt)}" width="1200" height="1500" loading="lazy">
+      </div>
+      <div class="work-meta">
+        <span class="work-tag">${escapeHtml(item.tag)}</span>
+        <span class="work-title">${escapeHtml(item.title)}</span>
+        <span class="work-body">${escapeHtml(item.body)}</span>
+      </div>
+    </li>`;
+  }).join('\n');
+  return `<div class="service-webar">
+      ${loopFigure(museum.video, museum.image, museum.alt, museum.title)}
+      ${loopFigure(feature.video, feature.poster, feature.alt, feature.title)}
+      <ul class="work-wall">${cards}</ul>
+    </div>`;
+}
+
+function prepareService(data, page) {
+  const service = data.services.items.find((item) => item.idx === page.serviceIdx);
+  if (!service) throw new Error('Missing service ' + page.serviceIdx);
+  const koPath = data.lang === 'ko' ? page.path : page.altPath;
+  const enPath = data.lang === 'ko' ? page.altPath : page.path;
+  const view = {
+    ...data,
+    page,
+    meta: {
+      title: page.title,
+      description: page.description,
+      ogImage: '/assets/selected/og-home.jpg',
+      ogImageAlt: data.meta.ogImageAlt,
+      width: 1200,
+      height: 630,
+    },
+    canonical: 'https://epispace.kr' + page.path,
+    enUrl: enPath,
+    koUrl: koPath,
+    email: data.emailMailto.slice('mailto:'.length),
+    portfolioUrl: 'https://lilysummer.github.io/Page/' + (data.lang === 'ko' ? 'ko/' : ''),
+    projectMailto: `${data.emailMailto}?subject=${encodeURIComponent(page.h1)}`,
+    contactMailto: `${data.emailMailto}?subject=${encodeURIComponent(page.h1)}&body=${encodeURIComponent(data.contact.asks.map((line, index) => `${index + 1}. ${line}: `).join('\n') + '\n')}`,
+    metaDescriptionJson: JSON.stringify(page.description),
+    includesHtml: service.includes.map((line) => `<li>${escapeHtml(line)}</li>`).join('\n'),
+    casesHtml: serviceCases(data, page),
+    processHtml: data.process.steps.map((step, index) => `<li>
+      <span class="process-dot">${index + 1}</span>
+      <h3>${escapeHtml(step.title)}</h3>
+      <p>${escapeHtml(step.body)}</p>
+    </li>`).join('\n'),
+    factsHtml: data.process.facts.map((fact) => `<div><dt>${escapeHtml(fact.term)}</dt><dd>${escapeHtml(fact.body)}</dd></div>`).join('\n'),
+    asksHtml: data.contact.asks.map((line) => `<li>${escapeHtml(line)}</li>`).join('\n'),
+    faqHtml: page.faq.map((item) => `<details><summary>${escapeHtml(item.q)}</summary><p>${escapeHtml(item.a)}</p></details>`).join('\n'),
+    faqJson: JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: page.faq.map((item) => ({ '@type': 'Question', name: item.q, acceptedAnswer: { '@type': 'Answer', text: item.a } })),
+    }).replace(/</g, '\\u003c'),
+  };
+  view.navHtml = data.nav.map((item) => {
+    const href = item.href.startsWith('#') ? data.header.logoHref + item.href : item.href;
+    const external = /^https?:\/\//.test(item.href) ? ' target="_blank" rel="noopener"' : '';
+    return `<a href="${escapeHtml(href)}"${external}>${escapeHtml(item.label)}</a>`;
+  }).join('\n');
+  view.menuHtml = view.navHtml;
+  view.langHtml = data.langs.map((item) => {
+    const current = item.hreflang === data.lang ? ' aria-current="page"' : '';
+    const href = item.hreflang === 'ko' ? koPath : enPath;
+    return `<a href="${href}" hreflang="${escapeHtml(item.hreflang)}"${current}>${escapeHtml(item.code)}</a>`;
+  }).join('\n<span aria-hidden="true">|</span>\n');
+  const homeUrl = 'https://epispace.kr' + data.header.logoHref;
+  view.pageJson = JSON.stringify({
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Service',
+        name: page.h1,
+        description: page.description,
+        serviceType: page.h1,
+        url: view.canonical,
+        provider: {
+          '@type': 'Organization',
+          '@id': 'https://epispace.kr/#studio',
+          name: 'Epispace',
+          url: 'https://epispace.kr/',
+          address: {
+            '@type': 'PostalAddress',
+            streetAddress: '86 Jungjeong-ro, 3F 302-D',
+            addressLocality: 'Seogwipo',
+            addressRegion: 'Jeju',
+            addressCountry: 'KR',
+          },
+        },
+        areaServed: ['KR', 'CA'],
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: data.lang === 'ko' ? '홈' : 'Home', item: homeUrl },
+          { '@type': 'ListItem', position: 2, name: page.h1, item: view.canonical },
+        ],
+      },
+    ],
+  }).replace(/</g, '\\u003c');
+  const serviceLinks = data.pages.items.map((item) => ({ href: item.path, label: item.h1 }));
+  view.footerLinksHtml = [...(data.footerLinks || []), ...serviceLinks].map((item) => `<a href="${escapeHtml(item.href)}">${escapeHtml(item.label)}</a>`).join(' · ');
+  return view;
 }
 
 function assertCopy(html, file) {
@@ -381,6 +561,17 @@ function main() {
     fs.writeFileSync(path.join(root, file), html);
     console.log('wrote ' + file);
   });
+  for (const data of [ko, en]) {
+    for (const page of data.pages.items) {
+      const file = page.path.slice(1);
+      const html = render(serviceTemplate, prepareService(data, page)).replace(/[ \t]+$/gm, '');
+      if (/\{\{/.test(html)) throw new Error(file + ' still has template markers');
+      assertCopy(html, file);
+      fs.mkdirSync(path.dirname(path.join(root, file)), { recursive: true });
+      fs.writeFileSync(path.join(root, file), html);
+      console.log('wrote ' + file);
+    }
+  }
 }
 
 main();

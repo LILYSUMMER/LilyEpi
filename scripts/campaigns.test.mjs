@@ -247,6 +247,28 @@ for (const lang of ['ko', 'en']) {
   });
 }
 
+const servicePages = [
+  ['ko/ai-ad-video.html', 'https://epispace.kr/ko/ai-ad-video.html', 'AI 광고 영상 제작'],
+  ['ai-ad-video.html', 'https://epispace.kr/ai-ad-video.html', 'AI commercial production'],
+  ['ko/virtual-ooh.html', 'https://epispace.kr/ko/virtual-ooh.html', '가상옥외광고(FOOH) 제작'],
+  ['virtual-ooh.html', 'https://epispace.kr/virtual-ooh.html', 'Fake out-of-home (FOOH) ad production'],
+  ['ko/webar.html', 'https://epispace.kr/ko/webar.html', '축제·팝업 WebAR 제작'],
+  ['webar.html', 'https://epispace.kr/webar.html', 'WebAR for festivals and pop-ups'],
+];
+
+test('service pages have one h1, their own canonical, and no banned copy', () => {
+  for (const [file, canonical, h1] of servicePages) {
+    const html = read(file);
+    assert.equal((html.match(/<h1\b/g) || []).length, 1, file);
+    assert.ok(html.includes(`<h1 id="service-title">${h1}</h1>`), file);
+    assert.ok(html.includes(`<link rel="canonical" href="${canonical}">`), file);
+    assertPublicCopy(html, file);
+    assert.doesNotMatch(html, /가격|비용|견적|price|quote/i, file);
+    assert.doesNotMatch(html, /campaigns\.html|virtual-ooh-ar\.html/, file);
+    assert.doesNotMatch(html, /챌린지|challenge/i, file);
+  }
+});
+
 test('homepage sections stay readable if the reveal script lags or never runs', () => {
   const css = read('assets/films/studio.css');
   const js = read('assets/films/studio.js');
