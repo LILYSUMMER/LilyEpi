@@ -21,12 +21,20 @@
   },
   "nav": [
     {
-      "href": "#services",
-      "label": "Services"
+      "href": "/ai-ad-video.html",
+      "label": "AI commercials"
     },
     {
-      "href": "#process",
-      "label": "Process"
+      "href": "/content-series.html",
+      "label": "Content series"
+    },
+    {
+      "href": "/virtual-ooh.html",
+      "label": "FOOH"
+    },
+    {
+      "href": "/webar.html",
+      "label": "WebAR"
     },
     {
       "href": "#works",
@@ -35,10 +43,6 @@
     {
       "href": "#firm",
       "label": "Studio"
-    },
-    {
-      "href": "https://lilysummer.github.io/the98/",
-      "label": "The 98"
     },
     {
       "href": "#contact",
@@ -63,7 +67,7 @@
     "video": "/assets/selected/showreel.mp4",
     "poster": "/assets/selected/showreel.jpg",
     "title": "AI ad films for shops and streets.",
-    "sub": "For shops, brands, festivals and business districts. From one film made without a shoot to a street campaign that brings viewers to the door.",
+    "sub": "For shops, brands, festivals and business districts. From one AI-made film to a street campaign that brings viewers to the door.",
     "watch": "See the work",
     "contact": "Start a project",
     "kicker": "AI video production · FOOH · WebAR"
@@ -293,7 +297,7 @@
       "Your shop, brand or organisation",
       "What you want to make (one film · series · street campaign)",
       "The date you need it",
-      "Budget range (fine if undecided)"
+      "Budget range"
     ],
     "button": "contact@epispace.kr",
     "copy": "Copy address",
@@ -638,7 +642,7 @@
       },
       {
         "q": "Do you need to shoot anything?",
-        "a": "No. The films are made with AI, so there is no crew and no shoot day. If you have photos of the shop or product, send them along."
+        "a": "Usually not. The films are made with AI, so there is no crew and no shoot day. Real photos of your shop and product work best, so send them and we will use them as they are. Some concepts may need a shoot."
       },
       {
         "q": "Can I order just one film?",
@@ -676,7 +680,7 @@
           },
           {
             "q": "Do you need to shoot anything?",
-            "a": "No. The films are made with AI, so there is no crew and no shoot day. If you have photos of the shop or product, send them along."
+            "a": "Usually not. The films are made with AI, so there is no crew and no shoot day. Real photos of your shop and product work best, so send them and we will use them as they are. Some concepts may need a shoot."
           },
           {
             "q": "Can I order just one film?",
@@ -684,6 +688,39 @@
           }
         ],
         "short": "AI commercials"
+      },
+      {
+        "id": "content-series",
+        "serviceIdx": "02",
+        "short": "Content series",
+        "path": "/content-series.html",
+        "altPath": "/ko/content-series.html",
+        "title": "Content series production | Epispace",
+        "description": "Content series production: one story told across several films and languages, from research and script to thumbnails, titles and descriptions.",
+        "h1": "Content series production",
+        "intro": "For brand accounts, regional and tourism promotion, and teams reaching overseas audiences. We carry one story across a run of films and make it in English, Korean and Chinese.",
+        "faq": [
+          {
+            "q": "How long does one film take?",
+            "a": "One to two days if you already have a plan. If we plan it too, allow three days for planning and two for production. It can vary with the length of the film."
+          },
+          {
+            "q": "How many revisions are included?",
+            "a": "One round. Before production you approve a storyboard and one still, so the direction is settled early and large reworks are rare."
+          },
+          {
+            "q": "Which languages can you make it in?",
+            "a": "English, Korean and Chinese. Raincouver, shown below, is a series made in all three."
+          },
+          {
+            "q": "What do I receive?",
+            "a": "Research and a script, a run of connected films, a version per language, thumbnails, titles and descriptions, and vertical and horizontal cuts."
+          },
+          {
+            "q": "How do I get in touch?",
+            "a": "Email contact@epispace.kr. Tell us who you are, what you want to make, your timeline and your budget range, and we will reply within one business day."
+          }
+        ]
       },
       {
         "id": "virtual-ooh",
@@ -751,5 +788,11 @@
       }
     ],
     "moreFor": "Learn more: {x}"
+  },
+  "footerNav": {
+    "services": "Services",
+    "studio": "Studio",
+    "more": "More",
+    "privacy": "Privacy"
   }
 }

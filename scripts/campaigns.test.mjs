@@ -40,7 +40,7 @@ for (const lang of ['ko', 'en']) {
     const {hero, services, process, loop, series, contact, commercials, films, street, exhibitions, nav, ooh} = data;
     const index = read(`${home.slice(1)}index.html`);
     const sections = [...index.matchAll(/<section[^>]*\sid="([^"]+)"/g)].map(match => match[1]);
-    assert.deepEqual(sections, ['reel', 'services', 'process', 'how', 'works', 'firm', 'faq', 'contact', 'film', 'exhibitions', 'the98']);
+    assert.deepEqual(sections, ['reel', 'services', 'process', 'how', 'works', 'firm', 'faq', 'contact', 'film', 'exhibitions']);
     assert.doesNotMatch(index, /three\.module\.js|campaigns\/stage\.js|<iframe[^>]+src=/);
     assert.match(index, new RegExp(`<img class="hero-poster" src="${hero.poster.replaceAll('/', '\\/')}" alt="">`));
     assert.match(index, new RegExp(`<source data-src="${hero.video.replaceAll('/', '\\/')}" type="video/mp4">`));
@@ -171,28 +171,17 @@ for (const lang of ['ko', 'en']) {
     assert.ok(index.includes('Find your wave') && index.includes('Hotel Meta'));
     assert.ok(index.includes(data.studioLine));
     assert.doesNotMatch(index, /돌심|After the Shift|캐릭터 시트/);
-    assert.deepEqual(nav.map(item => item.href), ['#services', '#process', '#works', '#firm', 'https://lilysummer.github.io/the98/', '#contact']);
+    const base = lang === 'ko' ? '/ko/' : '/';
+    assert.deepEqual(nav.map(item => item.href), [base + 'ai-ad-video.html', base + 'content-series.html', base + 'virtual-ooh.html', base + 'webar.html', '#works', '#firm', '#contact']);
+    assert.match(index, /<nav class="footer-nav"/);
+    for (const {href} of nav) assert.ok(index.split('<footer')[1].includes(`href="${href}"`), 'footer mirrors header: ' + href);
     for (const {href} of nav) {
       if (href.startsWith('#')) assert.ok(index.includes(`id="${href.slice(1)}"`));
     }
     assert.equal(data.the98.href, 'https://lilysummer.github.io/the98/');
     assert.equal(data.the98.nav, 'The 98');
-    assert.equal(data.the98.title, 'The 98, by Epispace');
-    assert.equal(data.the98.kicker, lang === 'ko' ? '매거진 · 영어' : 'Magazine');
-    assert.equal(data.the98.line, lang === 'ko'
-      ? 'AI 영상 이야기를 골라서 정리해요. 직접 만들어 보고 싶다면 여기서부터 시작해 볼까요?'
-      : 'AI video, picked and sorted. If you want to make it yourself, start here.');
-    assert.equal(data.the98.note, lang === 'ko'
-      ? '전자책 · 워크시트 · 이슈 · 함께 만드는 라운지'
-      : 'Ebooks · Worksheets · Issues · A lounge to make together');
-    assert.equal(data.the98.button, lang === 'ko' ? 'The 98 보러 가기' : 'Visit The 98');
-    assert.match(index, /id="the98"/);
-    assert.ok(index.includes(`>${data.the98.kicker}<`));
-    assert.ok(index.includes(`>${data.the98.title}<`));
-    assert.ok(index.includes(`>${data.the98.line}<`));
-    assert.ok(index.includes(`>${data.the98.note}<`));
-    assert.ok(index.includes(`>${data.the98.button}<`));
-    assert.equal((index.match(/href="https:\/\/lilysummer\.github\.io\/the98\/" target="_blank" rel="noopener"/g) || []).length, 4);
+    assert.doesNotMatch(index, /id="the98"/);
+    assert.equal((index.match(/href="https:\/\/lilysummer\.github\.io\/the98\/" target="_blank" rel="noopener"/g) || []).length, 1);
     assert.doesNotMatch(index, /챌린지|challenge|가격|price|₩|\$\d/i);
     assert.doesNotMatch(index, /도시의 빛|City light studies|data-filter=|data-piece=|꽃과 향|Floral study|유리 파편|Glass fragments|잡초|>Weed</);
     assert.doesNotMatch(index, /3D 콘셉트|3D concept|AR로 체험하기|Try in AR|광고 콘셉트 보기|View concepts|광장 10분 대면 데모|Book a 10-min plaza demo/);
@@ -250,6 +239,8 @@ for (const lang of ['ko', 'en']) {
 const servicePages = [
   ['ko/ai-ad-video.html', 'https://epispace.kr/ko/ai-ad-video.html', 'AI 광고 영상 제작'],
   ['ai-ad-video.html', 'https://epispace.kr/ai-ad-video.html', 'AI commercial production'],
+  ['ko/content-series.html', 'https://epispace.kr/ko/content-series.html', '콘텐츠 시리즈 제작'],
+  ['content-series.html', 'https://epispace.kr/content-series.html', 'Content series production'],
   ['ko/virtual-ooh.html', 'https://epispace.kr/ko/virtual-ooh.html', '가상옥외광고(FOOH) 제작'],
   ['virtual-ooh.html', 'https://epispace.kr/virtual-ooh.html', 'Fake out-of-home (FOOH) ad production'],
   ['ko/webar.html', 'https://epispace.kr/ko/webar.html', '축제·팝업 WebAR 제작'],

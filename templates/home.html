@@ -303,17 +303,6 @@
             <div class="exhibition-grid">{{{exhibitionsHtml}}}</div>
         </section>
 
-        <section id="the98" class="the98" aria-labelledby="the98-title">
-            <div class="wrap the98-row">
-                <div class="the98-copy">
-                    <p class="the98-kicker">{{the98.kicker}}</p>
-                    <h2 id="the98-title">{{the98.title}}</h2>
-                    <p class="the98-line">{{the98.line}}</p>
-                    <p class="the98-note">{{the98.note}}</p>
-                </div>
-                <a class="cta" href="{{the98.href}}" target="_blank" rel="noopener">{{the98.button}}</a>
-            </div>
-        </section>
         <a class="sticky-ask" href="#contact" data-sticky-ask hidden>{{sticky}}</a>
         <!-- home:end -->
     </main>
@@ -323,10 +312,7 @@
             <p>{{footer}} · <a href="{{emailMailto}}" data-source="footer">{{email}}</a></p>
             <p>{{address}}</p>
             <p>{{legal}}</p>
-            <p><a href="{{portfolioUrl}}">{{creator}} ↗</a></p>
-            <p><a href="{{the98.href}}" target="_blank" rel="noopener">{{the98.nav}}</a></p>
-            <p class="footer-links">{{{footerLinksHtml}}}</p>
-            <a href="/privacy.html">Privacy</a>
+            {{{footerNavHtml}}}
         </div>
     </footer>
 

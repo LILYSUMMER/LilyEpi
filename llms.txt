@@ -12,6 +12,8 @@
 - [홈 (한국어)](https://epispace.kr/ko/)
 - [AI commercial production](https://epispace.kr/ai-ad-video.html)
 - [AI 광고 영상 제작](https://epispace.kr/ko/ai-ad-video.html)
+- [Content series production](https://epispace.kr/content-series.html)
+- [콘텐츠 시리즈 제작](https://epispace.kr/ko/content-series.html)
 - [Fake out-of-home (FOOH) ad production](https://epispace.kr/virtual-ooh.html)
 - [가상옥외광고(FOOH) 제작](https://epispace.kr/ko/virtual-ooh.html)
 - [WebAR for festivals and pop-ups](https://epispace.kr/webar.html)

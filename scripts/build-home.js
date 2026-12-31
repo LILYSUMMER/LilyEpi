@@ -330,8 +330,7 @@ function prepare(data, detail) {
   view.faqHtml = data.faq.items.map((f) => `<details><summary>${escapeHtml(f.q)}</summary><p>${escapeHtml(f.a)}</p></details>`).join('\n');
   view.faqJson = JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: data.faq.items.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }).replace(/</g, '\\u003c');
   view.trustHtml = (data.trust || []).map((line) => `<li>${escapeHtml(line)}</li>`).join('\n');
-  const serviceLinks = (data.pages.items || []).map((page) => ({ href: page.path, label: page.h1 }));
-  view.footerLinksHtml = [...(data.footerLinks || []), ...serviceLinks].map((item) => `<a href="${escapeHtml(item.href)}">${escapeHtml(item.label)}</a>`).join(' · ');
+  view.footerNavHtml = footerNav(data, detail ? data.header.logoHref : '', view.portfolioUrl);
   view.servicesJson = detail ? '[]' : JSON.stringify(data.services.items.map((item) => ({
     '@type': 'Service',
     name: item.title,
@@ -386,10 +385,28 @@ function loopFigure(video, poster, alt, label) {
     </figure>`;
 }
 
+function footerNav(data, homePrefix, portfolioUrl) {
+  const link = (href, label, external) => `<a href="${escapeHtml(href)}"${external ? ' target="_blank" rel="noopener"' : ''}>${escapeHtml(label)}${external ? ' ↗' : ''}</a>`;
+  const fix = (href) => (href.startsWith('#') ? homePrefix + href : href);
+  const services = data.nav.filter((item) => !item.href.startsWith('#')).map((item) => link(item.href, item.label));
+  const studio = data.nav.filter((item) => item.href.startsWith('#')).map((item) => link(fix(item.href), item.label));
+  const more = [
+    link(data.the98.href, data.the98.nav, true),
+    ...(data.footerLinks || []).map((item) => link(item.href, item.label)),
+    link(portfolioUrl, data.creator, true),
+    link('/privacy.html', data.footerNav.privacy),
+  ];
+  const group = (title, links) => `<div><h2>${escapeHtml(title)}</h2>${links.join('\n')}</div>`;
+  return `<nav class="footer-nav" aria-label="${escapeHtml(data.footerNav.more)}">${group(data.footerNav.services, services)}${group(data.footerNav.studio, studio)}${group(data.footerNav.more, more)}</nav>`;
+}
+
 function serviceHero(data, page) {
   let video, poster, alt, caption = '', tall = true;
   if (page.id === 'ai-ad-video') {
     video = data.hero.video; poster = data.hero.poster; alt = page.h1; tall = false;
+  } else if (page.id === 'content-series') {
+    const first = data.series.items[0];
+    video = first.loop; poster = first.poster; alt = first.alt; caption = `${first.title} · ${first.tag}`; tall = false;
   } else if (page.id === 'virtual-ooh') {
     const item = data.ooh.items[0];
     video = item.video; poster = item.poster; alt = item.title; caption = `${item.title} · ${item.place} · ${item.note}`;
@@ -406,6 +423,9 @@ function serviceHero(data, page) {
 }
 
 function serviceCases(data, page) {
+  if (page.id === 'content-series') {
+    return `<div class="series-row">${studio({ ...data, series: { items: data.series.items.slice(1) } }).seriesHtml}</div>`;
+  }
   if (page.id === 'ai-ad-video') {
     return `<div class="commercial-grid">${data.commercials.items.map(filmCard).join('\n')}</div>`;
   }
@@ -505,7 +525,8 @@ function prepareService(data, page) {
   view.navHtml = data.nav.map((item) => {
     const href = item.href.startsWith('#') ? data.header.logoHref + item.href : item.href;
     const external = /^https?:\/\//.test(item.href) ? ' target="_blank" rel="noopener"' : '';
-    return `<a href="${escapeHtml(href)}"${external}>${escapeHtml(item.label)}</a>`;
+    const here = item.href === page.path ? ' aria-current="page"' : '';
+    return `<a href="${escapeHtml(href)}"${external}${here}>${escapeHtml(item.label)}</a>`;
   }).join('\n');
   view.menuHtml = view.navHtml;
   view.langHtml = data.langs.map((item) => {
@@ -547,8 +568,7 @@ function prepareService(data, page) {
       },
     ],
   }).replace(/</g, '\\u003c');
-  const serviceLinks = data.pages.items.map((item) => ({ href: item.path, label: item.h1 }));
-  view.footerLinksHtml = [...(data.footerLinks || []), ...serviceLinks].map((item) => `<a href="${escapeHtml(item.href)}">${escapeHtml(item.label)}</a>`).join(' · ');
+  view.footerNavHtml = footerNav(data, data.header.logoHref, view.portfolioUrl);
   return view;
 }
 
