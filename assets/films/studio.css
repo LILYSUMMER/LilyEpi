@@ -682,3 +682,21 @@
   .hero .hero-copy > * { max-width: none; }
   .hero h1 { font-size: clamp(1.85rem, 8.4vw, 2.6rem); }
 }
+
+/* --- Turnaround facts and questions --- */
+.process-facts { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 1rem; margin: 2.2rem 0 0; }
+.process-facts div { padding: 1.1rem 1.25rem; border-radius: .9rem; background: var(--wash); border: 1px solid var(--line); }
+.process-facts dt { color: var(--gold); font-size: .85rem; font-weight: 700; letter-spacing: .04em; }
+.process-facts dd { margin: .35rem 0 0; font-size: 1.02rem; line-height: 1.55; }
+.home section.faq { padding-block: clamp(2rem, 4vw, 4rem); }
+.faq-list { max-width: 52rem; border-top: 1px solid var(--line); }
+.faq-list details { border-bottom: 1px solid var(--line); }
+.faq-list summary { display: flex; justify-content: space-between; gap: 1rem; padding: 1.1rem 0; font-size: 1.12rem; font-weight: 600; cursor: pointer; list-style: none; }
+.faq-list summary::-webkit-details-marker { display: none; }
+.faq-list summary::after { content: "+"; color: var(--gold); font-weight: 400; font-size: 1.4rem; line-height: 1; }
+.faq-list details[open] summary::after { content: "–"; }
+.faq-list p { margin: 0 0 1.2rem; max-width: 44rem; color: var(--mute); line-height: 1.7; }
+@media (max-width: 899px) {
+  .process-facts { grid-template-columns: 1fr; gap: .6rem; }
+  .faq { width: min(100% - 2rem, var(--wrap)); }
+}

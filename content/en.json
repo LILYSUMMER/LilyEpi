@@ -493,11 +493,25 @@
       },
       {
         "title": "Production and edits",
-        "body": "We make the film and revise it with your notes."
+        "body": "We make the film and revise it once with your notes."
       },
       {
         "title": "Delivery",
         "body": "You get the final files in every format, plus captions ready to post."
+      }
+    ],
+    "facts": [
+      {
+        "term": "Turnaround",
+        "body": "1–2 days if you have a plan. From scratch: 3 days of planning, 2 days of production. Varies with film length."
+      },
+      {
+        "term": "Revisions",
+        "body": "One round included"
+      },
+      {
+        "term": "Replies",
+        "body": "We answer enquiry emails right away."
       }
     ]
   },
@@ -610,5 +624,30 @@
       "href": "/en/news.html",
       "label": "News"
     }
-  ]
+  ],
+  "faq": {
+    "heading": "Common questions",
+    "items": [
+      {
+        "q": "How long does one film take?",
+        "a": "One to two days if you already have a plan. If we plan it too, allow three days for planning and two for production. It can vary with the length of the film."
+      },
+      {
+        "q": "How many revisions are included?",
+        "a": "One round. Before production you approve a storyboard and one still, so the direction is settled early and large reworks are rare."
+      },
+      {
+        "q": "Do you need to shoot anything?",
+        "a": "No. The films are made with AI, so there is no crew and no shoot day. If you have photos of the shop or product, send them along."
+      },
+      {
+        "q": "Can I order just one film?",
+        "a": "Yes. Choose what you need: a single film, a campaign of several films, or a street campaign that adds on-site QR, coupons and AR."
+      },
+      {
+        "q": "How do I get in touch?",
+        "a": "Email contact@epispace.kr. Tell us who you are, what you want to make, your timeline and your budget range, and we will reply right away."
+      }
+    ]
+  }
 }

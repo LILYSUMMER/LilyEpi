@@ -213,6 +213,7 @@
             <h2 id="process-title">{{process.heading}}</h2>
             <p class="section-lead">{{process.lead}}</p>
             <ol class="process-flow">{{{processHtml}}}</ol>
+            <dl class="process-facts">{{{factsHtml}}}</dl>
         </section>
 
         <section id="how" class="how wrap" aria-labelledby="how-title">
@@ -248,6 +249,12 @@
                     </div>
                 </div>
             </div>
+        </section>
+
+        <section id="faq" class="faq wrap" aria-labelledby="faq-title">
+            <h2 id="faq-title">{{faq.heading}}</h2>
+            <div class="faq-list">{{{faqHtml}}}</div>
+            <script type="application/ld+json">{{{faqJson}}}</script>
         </section>
 
         <section id="contact" class="contact" aria-labelledby="contact-title">

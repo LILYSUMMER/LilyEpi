@@ -320,6 +320,9 @@ function prepare(data, detail) {
     const current = item.current ? ' aria-current="page"' : '';
     return `<a href="${item.hreflang === 'ko' ? view.koUrl : view.enUrl}" hreflang="${escapeHtml(item.hreflang)}"${current}>${escapeHtml(item.code)}</a>`;
   }).join('\n<span aria-hidden="true">|</span>\n');
+  view.factsHtml = (data.process.facts || []).map((f) => `<div><dt>${escapeHtml(f.term)}</dt><dd>${escapeHtml(f.body)}</dd></div>`).join('\n');
+  view.faqHtml = data.faq.items.map((f) => `<details><summary>${escapeHtml(f.q)}</summary><p>${escapeHtml(f.a)}</p></details>`).join('\n');
+  view.faqJson = JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: data.faq.items.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }).replace(/</g, '\\u003c');
   view.trustHtml = (data.trust || []).map((line) => `<li>${escapeHtml(line)}</li>`).join('\n');
   view.footerLinksHtml = (data.footerLinks || []).map((item) => `<a href="${escapeHtml(item.href)}">${escapeHtml(item.label)}</a>`).join(' · ');
   view.servicesJson = detail ? '[]' : JSON.stringify(data.services.items.map((item) => ({

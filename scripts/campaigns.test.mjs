@@ -40,7 +40,7 @@ for (const lang of ['ko', 'en']) {
     const {hero, services, process, loop, series, contact, commercials, films, street, exhibitions, nav, ooh} = data;
     const index = read(`${home.slice(1)}index.html`);
     const sections = [...index.matchAll(/<section[^>]*\sid="([^"]+)"/g)].map(match => match[1]);
-    assert.deepEqual(sections, ['reel', 'services', 'process', 'how', 'works', 'firm', 'contact', 'film', 'exhibitions', 'the98']);
+    assert.deepEqual(sections, ['reel', 'services', 'process', 'how', 'works', 'firm', 'faq', 'contact', 'film', 'exhibitions', 'the98']);
     assert.doesNotMatch(index, /three\.module\.js|campaigns\/stage\.js|<iframe[^>]+src=/);
     assert.match(index, new RegExp(`<img class="hero-poster" src="${hero.poster.replaceAll('/', '\\/')}" alt="">`));
     assert.match(index, new RegExp(`<source data-src="${hero.video.replaceAll('/', '\\/')}" type="video/mp4">`));
