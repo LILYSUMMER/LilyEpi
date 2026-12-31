@@ -19,7 +19,7 @@ test('public copy excludes rates and phone numbers, not business IDs or email', 
 test('all inquiry links open the studio inbox without a contact-page detour', () => {
   for (const file of ['index.html', 'ko/index.html', 'campaigns.html', 'en/campaigns.html',
     'news.html', 'en/news.html', 'virtual-ooh-ar.html', 'en/virtual-ooh-ar.html',
-    'proposal-download.html', 'en/proposal-download.html', 'epispace-landing.html', 'sample.html',
+    'proposal-download.html', 'en/proposal-download.html',
     'terms.html', 'privacy.html']) {
     const html = read(file);
     assertPublicCopy(html, file);

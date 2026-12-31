@@ -655,8 +655,8 @@ function main() {
   const en = readJson('en.json');
   const ko = readJson('ko.json');
   assertSameKeys(en, ko);
-  for (const file of ['news.html', 'en/news.html', 'epispace-landing.html', 'ar.html',
-    'proposal-download.html', 'en/proposal-download.html', 'assets/epispace-business-proposal.pdf']) {
+  for (const file of ['news.html', 'en/news.html', 'ar.html',
+    'proposal-download.html', 'en/proposal-download.html']) {
     assertPublicCopy(fs.readFileSync(path.join(root, file), 'utf8'), file);
   }
   applyChrome('news.html', ko, '/news.html', '/en/news.html');

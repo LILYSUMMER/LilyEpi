@@ -85,7 +85,7 @@ LilyEpi/
 │   │   ├── relief.glb      # 3D 모델
 │   │   ├── petal.png       # 꽃잎 이미지
 │   │   └── guide.png       # 가이드 이미지
-│   └── epispace-business-proposal.pdf
+│   └── epispace-proposal-ko.pdf
 ├── README.md               # 프로젝트 문서
 └── package.json            # 의존성 관리
 ```
@@ -112,7 +112,7 @@ php -S localhost:8000
 
 ### 3. 브라우저에서 확인
 ```
-http://localhost:8000/sample.html
+http://localhost:8000/ko/
 ```
 
 ## 🎯 주요 기능
