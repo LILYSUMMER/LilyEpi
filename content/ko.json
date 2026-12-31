@@ -621,6 +621,10 @@
   "sticky": "문의하기",
   "footerLinks": [
     {
+      "href": "/proposal-download.html",
+      "label": "사업 제안서 받기"
+    },
+    {
       "href": "/cherry-blossom-ar.html",
       "label": "벚꽃 터널 AR 체험"
     },

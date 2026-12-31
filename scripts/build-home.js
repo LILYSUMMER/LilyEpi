@@ -663,6 +663,8 @@ function main() {
   applyChrome('en/news.html', en, '/news.html', '/en/news.html');
   applyChrome('privacy.html', ko, '/privacy.html', '/privacy.html');
   applyChrome('terms.html', ko, '/terms.html', '/terms.html');
+  applyChrome('proposal-download.html', ko, '/proposal-download.html', '/en/proposal-download.html');
+  applyChrome('en/proposal-download.html', en, '/proposal-download.html', '/en/proposal-download.html');
   applyStartLinks('cherry-blossom-ar.html', ko);
   applyStartLinks('en/cherry-blossom-ar.html', en);
   const pages = [

@@ -621,6 +621,10 @@
   "sticky": "Ask about a project",
   "footerLinks": [
     {
+      "href": "/en/proposal-download.html",
+      "label": "Get the proposal"
+    },
+    {
       "href": "/en/cherry-blossom-ar.html",
       "label": "Cherry blossom AR demo"
     },
