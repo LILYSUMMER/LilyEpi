@@ -205,6 +205,20 @@
             font-size: 12px;
         }
         
+        .start-links {
+            position: absolute;
+            bottom: 62px;
+            left: 0; right: 0;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 4px 14px;
+            padding: 0 20px;
+            font-size: 12px;
+        }
+        .start-links a { color: rgba(255, 255, 255, 0.72); text-decoration: none; padding: 6px 0; }
+        .start-links a:hover { color: #fff; text-decoration: underline; }
+
         /* 에러 오버레이 */
         #error-overlay {
             position: fixed;
@@ -1143,7 +1157,7 @@
 <body>
     <!-- 시작 메뉴 -->
     <div id="start-menu">
-        <a href="index.html" class="start-home"><img src="../assets/epispace-logo.png" alt="Epispace logo">Home</a>
+        <a href="/" class="start-home"><img src="../assets/epispace-logo.png" alt="Epispace logo">Home</a>
         <p class="start-lang"><a href="../cherry-blossom-ar.html" hreflang="ko" lang="ko">KO</a> | <a href="cherry-blossom-ar.html" hreflang="en" lang="en" aria-current="page">EN</a></p>
         <h1 class="start-title">Cherry blossom tunnel</h1>
         <p class="start-subtitle">Choose how you want to try it</p>
@@ -1158,6 +1172,9 @@
             <span class="mode-desc">Scan a drawing you colored and see it in AR</span>
         </button>
 
+        <!-- chrome:links:start -->
+        <nav class="start-links" aria-label="Primary"><a href="/ai-ad-video.html">AI commercials</a><a href="/content-series.html">Content series</a><a href="/virtual-ooh.html">FOOH</a><a href="/webar.html">WebAR</a><a href="/#works">Work</a><a href="/#firm">Studio</a><a href="/#contact">Contact</a></nav>
+        <!-- chrome:links:end -->
         <p class="start-footer">Epispace · Seogwipo</p>
     </div>
     

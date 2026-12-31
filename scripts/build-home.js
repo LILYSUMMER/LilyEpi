@@ -400,6 +400,79 @@ function footerNav(data, homePrefix, portfolioUrl) {
   return `<nav class="footer-nav" aria-label="${escapeHtml(data.footerNav.more)}">${group(data.footerNav.services, services)}${group(data.footerNav.studio, studio)}${group(data.footerNav.more, more)}</nav>`;
 }
 
+function chromeHeader(data, koUrl, enUrl, currentHref) {
+  const nav = data.nav.map((item) => {
+    const href = item.href.startsWith('#') ? data.header.logoHref + item.href : item.href;
+    return `<a href="${escapeHtml(href)}"${href === currentHref ? ' aria-current="page"' : ''}>${escapeHtml(item.label)}</a>`;
+  }).join('\n                ');
+  const lang = data.langs.map((item) => {
+    const current = item.hreflang === data.lang ? ' aria-current="page"' : '';
+    return `<a href="${item.hreflang === 'ko' ? koUrl : enUrl}" hreflang="${escapeHtml(item.hreflang)}"${current}>${escapeHtml(item.code)}</a>`;
+  }).join('\n<span aria-hidden="true">|</span>\n');
+  const mail = `${data.emailMailto}?subject=${encodeURIComponent(data.header.cta)}`;
+  return `<a class="skip" href="#main">${escapeHtml(data.skip)}</a>
+    <header class="site-header">
+        <div class="wrap bar">
+            <a class="logo" href="${escapeHtml(data.header.logoHref)}"><img src="/assets/epispace-logo.png" alt="${escapeHtml(data.header.logo)}" width="86" height="36"></a>
+            <nav class="nav" aria-label="${escapeHtml(data.header.navLabel)}">
+                ${nav}
+            </nav>
+            <div class="bar-end">
+                <nav class="lang" aria-label="${escapeHtml(data.langLabel)}">${lang}</nav>
+                <a class="header-cta" href="${escapeHtml(mail)}" data-source="header">${escapeHtml(data.header.cta)} ↗</a>
+                <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" data-menu-button>
+                    <span class="visually-hidden">${escapeHtml(data.menuLabel)}</span>
+                    <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M4 7h16M4 12h16M4 17h16"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <div class="wrap menu" id="menu" data-menu hidden>
+            ${nav}
+            <a href="${escapeHtml(mail)}" data-source="menu">${escapeHtml(data.header.cta)} ↗</a>
+        </div>
+    </header>`;
+}
+
+function chromeFooter(data) {
+  const email = data.emailMailto.slice('mailto:'.length);
+  const portfolio = 'https://lilysummer.github.io/Page/' + (data.lang === 'ko' ? 'ko/' : '');
+  return `<footer class="site-footer">
+        <div class="wrap">
+            <p>${escapeHtml(data.footer)} · <a href="${escapeHtml(data.emailMailto)}" data-source="footer">${escapeHtml(email)}</a></p>
+            <p>${escapeHtml(data.address)}</p>
+            <p>${escapeHtml(data.legal)}</p>
+            ${footerNav(data, data.header.logoHref, portfolio)}
+        </div>
+    </footer>`;
+}
+
+function applyChrome(file, data, koUrl, enUrl) {
+  const target = path.join(root, file);
+  let html = fs.readFileSync(target, 'utf8');
+  const swap = (name, body) => {
+    const re = new RegExp(`<!-- chrome:${name}:start -->[\\s\\S]*?<!-- chrome:${name}:end -->`);
+    if (!re.test(html)) throw new Error(file + ' is missing the chrome:' + name + ' markers');
+    html = html.replace(re, () => `<!-- chrome:${name}:start -->\n    ${body}\n    <!-- chrome:${name}:end -->`);
+  };
+  swap('header', chromeHeader(data, koUrl, enUrl, '/' + file));
+  swap('footer', chromeFooter(data));
+  fs.writeFileSync(target, html);
+  console.log('wrote shared header and footer into ' + file);
+}
+
+function applyStartLinks(file, data) {
+  const target = path.join(root, file);
+  let html = fs.readFileSync(target, 'utf8');
+  const re = /<!-- chrome:links:start -->[\s\S]*?<!-- chrome:links:end -->/;
+  if (!re.test(html)) throw new Error(file + ' is missing the chrome:links markers');
+  const links = data.nav.map((item) => `<a href="${escapeHtml(item.href.startsWith('#') ? data.header.logoHref + item.href : item.href)}">${escapeHtml(item.label)}</a>`).join('');
+  html = html.replace(re, () => `<!-- chrome:links:start -->\n        <nav class="start-links" aria-label="${escapeHtml(data.header.navLabel)}">${links}</nav>\n        <!-- chrome:links:end -->`);
+  fs.writeFileSync(target, html);
+  console.log('wrote menu links into ' + file);
+}
+
 function serviceHero(data, page) {
   let video, poster, alt, caption = '', tall = true;
   if (page.id === 'ai-ad-video') {
@@ -586,6 +659,12 @@ function main() {
     'proposal-download.html', 'en/proposal-download.html', 'assets/epispace-business-proposal.pdf']) {
     assertPublicCopy(fs.readFileSync(path.join(root, file), 'utf8'), file);
   }
+  applyChrome('news.html', ko, '/news.html', '/en/news.html');
+  applyChrome('en/news.html', en, '/news.html', '/en/news.html');
+  applyChrome('privacy.html', ko, '/privacy.html', '/privacy.html');
+  applyChrome('terms.html', ko, '/terms.html', '/terms.html');
+  applyStartLinks('cherry-blossom-ar.html', ko);
+  applyStartLinks('en/cherry-blossom-ar.html', en);
   const pages = [
     ['index.html', en],
     ['ko/index.html', ko],
