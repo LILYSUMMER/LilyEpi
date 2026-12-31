@@ -682,7 +682,8 @@
             "q": "Can I order just one film?",
             "a": "Yes. Choose what you need: a single film, a campaign of several films, or a street campaign that adds on-site QR, coupons and AR."
           }
-        ]
+        ],
+        "short": "AI commercials"
       },
       {
         "id": "virtual-ooh",
@@ -710,7 +711,8 @@
             "q": "How do I get in touch?",
             "a": "Email contact@epispace.kr. Tell us who you are, what you want to make, your timeline and your budget range, and we will reply within one business day."
           }
-        ]
+        ],
+        "short": "FOOH"
       },
       {
         "id": "webar",
@@ -738,8 +740,10 @@
             "q": "How do I get in touch?",
             "a": "Email contact@epispace.kr. Tell us who you are, what you want to make, your timeline and your budget range, and we will reply within one business day."
           }
-        ]
+        ],
+        "short": "WebAR"
       }
-    ]
+    ],
+    "moreFor": "Learn more: {x}"
   }
 }

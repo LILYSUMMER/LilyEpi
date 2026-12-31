@@ -132,7 +132,7 @@ function studio(data) {
   const servicesHtml = data.services.items.map((item) => {
     item.thumbs.forEach((thumb, index) => requireAsset(thumb.src, 'services.' + item.idx + '.thumbs[' + index + ']'));
     const more = (data.pages.items || []).filter((page) => page.serviceIdx === item.idx).map((page) =>
-      `<a class="service-more" href="${escapeHtml(page.path)}" aria-label="${escapeHtml(data.pages.more + ' · ' + page.h1)}">${escapeHtml(data.pages.more)}</a>`).join('');
+      `<a class="service-more" href="${escapeHtml(page.path)}" aria-label="${escapeHtml(data.pages.more + ' · ' + page.h1)}">${escapeHtml(data.pages.moreFor.replace('{x}', page.short))}</a>`).join('');
     return `<article class="service-card">
       <div class="service-thumbs">${item.thumbs.map((thumb) => `<img src="${escapeHtml(thumb.src)}" alt="${escapeHtml(thumb.alt)}" loading="lazy">`).join('')}</div>
       <div class="service-body">
@@ -422,7 +422,7 @@ function serviceCases(data, page) {
   }
   const museum = data.street.cases[1];
   const feature = data.street.feature;
-  const cards = data.street.cases.map((item) => {
+  const cards = data.street.cases.filter((item) => item !== museum).map((item) => {
     requireAsset(item.image, item.title);
     return `<li class="work-tile">
       <div class="work-visual">
@@ -436,8 +436,10 @@ function serviceCases(data, page) {
     </li>`;
   }).join('\n');
   return `<div class="service-webar">
+      <div class="service-webar-loops">
       ${loopFigure(museum.video, museum.image, museum.alt, museum.title)}
       ${loopFigure(feature.video, feature.poster, feature.alt, feature.title)}
+      </div>
       <ul class="work-wall">${cards}</ul>
     </div>`;
 }

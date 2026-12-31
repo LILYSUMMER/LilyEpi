@@ -739,3 +739,6 @@
 @media (max-width: 420px) {
   .service-page .wrap, .service-hero, .service-includes, .service-cases, .service-page .process, .service-page .faq { width: min(100% - 2rem, var(--wrap)); }
 }
+.service-webar-loops { display: grid; grid-template-columns: repeat(2, minmax(0, 22rem)); gap: 1.4rem; align-items: end; }
+.service-card .service-more { font-size: .95rem; }
+@media (max-width: 899px) { .service-webar-loops { grid-template-columns: 1fr; } }
