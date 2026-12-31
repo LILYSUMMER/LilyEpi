@@ -98,9 +98,12 @@
 
     <main id="main">
         <section class="service-hero wrap" aria-labelledby="service-title">
-            <h1 id="service-title">{{page.h1}}</h1>
-            <p class="service-intro">{{page.intro}}</p>
-            <a class="cta" href="{{contactMailto}}" data-source="service-hero">{{pages.ask}}</a>
+            <div class="service-hero-copy">
+                <h1 id="service-title">{{page.h1}}</h1>
+                <p class="service-intro">{{page.intro}}</p>
+                <a class="cta" href="{{contactMailto}}" data-source="service-hero">{{pages.ask}}</a>
+            </div>
+            {{{heroMediaHtml}}}
         </section>
 
         <section class="service-includes wrap" aria-labelledby="includes-title">

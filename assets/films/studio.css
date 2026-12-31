@@ -742,3 +742,18 @@
 .service-webar-loops { display: grid; grid-template-columns: repeat(2, minmax(0, 22rem)); gap: 1.4rem; align-items: end; }
 .service-card .service-more { font-size: .95rem; }
 @media (max-width: 899px) { .service-webar-loops { grid-template-columns: 1fr; } }
+
+/* Service page hero: copy beside a film */
+.service-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 4rem); align-items: center; }
+.service-hero-media { margin: 0; justify-self: end; width: 100%; }
+.service-hero-media video { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 1.2rem; background: #e6e4de; }
+.service-hero-media.is-tall { width: auto; }
+.service-hero-media.is-tall video { width: auto; height: min(34rem, 68vh); aspect-ratio: 9 / 16; }
+.service-hero-media figcaption { margin-top: .6rem; color: var(--mute); font-size: .88rem; }
+.service-ooh .how-chain { max-width: none; }
+.service-webar-loops { grid-template-columns: minmax(0, 22rem); }
+@media (max-width: 899px) {
+  .service-hero { grid-template-columns: 1fr; }
+  .service-hero-media, .service-hero-media.is-tall { justify-self: start; width: 100%; }
+  .service-hero-media.is-tall video { width: min(100%, 20rem); height: auto; }
+}

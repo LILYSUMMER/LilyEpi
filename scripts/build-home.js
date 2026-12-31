@@ -386,6 +386,25 @@ function loopFigure(video, poster, alt, label) {
     </figure>`;
 }
 
+function serviceHero(data, page) {
+  let video, poster, alt, caption = '', tall = true;
+  if (page.id === 'ai-ad-video') {
+    video = data.hero.video; poster = data.hero.poster; alt = page.h1; tall = false;
+  } else if (page.id === 'virtual-ooh') {
+    const item = data.ooh.items[0];
+    video = item.video; poster = item.poster; alt = item.title; caption = `${item.title} · ${item.place} · ${item.note}`;
+  } else {
+    const museum = data.street.cases[1];
+    video = museum.video; poster = museum.image; alt = museum.alt; caption = museum.title;
+  }
+  requireAsset(video, page.id + '.hero.video');
+  requireAsset(poster, page.id + '.hero.poster');
+  return `<figure class="service-hero-media${tall ? ' is-tall' : ''}">
+      <video autoplay muted loop playsinline poster="${escapeHtml(poster)}" src="${escapeHtml(video)}" aria-label="${escapeHtml(alt)}"></video>
+      ${caption ? `<figcaption>${escapeHtml(caption)}</figcaption>` : ''}
+    </figure>`;
+}
+
 function serviceCases(data, page) {
   if (page.id === 'ai-ad-video') {
     return `<div class="commercial-grid">${data.commercials.items.map(filmCard).join('\n')}</div>`;
@@ -411,8 +430,7 @@ function serviceCases(data, page) {
         <h3>${escapeHtml(node.title)}</h3>
         <p>${escapeHtml(node.body)}</p>
       </li>`).join('\n');
-    return `<div class="how-row service-ooh">
-        <div class="ooh-slots">${film}</div>
+    return `<div class="service-ooh">
         <div class="how-chain">
           <p class="section-lead">${escapeHtml(data.loop.lead)}</p>
           <ol class="how-nodes">${nodes}</ol>
@@ -437,7 +455,6 @@ function serviceCases(data, page) {
   }).join('\n');
   return `<div class="service-webar">
       <div class="service-webar-loops">
-      ${loopFigure(museum.video, museum.image, museum.alt, museum.title)}
       ${loopFigure(feature.video, feature.poster, feature.alt, feature.title)}
       </div>
       <ul class="work-wall">${cards}</ul>
@@ -468,7 +485,8 @@ function prepareService(data, page) {
     projectMailto: `${data.emailMailto}?subject=${encodeURIComponent(page.h1)}`,
     contactMailto: `${data.emailMailto}?subject=${encodeURIComponent(page.h1)}&body=${encodeURIComponent(data.contact.asks.map((line, index) => `${index + 1}. ${line}: `).join('\n') + '\n')}`,
     metaDescriptionJson: JSON.stringify(page.description),
-    includesHtml: service.includes.map((line) => `<li>${escapeHtml(line)}</li>`).join('\n'),
+    includesHtml: (page.includeOrder ? page.includeOrder.map((i) => service.includes[i]) : service.includes).map((line) => `<li>${escapeHtml(line)}</li>`).join('\n'),
+    heroMediaHtml: serviceHero(data, page),
     casesHtml: serviceCases(data, page),
     processHtml: data.process.steps.map((step, index) => `<li>
       <span class="process-dot">${index + 1}</span>
